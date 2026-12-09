@@ -8,8 +8,11 @@ img{max-width:100%;border:1px solid #e2e8f0;border-radius:10px}code{background:#
 nav a{margin-right:14px;color:#0e7490}</style></head>
 <body><nav><a href="index.html">← Learning Hub / 返回平台</a><a href="?lang=zh">中文</a><a href="?lang=en">English</a></nav><div id="c">Loading…</div>
 <script>
-const lang=new URLSearchParams(location.search).get('lang')==='en'?'EN':'ZH';
+const p=new URLSearchParams(location.search);
+const file=p.get('file');
+const lang=p.get('lang')==='en'?'EN':'ZH';
 const dir='materials/08_Educational_Research_Report/';
-fetch(dir+'iGEM_Dry_Lab_Curriculum_Educational_Research_Report_'+lang+'.md').then(r=>r.text()).then(md=>{
+const url=file?file:(dir+'iGEM_Dry_Lab_Curriculum_Educational_Research_Report_'+lang+'.md');
+fetch(url).then(r=>r.text()).then(md=>{
 document.getElementById('c').innerHTML=marked.parse(md.replace(/\]\(figures\//g,']('+dir+'figures/'))});
 </script></body></html>

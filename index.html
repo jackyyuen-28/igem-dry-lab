@@ -57,7 +57,7 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px}
 <div class="grid" id="grid"></div>
 </main>
 <footer>© Jacky Yuen · iGEM Dry Lab Educational Materials · <span data-zh="筆記本可一鍵在 Google Colab 開啟，免安裝" data-en="Notebooks open in Google Colab with one click — no installation">筆記本可一鍵在 Google Colab 開啟，免安裝</span></footer>
-<script src="manifest.js?v=202612100334"></script>
+<script src="manifest.js?v=202612100451"></script>
 <script>
 const REPO='jackyyuen-28/igem-dry-lab';
 const BASE=location.origin+location.pathname.replace(/index\.html$/,'');
@@ -79,7 +79,7 @@ function applyLang(){document.querySelectorAll('[data-zh]').forEach(e=>{const s=
 function links(f){const url=BASE+'materials/'+encodeURI(f.p);const a=[];
  if(f.e==='ipynb')a.push(`<a target="_blank" href="https://colab.research.google.com/github/${REPO}/blob/main/materials/${encodeURI(f.p)}">▶ Colab</a>`);
  if(f.e==='docx'||f.e==='pptx')a.push(`<a target="_blank" href="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(url)}">${t('預覽','View')}</a>`);
- if(f.e==='md')a.push(`<a href="report.html?lang=${/_ZH/.test(f.p)?'zh':'en'}">${t('閱讀','Read')}</a>`);
+ if(f.e==='md')a.push(`<a href="report.html?file=${encodeURIComponent('materials/'+f.p)}">${t('閱讀','Read')}</a>`);
  if(f.e==='svg')a.push(`<a target="_blank" href="${url}">${t('檢視','View')}</a>`);
  a.push(`<a href="${url}" download>⬇</a>`);return a.join('')}
 function render(){applyLang();

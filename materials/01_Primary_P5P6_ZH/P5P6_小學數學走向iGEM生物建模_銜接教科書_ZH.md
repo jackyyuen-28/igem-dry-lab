@@ -1,0 +1,7 @@
+香港高小 P5–P6《由小學數學走向 iGEM 生物建模》銜接教科書\u0027; Dir=\u002701_Primary_P5P6_ZH\u0027; File=\u0027P5P6_小學數學走向iGEM生物建模_銜接教科書_ZH.md\u0027 }\n)\n\n$indices = @()\nforeach ($m in $markers) {\n    $idx = $txt.IndexOf($m.Start)\n    $indices += $idx\n    Write-Output \"$($m.File) -\u003e idx=$idx\"\n}\n\n$roots = @(\n    \u0027C:\\Users\\yopin\\Downloads\\02_iGEM\\iGEM_Dry_Lab_Curriculum\u0027,\n    \u0027C:\\Users\\yopin\\.gemini\\antigravity\\scratch\\igem-dry-lab\\materials\u0027\n)\n\nfor ($i = 0; $i -lt $markers.Count; $i++) {\n    $start = $indices[$i]\n    $end = if ($i -lt $markers.Count - 1) { $indices[$i+1] } else { $txt.Length }\n    $chunk = $txt.Substring($start, $end - $start).Trim()\n    foreach ($r in $roots) {\n        $out = Join-Path (Join-Path $r $markers[$i].Dir) $markers[$i].File\n        [IO.File]::WriteAllText($out, $chunk, [Text.UTF8Encoding]::new($false))\n    }\n}\nWrite-Output \"Saved all 6 textbooks to both local curriculum and GitHub site!\"",
+                                        "WaitMsBeforeAsync":  10000,
+                                        "toolSummary":  "Extract and save 6 P5-P6 textbooks to ZH/EN folders"
+                                    }
+                       }
+                   ]
+}
