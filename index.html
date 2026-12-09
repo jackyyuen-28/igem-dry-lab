@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iGEM Dry Lab Learning Hub ｜ 合成生物學乾實驗室學習平台</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--pri:#0e7490;--acc:#10b981;--warn:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,'Noto Sans TC',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#0f172a,#0e7490);color:#fff;padding:36px 20px 28px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1{font-size:1.9rem;font-weight:800}h1 small{display:block;font-size:1rem;font-weight:500;opacity:.8;margin-top:4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem;text-decoration:none}
+.btn.on{background:#fff;color:#0f172a}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:-18px auto 24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat b{font-size:1.5rem;color:var(--pri);display:block}
+.stat span{font-size:.8rem;color:var(--mut)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-size:.9rem}
+.tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.intro{background:#fff;border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:.93rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{font-size:1rem;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card label{font-size:.78rem;color:var(--mut);display:flex;gap:4px;align-items:center;white-space:nowrap;cursor:pointer}
+.file{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:.86rem}
+.file:first-of-type{border-top:none}
+.tag{font-size:.68rem;font-weight:700;padding:2px 6px;border-radius:5px;text-transform:uppercase;flex-shrink:0}
+.docx{background:#dbeafe;color:#1e40af}.pptx{background:#ffedd5;color:#9a3412}.ipynb{background:#dcfce7;color:#166534}.csv,.md,.svg{background:#f1f5f9;color:#475569}
+.fn{flex:1;word-break:break-all}
+.acts a{font-size:.76rem;margin-left:6px;color:var(--pri);text-decoration:none;font-weight:600;white-space:nowrap}
+.teach{background:#fef3c7;color:#92400e;font-size:.65rem;padding:1px 5px;border-radius:4px;margin-left:4px}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--acc);width:0}
+input[type=search]{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:14px}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1 data-zh="iGEM 合成生物學乾實驗室學習平台" data-en="iGEM Synthetic Biology Dry Lab Learning Hub">iGEM 合成生物學乾實驗室學習平台<small data-zh="香港高小 P5–P6 ・ 高中 S4–S6 ・ 中英雙語 ・ 居家自學與課堂共用" data-en="Hong Kong P5–P6 & S4–S6 · Bilingual · For home self-study and classroom use">香港高小 P5–P6 ・ 高中 S4–S6 ・ 中英雙語 ・ 居家自學與課堂共用</small></h1>
+<div class="bar">
+<button class="btn on" id="mStu" data-zh="🎒 學生模式" data-en="🎒 Student mode">🎒 學生模式</button>
+<button class="btn" id="mTea" data-zh="🍎 教師模式（顯示教案與答案）" data-en="🍎 Teacher mode (show plans & keys)">🍎 教師模式（顯示教案與答案）</button>
+<button class="btn" id="lang">EN / 中</button>
+<a class="btn" href="report.html?lang=zh" data-zh="📊 教育研究報告（中）" data-en="📊 Research report (ZH)">📊 教育研究報告（中）</a>
+<a class="btn" href="report.html?lang=en" data-zh="📊 Research Report (EN)" data-en="📊 Research report (EN)">📊 Research Report (EN)</a>
+</div></div></header>
+<main class="wrap">
+<div class="stats" id="stats"></div>
+<div class="tabs" id="tabs"></div>
+<div class="intro" id="intro"></div>
+<div class="prog"><i id="pbar"></i></div>
+<input type="search" id="q" placeholder="Search files / 搜尋檔案…">
+<div class="grid" id="grid"></div>
+</main>
+<footer>© Jacky Yuen · iGEM Dry Lab Educational Materials · <span data-zh="筆記本可一鍵在 Google Colab 開啟，免安裝" data-en="Notebooks open in Google Colab with one click — no installation">筆記本可一鍵在 Google Colab 開啟，免安裝</span></footer>
+<script src="manifest.js"></script>
+<script>
+const REPO='jackyyuen-28/igem-dry-lab';
+const BASE=location.origin+location.pathname.replace(/index\.html$/,'');
+let L=localStorage.getItem('lang')||'zh',teacher=localStorage.getItem('teacher')==='1',cur=localStorage.getItem('track')||'00';
+const done=JSON.parse(localStorage.getItem('done')||'{}');
+const TRACKS=[
+['00','🚀 開始這裡','🚀 Start Here','先讀三步上手卡：什麼是 .ipynb、如何用 Google Colab。再看課程總覽與 22 款工具全景手冊。','Read the 3-step Colab quick-start card first, then the course overview and 22-tool atlas.'],
+['01','🧒 高小 P5–P6（中）','🧒 Primary P5–P6 (ZH)','6 節課，每節 40–45 分鐘，零程式。按 Lesson01→06 順序完成每課的檔案頁。亦附 70 分鐘工作坊版。','Six 40–45 min no-code lessons in Chinese, plus a 70-min workshop version.'],
+['02','🧒 高小 P5–P6（英）','🧒 Primary P5–P6 (EN)','英文版 6 節課。','Six no-code lessons, English edition. Complete Lesson01→06 in order, one portfolio page per lesson.'],
+['03','🧑‍🔬 高中 S4–S6（中）','🧑‍🔬 Secondary S4–S6 (ZH)','12 單元，每單元：投影片 + 工作紙 + Colab 筆記本（教師模式另顯示答案）。按 Unit01→12 完成，最後交成果檔案。','12 units in Chinese: slides, worksheet, Colab notebook (+ teacher key).'],
+['04','🧑‍🔬 高中 S4–S6（英）','🧑‍🔬 Secondary S4–S6 (EN)','英文版 12 單元。','12 units, each with slides, worksheet and Colab notebook (teacher key in Teacher mode). Work Unit01→12, then submit the final portfolio.'],
+['05','🧪 進階選修','🧪 Electives','選修 A：代謝 FBA ・ 選修 B：微針 PK/PD ・ 選修 C：酵素對接與 Langmuir 動力學。','Elective A: metabolic FBA · B: microneedle PK/PD · C: enzyme docking & Langmuir kinetics.'],
+['06','📚 教師參考寶典','📚 Reference Library','三冊深度參考書（教師與 iGEM 隊伍）。','Three-volume in-depth reference for teachers and iGEM teams.'],
+['07','🗄️ 舊版存檔','🗄️ Legacy Archive','舊版六單元教材（僅供教師參考）。','Legacy 6-module edition, teacher reference only.'],
+['08','📊 研究報告','📊 Research Report','教育研究與課程評鑑報告（中英）及圖表。','Bilingual educational research report and figures.']];
+const M=window.MANIFEST;
+function t(zh,en){return L==='zh'?zh:en}
+function applyLang(){document.querySelectorAll('[data-zh]').forEach(e=>{const s=e.querySelector('small');const v=e.dataset[L];if(s){e.firstChild.nodeValue=v;s.textContent=s.dataset[L]}else e.textContent=v});document.documentElement.lang=L==='zh'?'zh-Hant':'en'}
+function links(f){const url=BASE+'materials/'+encodeURI(f.p);const a=[];
+ if(f.e==='ipynb')a.push(`<a target="_blank" href="https://colab.research.google.com/github/${REPO}/blob/main/materials/${encodeURI(f.p)}">▶ Colab</a>`);
+ if(f.e==='docx'||f.e==='pptx')a.push(`<a target="_blank" href="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(url)}">${t('預覽','View')}</a>`);
+ if(f.e==='md')a.push(`<a href="report.html?lang=${/_ZH/.test(f.p)?'zh':'en'}">${t('閱讀','Read')}</a>`);
+ if(f.e==='svg')a.push(`<a target="_blank" href="${url}">${t('檢視','View')}</a>`);
+ a.push(`<a href="${url}" download>⬇</a>`);return a.join('')}
+function render(){applyLang();
+ document.getElementById('mStu').classList.toggle('on',!teacher);document.getElementById('mTea').classList.toggle('on',teacher);
+ document.getElementById('tabs').innerHTML=TRACKS.filter(x=>teacher||!['07'].includes(x[0])).map(x=>`<button class="tab ${x[0]===cur?'on':''}" data-k="${x[0]}">${t(x[1],x[2])}</button>`).join('');
+ const T=TRACKS.find(x=>x[0]===cur)||TRACKS[0];document.getElementById('intro').textContent=t(T[3],T[4]);
+ const q=document.getElementById('q').value.toLowerCase();
+ let files=M.filter(f=>f.p.startsWith(cur+'_')&&(teacher||f.r==='student')&&f.p.toLowerCase().includes(q));
+ const groups={};files.forEach(f=>{const parts=f.p.split('/');const g=parts.length>2?parts[1]:t('總覽與總教材','Overview & master materials');(groups[g]=groups[g]||[]).push(f)});
+ const keys=Object.keys(groups).sort((a,b)=>(a.startsWith('L')||a.startsWith('U')?0:1)-(b.startsWith('L')||b.startsWith('U')?0:1)||a.localeCompare(b));
+ document.getElementById('grid').innerHTML=keys.map(g=>{const id=cur+'/'+g;return `<div class="card"><h3>${g.replace(/_/g,' ')}<label><input type="checkbox" data-id="${id}" ${done[id]?'checked':''}>${t('已完成','Done')}</label></h3>${groups[g].map(f=>`<div class="file"><span class="tag ${f.e}">${f.e}</span><span class="fn">${f.p.split('/').pop()}${f.r==='teacher'?`<span class="teach">${t('教師','Teacher')}</span>`:''}</span><span class="acts">${links(f)}</span></div>`).join('')}</div>`}).join('')||`<p>${t('沒有符合的檔案。','No matching files.')}</p>`;
+ const ids=keys.map(g=>cur+'/'+g);const n=ids.filter(i=>done[i]).length;document.getElementById('pbar').style.width=(ids.length?n/ids.length*100:0)+'%';
+ const nb=M.filter(f=>f.e==='ipynb').length,sl=M.filter(f=>f.e==='pptx').length;
+ document.getElementById('stats').innerHTML=[[M.length,t('份教材','files')],[sl,t('套投影片','slide decks')],[nb,t('份 Colab 筆記本','Colab notebooks')],['6 + 12',t('課 / 單元','lessons / units')],['ZH · EN',t('雙語','bilingual')]].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}
+document.addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;localStorage.setItem('track',k);render()}});
+document.addEventListener('change',e=>{const id=e.target.dataset.id;if(id){done[id]=e.target.checked;localStorage.setItem('done',JSON.stringify(done));render()}});
+document.getElementById('q').oninput=render;
+document.getElementById('lang').onclick=()=>{L=L==='zh'?'en':'zh';localStorage.setItem('lang',L);render()};
+document.getElementById('mStu').onclick=()=>{teacher=false;localStorage.setItem('teacher','0');render()};
+document.getElementById('mTea').onclick=()=>{teacher=true;localStorage.setItem('teacher','1');render()};
+render();
+</script>
+</body></html>

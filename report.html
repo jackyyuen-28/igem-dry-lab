@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Educational Research Report · iGEM Dry Lab</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>body{font-family:Inter,'Noto Sans TC',sans-serif;max-width:980px;margin:0 auto;padding:24px;color:#0f172a;line-height:1.65}
+table{border-collapse:collapse;width:100%;font-size:.85rem;margin:12px 0;display:block;overflow-x:auto}th,td{border:1px solid #e2e8f0;padding:6px 8px}th{background:#f1f5f9}
+img{max-width:100%;border:1px solid #e2e8f0;border-radius:10px}code{background:#f1f5f9;padding:1px 4px;border-radius:4px}blockquote{border-left:4px solid #0e7490;margin:0;padding:4px 14px;background:#f0f9ff}
+nav a{margin-right:14px;color:#0e7490}</style></head>
+<body><nav><a href="index.html">← Learning Hub / 返回平台</a><a href="?lang=zh">中文</a><a href="?lang=en">English</a></nav><div id="c">Loading…</div>
+<script>
+const lang=new URLSearchParams(location.search).get('lang')==='en'?'EN':'ZH';
+const dir='materials/08_Educational_Research_Report/';
+fetch(dir+'iGEM_Dry_Lab_Curriculum_Educational_Research_Report_'+lang+'.md').then(r=>r.text()).then(md=>{
+document.getElementById('c').innerHTML=marked.parse(md.replace(/\]\(figures\//g,']('+dir+'figures/'))});
+</script></body></html>
