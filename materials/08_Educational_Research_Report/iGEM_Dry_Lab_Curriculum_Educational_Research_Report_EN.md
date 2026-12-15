@@ -136,3 +136,14 @@ To maximize real-world classroom and home-learning impact, the cleaned curriculu
 ---
 
 *Prepared by Antigravity Educational Research & Curriculum Engineering Audit · December 9, 2026*
+
+
+---
+
+## 6. v2.1 Curriculum Expansion & Interactive Simulator Release (2026-12-15)
+
+Following the initial v2.0 audit (`168` files), the curriculum was expanded to **`207` total files** and paired with an interactive browser-based simulator:
+- **S4–S6 Unit Textbooks Added (`+22` `.docx` files):** Complete `Unit02_Textbook` through `Unit12_Textbook` in both CMI (`ZH`) and EMI (`EN`) tracks (alongside `Unit01_Textbook`).
+- **Primary P5–P6 Complete & Bridging Textbooks Added (`+6` `.docx` files):** `P5P6_iGEM_Math_Modeling_1_Textbook` (bridging HK P5–P6 Math), `P5P6_iGEM_Math_Modeling_2_Textbook` (full zero-to-modeling), and `P5P6_Junior_BioEngineer_Textbook` in both `ZH` and `EN`.
+- **Secondary S5–S6 Comprehensive Mathematical Modeling Textbooks Added (`+2` `.docx` files):** `S5S6_iGEM_Math_Modeling_Textbook` (`ZH` and `EN`) covering OLS linear regression, ODEs, first-order drug kinetics ($C_{\text{opt}}$), binding affinity ($K_d$), Michaelis–Menten enzyme kinetics, and sensitivity analysis.
+- **Interactive Dry Lab Simulator Launched (`simulator.html`):** A zero-install, 6-mission gamified browser lab aligned 1:1 with the curriculum (Bacterial Growth ODE, Hill Switch, Stochastic Biosafety, 1D Spatial PDE, 96-Well Curve Fitting, and Drug PK & Tornado Sensitivity), mounted alongside the Learning Hub on the main GitHub Pages portal.
