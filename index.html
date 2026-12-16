@@ -40,6 +40,12 @@ h1{font-size:1.9rem;font-weight:800}h1 small{display:block;font-size:1rem;font-w
 .fn{flex:1;word-break:break-all}
 .acts a{font-size:.76rem;margin-left:6px;color:var(--pri);text-decoration:none;font-weight:600;white-space:nowrap}
 .teach{background:#fef3c7;color:#92400e;font-size:.65rem;padding:1px 5px;border-radius:4px;margin-left:4px}
+.bi{background:#e0e7ff;color:#3730a3;font-size:.65rem;padding:1px 5px;border-radius:4px;margin-left:4px}
+.lang-seg{display:inline-flex;border-radius:999px;border:1px solid rgba(255,255,255,.4);overflow:hidden}
+.lang-seg .btn{border:none;border-radius:0;padding:7px 13px}
+.ed-badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-right:8px}
+.ed-zh{background:#dcfce7;color:#166534}
+.ed-en{background:#dbeafe;color:#1e40af}
 .prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--acc);width:0}
 input[type=search]{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:14px}
 footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px}
@@ -49,12 +55,14 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px}
 <header><div class="wrap">
 <h1 data-zh="iGEM 合成生物學乾實驗室學習平台" data-en="iGEM Synthetic Biology Dry Lab Learning Hub">iGEM 合成生物學乾實驗室學習平台<small data-zh="香港高小 P5–P6 ・ 高中 S4–S6 ・ 中英雙語 ・ 居家自學與課堂共用" data-en="Hong Kong P5–P6 & S4–S6 · Bilingual · For home self-study and classroom use">香港高小 P5–P6 ・ 高中 S4–S6 ・ 中英雙語 ・ 居家自學與課堂共用</small></h1>
 <div class="bar">
+<div class="lang-seg" role="group" aria-label="Language edition">
+<button class="btn" id="langZh">🇭🇰 繁體中文 (CMI)</button>
+<button class="btn" id="langEn">🇬🇧 English (EMI)</button>
+</div>
 <button class="btn on" id="mStu" data-zh="🎒 學生模式" data-en="🎒 Student mode">🎒 學生模式</button>
 <button class="btn" id="mTea" data-zh="🍎 教師模式（顯示教案與答案）" data-en="🍎 Teacher mode (show plans & keys)">🍎 教師模式（顯示教案與答案）</button>
-<button class="btn" id="lang">EN / 中</button>
 <a class="btn sim" href="simulator.html" data-zh="🧪 Dry Lab 互動模擬器" data-en="🧪 Dry Lab Simulator">🧪 Dry Lab 互動模擬器</a>
-<a class="btn" href="report.html?lang=zh" data-zh="📊 教育研究報告（中）" data-en="📊 Research report (ZH)">📊 教育研究報告（中）</a>
-<a class="btn" href="report.html?lang=en" data-zh="📊 Research Report (EN)" data-en="📊 Research report (EN)">📊 Research Report (EN)</a>
+<a class="btn" id="repLink" href="report.html?lang=zh" data-zh="📊 教育研究報告" data-en="📊 Research Report">📊 教育研究報告</a>
 <a class="btn" href="https://jackyyuen-28.github.io/" data-zh="🏠 返回主頁" data-en="🏠 Main Portal">🏠 返回主頁</a>
 </div></div></header>
 <main class="wrap">
@@ -81,7 +89,7 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px}
 <div class="grid" id="grid"></div>
 </main>
 <footer>© Jacky Yuen · iGEM Dry Lab Educational Materials · <span data-zh="筆記本可一鍵在 Google Colab 開啟，免安裝" data-en="Notebooks open in Google Colab with one click — no installation">筆記本可一鍵在 Google Colab 開啟，免安裝</span></footer>
-<script src="manifest.js?v=202612151520"></script>
+<script src="manifest.js?v=202612170152"></script>
 <script>
 const REPO='jackyyuen-28/igem-dry-lab';
 const BASE=location.origin+location.pathname.replace(/\/?index\.html$/,'').replace(/\/?$/,'/');
@@ -89,16 +97,37 @@ let L=localStorage.getItem('lang')||'zh',teacher=localStorage.getItem('teacher')
 const done=JSON.parse(localStorage.getItem('done')||'{}');
 const TRACKS=[
 ['00','🚀 開始這裡','🚀 Start Here','先讀三步上手卡：什麼是 .ipynb、如何用 Google Colab。再看課程總覽與 22 款工具全景手冊。','Read the 3-step Colab quick-start card first, then the course overview and 22-tool atlas.'],
-['01','🧒 高小 P5–P6（中）','🧒 Primary P5–P6 (ZH)','6 節課，每節 40–45 分鐘，零程式。按 Lesson01→06 順序完成每課的檔案頁。亦附 70 分鐘工作坊版。','Six 40–45 min no-code lessons in Chinese, plus a 70-min workshop version.'],
-['02','🧒 高小 P5–P6（英）','🧒 Primary P5–P6 (EN)','英文版 6 節課。','Six no-code lessons, English edition. Complete Lesson01→06 in order, one portfolio page per lesson.'],
-['03','🧑‍🔬 高中 S4–S6（中）','🧑‍🔬 Secondary S4–S6 (ZH)','12 單元，每單元：投影片 + 工作紙 + Colab 筆記本（教師模式另顯示答案）。按 Unit01→12 完成，最後交成果檔案。','12 units in Chinese: slides, worksheet, Colab notebook (+ teacher key).'],
-['04','🧑‍🔬 高中 S4–S6（英）','🧑‍🔬 Secondary S4–S6 (EN)','英文版 12 單元。','12 units, each with slides, worksheet and Colab notebook (teacher key in Teacher mode). Work Unit01→12, then submit the final portfolio.'],
-['05','🧪 進階選修','🧪 Electives','選修 A：代謝 FBA ・ 選修 B：微針 PK/PD ・ 選修 C：酵素對接與 Langmuir 動力學。','Elective A: metabolic FBA · B: microneedle PK/PD · C: enzyme docking & Langmuir kinetics.'],
-['06','📚 教師參考寶典','📚 Reference Library','三冊深度參考書（教師與 iGEM 隊伍）。','Three-volume in-depth reference for teachers and iGEM teams.'],
-['07','🗄️ 舊版存檔','🗄️ Legacy Archive','舊版六單元教材（僅供教師參考）。','Legacy 6-module edition, teacher reference only.'],
-['08','📊 研究報告','📊 Research Report','教育研究與課程評鑑報告（中英）及圖表。','Bilingual educational research report and figures.']];
+['01','🧒 高小 P5–P6（中文版）','🧒 Primary P5–P6 (ZH)','6 節課（每節 40–45 分鐘，零程式）＋全套中文教科書，按 Lesson01→06 順序完成檔案頁，亦附 70 分鐘工作坊版。','Six 40–45 min no-code lessons in Chinese, plus full textbooks and 70-min workshop.'],
+['02','🧒 高小 P5–P6（英文版）','🧒 Primary P5–P6 (English)','Six 40–45 min no-code lessons in English, plus 3 complete P5–P6 English textbooks. Complete Lesson01→06 in order.','Six 40–45 min no-code lessons in English, plus 3 complete P5–P6 English textbooks. Complete Lesson01→06 in order.'],
+['03','🧑‍🔬 高中 S4–S6（中文版）','🧑‍🔬 Secondary S4–S6 (ZH)','12 單元完整中文版：投影片 + 單元課本 + 工作紙 + Colab 筆記本（教師模式顯示答案）。按 Unit01→12 完成。','12 units in Chinese: slides, textbooks, worksheets, Colab notebooks (+ teacher keys).'],
+['04','🧑‍🔬 高中 S4–S6（英文版）','🧑‍🔬 Secondary S4–S6 (English)','12 units complete English (EMI) edition: slides, unit textbooks, worksheets, and Colab notebooks (teacher keys in Teacher mode). Work Unit01→12 in order.','12 units complete English (EMI) edition: slides, unit textbooks, worksheets, and Colab notebooks (teacher keys in Teacher mode). Work Unit01→12 in order.'],
+['05','🧪 進階選修','🧪 Electives','選修 A：代謝 FBA ・ 選修 B：微針 PK/PD ・ 選修 C：酵素對接與 Langmuir（Colab 筆記本分中／英，投影片與工作紙為中英雙語教材）。','Elective A: Metabolic FBA · B: Microneedle PK/PD · C: Enzyme Docking & Langmuir (Colab notebooks follow your language; shared slides/worksheets are bilingual).'],
+['06','📚 教師參考寶典','📚 Reference Library','三冊深度參考書（中英雙語深度自學與教師手冊）。','Three-volume in-depth reference library (bilingual Chinese/English editions for teachers & iGEM teams).'],
+['07','🗄️ 舊版存檔','🗄️ Legacy Archive','舊版六單元教材（僅供教師參考）。','Legacy 6-module edition (bilingual teacher reference only).'],
+['08','📊 研究報告','📊 Research Report','教育研究與課程評鑑報告（中文版）及量化圖表。','Educational Research & Curriculum Evaluation Report (English edition) and analytical figures.']];
 const M=window.MANIFEST;
 function t(zh,en){return L==='zh'?zh:en}
+function syncTrackToLang(){
+ if(L==='en'){if(cur==='01')cur='02';if(cur==='03')cur='04';}
+ else{if(cur==='02')cur='01';if(cur==='04')cur='03';}
+ localStorage.setItem('track',cur);
+}
+function setLang(newL){
+ L=newL;localStorage.setItem('lang',L);syncTrackToLang();render();
+}
+function matchLangFile(f){
+ const name=f.p.split('/').pop();
+ if(L==='zh'){
+  if(/^EN_|_EN\.(ipynb|md)$/i.test(name))return false;
+ }else{
+  if(/^ZH_|_ZH\.(ipynb|md)$/i.test(name))return false;
+ }
+ return true;
+}
+function isBilingualShared(f){
+ const name=f.p.split('/').pop();
+ return /^(05|06|07)_/.test(f.p)&&!/(_EN|_ZH)\./i.test(name);
+}
 function applyLang(){document.querySelectorAll('[data-zh]').forEach(e=>{const s=e.querySelector('small');const v=e.dataset[L];if(s){e.firstChild.nodeValue=v;s.textContent=s.dataset[L]}else e.textContent=v});document.documentElement.lang=L==='zh'?'zh-Hant':'en'}
 function links(f){const url=BASE+'materials/'+encodeURI(f.p);const a=[];
  if(f.e==='ipynb')a.push(`<a target="_blank" href="https://colab.research.google.com/github/${REPO}/blob/main/materials/${encodeURI(f.p)}">▶ Colab</a>`);
@@ -106,24 +135,31 @@ function links(f){const url=BASE+'materials/'+encodeURI(f.p);const a=[];
  if(f.e==='md')a.push(`<a href="report.html?file=${encodeURIComponent('materials/'+f.p)}">${t('閱讀','Read')}</a>`);
  if(f.e==='svg')a.push(`<a target="_blank" href="${url}">${t('檢視','View')}</a>`);
  a.push(`<a href="${url}" download>⬇</a>`);return a.join('')}
-function render(){applyLang();
+function render(){applyLang();syncTrackToLang();
  if(!teacher&&(cur==='06'||cur==='07')){cur='00';localStorage.setItem('track',cur);}
+ document.getElementById('langZh').classList.toggle('on',L==='zh');
+ document.getElementById('langEn').classList.toggle('on',L==='en');
+ document.getElementById('repLink').href='report.html?lang='+L;
  document.getElementById('mStu').classList.toggle('on',!teacher);document.getElementById('mTea').classList.toggle('on',teacher);
- document.getElementById('tabs').innerHTML=TRACKS.filter(x=>teacher||!['06','07'].includes(x[0])).map(x=>`<button class="tab ${x[0]===cur?'on':''}" data-k="${x[0]}">${t(x[1],x[2])}</button>`).join('');
- const T=TRACKS.find(x=>x[0]===cur)||TRACKS[0];document.getElementById('intro').textContent=t(T[3],T[4]);
+ const hideOpposite=L==='zh'?['02','04']:['01','03'];
+ document.getElementById('tabs').innerHTML=TRACKS.filter(x=>(teacher||!['06','07'].includes(x[0]))&&!hideOpposite.includes(x[0])).map(x=>`<button class="tab ${x[0]===cur?'on':''}" data-k="${x[0]}">${t(x[1],x[2])}</button>`).join('');
+ const T=TRACKS.find(x=>x[0]===cur)||TRACKS[0];
+ const edBadge=L==='zh'?'<span class="ed-badge ed-zh">繁體中文版 (CMI)</span>':'<span class="ed-badge ed-en">English Edition (EMI)</span>';
+ document.getElementById('intro').innerHTML=edBadge+t(T[3],T[4]);
  const q=document.getElementById('q').value.toLowerCase();
- let files=M.filter(f=>f.p.startsWith(cur+'_')&&(teacher||f.r==='student')&&f.p.toLowerCase().includes(q));
+ let files=M.filter(f=>f.p.startsWith(cur+'_')&&(teacher||f.r==='student')&&matchLangFile(f)&&f.p.toLowerCase().includes(q));
  const groups={};const ov=t('總覽與總教材','Overview & master materials');files.forEach(f=>{const parts=f.p.split('/');const g=parts.length>2?parts[1]:ov;(groups[g]=groups[g]||[]).push(f)});
  const rank=g=>g===ov?0:(/^(Lesson|Unit)\d+/i.test(g)||/^Elective_/i.test(g)?1:2);
  const keys=Object.keys(groups).sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b));
- document.getElementById('grid').innerHTML=keys.map(g=>{const id=cur+'/'+g;return `<div class="card"><h3>${g.replace(/_/g,' ')}<label><input type="checkbox" data-id="${id}" ${done[id]?'checked':''}>${t('已完成','Done')}</label></h3>${groups[g].map(f=>`<div class="file"><span class="tag ${f.e}">${f.e}</span><span class="fn">${f.p.split('/').pop()}${f.r==='teacher'?`<span class="teach">${t('教師','Teacher')}</span>`:''}</span><span class="acts">${links(f)}</span></div>`).join('')}</div>`}).join('')||`<p>${t('沒有符合的檔案。','No matching files.')}</p>`;
+ document.getElementById('grid').innerHTML=keys.map(g=>{const id=cur+'/'+g;return `<div class="card"><h3>${g.replace(/_/g,' ')}<label><input type="checkbox" data-id="${id}" ${done[id]?'checked':''}>${t('已完成','Done')}</label></h3>${groups[g].map(f=>`<div class="file"><span class="tag ${f.e}">${f.e}</span><span class="fn">${f.p.split('/').pop()}${f.r==='teacher'?`<span class="teach">${t('教師','Teacher')}</span>`:''}${isBilingualShared(f)?`<span class="bi">${t('中英雙語','Bilingual')}</span>`:''}</span><span class="acts">${links(f)}</span></div>`).join('')}</div>`}).join('')||`<p>${t('沒有符合的檔案。','No matching files.')}</p>`;
  const ids=keys.map(g=>cur+'/'+g);const n=ids.filter(i=>done[i]).length;document.getElementById('pbar').style.width=(ids.length?n/ids.length*100:0)+'%';
  const nb=M.filter(f=>f.e==='ipynb').length,sl=M.filter(f=>f.e==='pptx').length;
  document.getElementById('stats').innerHTML=[[M.length,t('份教材','files')],[sl,t('套投影片','slide decks')],[nb,t('份 Colab 筆記本','Colab notebooks')],['6 + 12',t('課 / 單元','lessons / units')],['ZH · EN',t('雙語','bilingual')]].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}
 document.addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;localStorage.setItem('track',k);render()}});
 document.addEventListener('change',e=>{const id=e.target.dataset.id;if(id){done[id]=e.target.checked;localStorage.setItem('done',JSON.stringify(done));render()}});
 document.getElementById('q').oninput=render;
-document.getElementById('lang').onclick=()=>{L=L==='zh'?'en':'zh';localStorage.setItem('lang',L);render()};
+document.getElementById('langZh').onclick=()=>setLang('zh');
+document.getElementById('langEn').onclick=()=>setLang('en');
 document.getElementById('mStu').onclick=()=>{teacher=false;localStorage.setItem('teacher','0');render()};
 document.getElementById('mTea').onclick=()=>{teacher=true;localStorage.setItem('teacher','1');render()};
 render();
