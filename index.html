@@ -8,37 +8,51 @@
 :root{--bg:#f6f8fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--pri:#0e7490;--acc:#10b981;--warn:#f59e0b}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,'Noto Sans TC',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-header{background:linear-gradient(120deg,#0f172a,#0e7490);color:#fff;padding:36px 20px 28px}
+header{background:linear-gradient(120deg,#0f172a,#0e7490);color:#fff;padding:34px 20px 28px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-h1{font-size:1.9rem;font-weight:800}h1 small{display:block;font-size:1rem;font-weight:500;opacity:.8;margin-top:4px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem;text-decoration:none}
-.btn.on{background:#fff;color:#0f172a}
-.btn.sim{background:linear-gradient(135deg,#10b981,#06b6d4);color:#042f2e;border-color:transparent;font-weight:700}
-.sim-banner{background:linear-gradient(120deg,#0f172a,#134e4a);color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;box-shadow:0 8px 24px rgba(15,23,42,.12)}
-.sim-banner h2{font-size:1.15rem;margin-bottom:4px}
-.sim-banner p{font-size:.86rem;color:#cbd5e1;margin-bottom:8px}
+h1{font-size:1.85rem;font-weight:800}h1 small{display:block;font-size:.98rem;font-weight:500;opacity:.82;margin-top:4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.88rem;text-decoration:none;transition:.15s}
+.btn:hover{background:rgba(255,255,255,.2)}
+.btn.on{background:#fff;color:#0f172a;font-weight:700}
+.btn.sim{background:linear-gradient(135deg,#10b981,#06b6d4);color:#042f2e;border-color:transparent;font-weight:800}
+.sim-banner{background:linear-gradient(120deg,#0f172a,#134e4a);color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;box-shadow:0 8px 24px rgba(15,23,42,.12)}
+.sim-banner h2{font-size:1.12rem;margin-bottom:4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sim-prog-pill{font-size:.74rem;font-weight:800;background:rgba(52,211,153,.2);color:#6ee7b7;border:1px solid rgba(52,211,153,.4);padding:2px 9px;border-radius:999px}
+.sim-banner p{font-size:.85rem;color:#cbd5e1;margin-bottom:10px}
 .sim-chips{display:flex;flex-wrap:wrap;gap:6px}
-.sim-chip{font-size:.74rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:2px 8px;border-radius:999px;color:#e2e8f0}
+.sim-chip{font-size:.73rem;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);padding:3px 9px;border-radius:999px;color:#e2e8f0;text-decoration:none;transition:.15s}
+.sim-chip:hover{background:rgba(52,211,153,.25);border-color:#34d399;color:#fff}
+.sim-chip.cleared{background:rgba(16,185,129,.22);border-color:#34d399;color:#a7f3d0}
 .sim-cta{background:linear-gradient(135deg,#34d399,#22d3ee);color:#042f2e;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:800;font-size:.92rem;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:-18px auto 24px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
-.stat b{font-size:1.5rem;color:var(--pri);display:block}
-.stat span{font-size:.8rem;color:var(--mut)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.tab{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-size:.9rem}
+.quick-role{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.84rem}
+.quick-role strong{color:var(--mut);margin-right:4px}
+.qbtn{border:1px solid var(--line);background:#f8fafc;color:var(--ink);padding:5px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.82rem;font-weight:700;transition:.15s}
+.qbtn:hover{border-color:var(--pri);color:var(--pri);background:#ecfeff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:-18px auto 20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}
+.stat b{font-size:1.45rem;color:var(--pri);display:block}
+.stat span{font-size:.79rem;color:var(--mut)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-size:.88rem;font-weight:600}
 .tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
-.intro{background:#fff;border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:.93rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
-.card h3{font-size:1rem;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.intro{background:#fff;border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:10px;padding:13px 16px;margin-bottom:14px;font-size:.91rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;transition:box-shadow .25s,border-color .25s}
+.card.hl{border-color:#06b6d4;box-shadow:0 0 0 3px rgba(6,182,212,.25)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.card h3{font-size:1rem;font-weight:800}
+.card-tools{display:flex;align-items:center;gap:8px}
+.sim-mini{font-size:.73rem;font-weight:800;background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc;padding:3px 9px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.sim-mini:hover{background:#0e7490;color:#fff}
 .card label{font-size:.78rem;color:var(--mut);display:flex;gap:4px;align-items:center;white-space:nowrap;cursor:pointer}
-.file{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:.86rem}
+.file{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:.85rem}
 .file:first-of-type{border-top:none}
-.tag{font-size:.68rem;font-weight:700;padding:2px 6px;border-radius:5px;text-transform:uppercase;flex-shrink:0}
+.tag{font-size:.67rem;font-weight:700;padding:2px 6px;border-radius:5px;text-transform:uppercase;flex-shrink:0}
 .docx{background:#dbeafe;color:#1e40af}.pptx{background:#ffedd5;color:#9a3412}.ipynb{background:#dcfce7;color:#166534}.csv,.md,.svg{background:#f1f5f9;color:#475569}
-.fn{flex:1;word-break:break-all}
-.acts a{font-size:.76rem;margin-left:6px;color:var(--pri);text-decoration:none;font-weight:600;white-space:nowrap}
+.fn{flex:1;word-break:break-word}
+.fn small{display:block;font-size:.71rem;color:var(--mut)}
+.acts a{font-size:.76rem;margin-left:6px;color:var(--pri);text-decoration:none;font-weight:700;white-space:nowrap}
 .teach{background:#fef3c7;color:#92400e;font-size:.65rem;padding:1px 5px;border-radius:4px;margin-left:4px}
 .bi{background:#e0e7ff;color:#3730a3;font-size:.65rem;padding:1px 5px;border-radius:4px;margin-left:4px}
 .lang-seg{display:inline-flex;border-radius:999px;border:1px solid rgba(255,255,255,.4);overflow:hidden}
@@ -46,7 +60,7 @@ h1{font-size:1.9rem;font-weight:800}h1 small{display:block;font-size:1rem;font-w
 .ed-badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-right:8px}
 .ed-zh{background:#dcfce7;color:#166534}
 .ed-en{background:#dbeafe;color:#1e40af}
-.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--acc);width:0}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
 input[type=search]{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:14px}
 footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px}
 </style>
@@ -61,107 +75,208 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px}
 </div>
 <button class="btn on" id="mStu" data-zh="🎒 學生模式" data-en="🎒 Student mode">🎒 學生模式</button>
 <button class="btn" id="mTea" data-zh="🍎 教師模式（顯示教案與答案）" data-en="🍎 Teacher mode (show plans & keys)">🍎 教師模式（顯示教案與答案）</button>
-<a class="btn sim" href="simulator.html" data-zh="🧪 Dry Lab 互動模擬器" data-en="🧪 Dry Lab Simulator">🧪 Dry Lab 互動模擬器</a>
+<a class="btn sim" id="navSim" href="simulator.html" data-zh="🧪 Dry Lab 互動模擬器 v2.0" data-en="🧪 Dry Lab Simulator v2.0">🧪 Dry Lab 互動模擬器 v2.0</a>
 <a class="btn" id="repLink" href="report.html?lang=zh" data-zh="📊 教育研究報告" data-en="📊 Research Report">📊 教育研究報告</a>
 <a class="btn" href="https://jackyyuen-28.github.io/" data-zh="🏠 返回主頁" data-en="🏠 Main Portal">🏠 返回主頁</a>
 </div></div></header>
+
 <main class="wrap">
 <div class="stats" id="stats"></div>
+
 <div class="sim-banner">
-<div>
-<h2 data-zh="🧪 iGEM Dry Lab 互動模擬器（6 大任務闖關）" data-en="🧪 iGEM Dry Lab Interactive Simulator (6 Lab Missions)">🧪 iGEM Dry Lab 互動模擬器（6 大任務闖關）</h2>
-<p data-zh="免安裝直接在瀏覽器操作與本課程 100% 同步的真實生物數學模型，邊玩邊掌握金獎 Dry Lab 建模思維！" data-en="Run real biological math models synchronized 100% with the curriculum right in your browser—master Gold-Medal Dry Lab modeling by doing!">免安裝直接在瀏覽器操作與本課程 100% 同步的真實生物數學模型，邊玩邊掌握金獎 Dry Lab 建模思維！</p>
-<div class="sim-chips">
-<span class="sim-chip">1. Growth ODE</span>
-<span class="sim-chip">2. Hill Switch</span>
-<span class="sim-chip">3. Stochastic Biosafety</span>
-<span class="sim-chip">4. Spatial PDE</span>
-<span class="sim-chip">5. 96-Well Curve Fit</span>
-<span class="sim-chip">6. Drug PK &amp; Tornado</span>
+  <div>
+    <h2><span data-zh="🧪 iGEM Dry Lab 互動模擬器 v2.0（8 大任務闖關）" data-en="🧪 iGEM Dry Lab Interactive Simulator v2.0 (8 Lab Missions)">🧪 iGEM Dry Lab 互動模擬器 v2.0（8 大任務闖關）</span><span class="sim-prog-pill" id="simProgPill">0 / 8 已通關</span></h2>
+    <p data-zh="免安裝直接在瀏覽器操作與課程 100% 同步的生物數學模型，支援高小／高中分齡模式、雙穩態記憶、30秒擴散動畫與 PNG 匯出！" data-en="Run curriculum-synced biological math models right in your browser—with P5–P6 / S4–S6 modes, Toggle Switch memory, 30s PDE animation, and PNG export!">免安裝直接在瀏覽器操作與課程 100% 同步的生物數學模型，支援高小／高中分齡模式、雙穩態記憶、30秒擴散動畫與 PNG 匯出！</p>
+    <div class="sim-chips" id="simChips"></div>
+  </div>
+  <a class="sim-cta" id="simMainCta" href="simulator.html" data-zh="▶ 啟動乾實驗室模擬器" data-en="▶ Launch Dry Lab Simulator">▶ 啟動乾實驗室模擬器</a>
 </div>
+
+<div class="quick-role">
+  <strong data-zh="🧭 快速入口：" data-en="🧭 Quick Start:">🧭 快速入口：</strong>
+  <button class="qbtn" id="qrPri" data-zh="🧒 我是高小學生 (P5–P6)" data-en="🧒 Primary Student (P5–P6)">🧒 我是高小學生 (P5–P6)</button>
+  <button class="qbtn" id="qrSec" data-zh="🧑‍🔬 我是高中學生 (S4–S6)" data-en="🧑‍🔬 Secondary Student (S4–S6)">🧑‍🔬 我是高中學生 (S4–S6)</button>
+  <button class="qbtn" id="qrTea" data-zh="🍎 我是教師（開啟教案與答案）" data-en="🍎 Teacher (Show Keys & Guides)">🍎 我是教師（開啟教案與答案）</button>
 </div>
-<a class="sim-cta" href="simulator.html" data-zh="▶ 啟動乾實驗室模擬器" data-en="▶ Launch Dry Lab Simulator">▶ 啟動乾實驗室模擬器</a>
-</div>
+
 <div class="tabs" id="tabs"></div>
 <div class="intro" id="intro"></div>
 <div class="prog"><i id="pbar"></i></div>
 <input type="search" id="q" placeholder="Search files / 搜尋檔案…">
 <div class="grid" id="grid"></div>
 </main>
+
 <footer>© Jacky Yuen · iGEM Dry Lab Educational Materials · <span data-zh="筆記本可一鍵在 Google Colab 開啟，免安裝" data-en="Notebooks open in Google Colab with one click — no installation">筆記本可一鍵在 Google Colab 開啟，免安裝</span></footer>
-<script src="manifest.js?v=202612170152"></script>
+
+<script src="manifest.js?v=202612170935"></script>
 <script>
 const REPO='jackyyuen-28/igem-dry-lab';
 const BASE=location.origin+location.pathname.replace(/\/?index\.html$/,'').replace(/\/?$/,'/');
-let L=localStorage.getItem('lang')||'zh',teacher=localStorage.getItem('teacher')==='1',cur=localStorage.getItem('track')||'00';
+const QP=new URLSearchParams(location.search);
+let L=QP.get('lang')||localStorage.getItem('lang')||'zh';
+if(L!=='zh'&&L!=='en')L='zh';
+localStorage.setItem('lang',L);
+
+let teacher=localStorage.getItem('teacher')==='1';
+let cur=QP.get('track')||localStorage.getItem('track')||'00';
+const hlUnit=QP.get('unit')||'';
 const done=JSON.parse(localStorage.getItem('done')||'{}');
+
+const SIM_MISSIONS=[
+  {m:0,zh:'1. 細菌生長 ODE',en:'1. Growth ODE'},
+  {m:1,zh:'2. Hill 開關',en:'2. Hill Switch'},
+  {m:2,zh:'3. 雙穩態記憶',en:'3. Toggle Memory'},
+  {m:3,zh:'4. 隨機保安',en:'4. Stochastic'},
+  {m:4,zh:'5. 擴散動畫 PDE',en:'5. Spatial PDE'},
+  {m:5,zh:'6. 96孔擬合',en:'6. 96-Well Fit'},
+  {m:6,zh:'7. 雙向龍捲風',en:'7. Tornado'},
+  {m:7,zh:'8. 藥物 PK',en:'8. Drug PK'}
+];
+
+// Map curriculum unit folders directly to Simulator 2.0 missions
+const UNIT_SIM_MAP={
+  Lesson02:{m:1,lvl:'p5p6'},
+  Lesson03:{m:3,lvl:'p5p6'},
+  Lesson04:{m:4,lvl:'p5p6'},
+  Lesson05:{m:5,lvl:'p5p6'},
+  Unit03:{m:0,lvl:'s4s6'},
+  Unit04:{m:1,lvl:'s4s6'},
+  Unit05:{m:2,lvl:'s4s6'},
+  Unit06:{m:3,lvl:'s4s6'},
+  Unit07:{m:4,lvl:'s4s6'},
+  Unit08:{m:5,lvl:'s4s6'},
+  Unit09:{m:5,lvl:'s4s6'},
+  Unit11:{m:6,lvl:'s4s6'},
+  Elective_B_Transdermal_Microneedle_PKPD:{m:7,lvl:'s4s6'}
+};
+
 const TRACKS=[
-['00','🚀 開始這裡','🚀 Start Here','先讀三步上手卡：什麼是 .ipynb、如何用 Google Colab。再看課程總覽與 22 款工具全景手冊。','Read the 3-step Colab quick-start card first, then the course overview and 22-tool atlas.'],
-['01','🧒 高小 P5–P6（中文版）','🧒 Primary P5–P6 (ZH)','6 節課（每節 40–45 分鐘，零程式）＋全套中文教科書，按 Lesson01→06 順序完成檔案頁，亦附 70 分鐘工作坊版。','Six 40–45 min no-code lessons in Chinese, plus full textbooks and 70-min workshop.'],
-['02','🧒 高小 P5–P6（英文版）','🧒 Primary P5–P6 (English)','Six 40–45 min no-code lessons in English, plus 3 complete P5–P6 English textbooks. Complete Lesson01→06 in order.','Six 40–45 min no-code lessons in English, plus 3 complete P5–P6 English textbooks. Complete Lesson01→06 in order.'],
-['03','🧑‍🔬 高中 S4–S6（中文版）','🧑‍🔬 Secondary S4–S6 (ZH)','12 單元完整中文版：投影片 + 單元課本 + 工作紙 + Colab 筆記本（教師模式顯示答案）。按 Unit01→12 完成。','12 units in Chinese: slides, textbooks, worksheets, Colab notebooks (+ teacher keys).'],
-['04','🧑‍🔬 高中 S4–S6（英文版）','🧑‍🔬 Secondary S4–S6 (English)','12 units complete English (EMI) edition: slides, unit textbooks, worksheets, and Colab notebooks (teacher keys in Teacher mode). Work Unit01→12 in order.','12 units complete English (EMI) edition: slides, unit textbooks, worksheets, and Colab notebooks (teacher keys in Teacher mode). Work Unit01→12 in order.'],
-['05','🧪 進階選修','🧪 Electives','選修 A：代謝 FBA ・ 選修 B：微針 PK/PD ・ 選修 C：酵素對接與 Langmuir（Colab 筆記本分中／英，投影片與工作紙為中英雙語教材）。','Elective A: Metabolic FBA · B: Microneedle PK/PD · C: Enzyme Docking & Langmuir (Colab notebooks follow your language; shared slides/worksheets are bilingual).'],
+['00','🚀 開始這裡','🚀 Start Here','先讀三步上手卡：什麼是 .ipynb、如何用 Google Colab。再看課程總覽與 22 款工具全景手冊，或直接打開上方「互動模擬器 v2.0」。','Read the 3-step Colab quick-start card first, then the course overview and 22-tool atlas—or jump straight into Simulator v2.0 above.'],
+['01','🧒 高小 P5–P6（中文版）','🧒 Primary P5–P6 (ZH)','6 節課（每節 40–45 分鐘，零程式）＋全套中文教科書，按 Lesson01→06 順序完成檔案頁；有 🧪 標記的課次可直接開啟對應模擬器。','Six 40–45 min no-code lessons in Chinese, plus full textbooks and 70-min workshop.'],
+['02','🧒 高小 P5–P6（英文版）','🧒 Primary P5–P6 (English)','Six 40–45 min no-code lessons in English, plus 3 complete P5–P6 English textbooks. Click 🧪 on matching lessons to launch Simulator v2.0.','Six 40–45 min no-code lessons in English, plus 3 complete P5–P6 English textbooks. Click 🧪 on matching lessons to launch Simulator v2.0.'],
+['03','🧑‍🔬 高中 S4–S6（中文版）','🧑‍🔬 Secondary S4–S6 (ZH)','12 單元完整中文版：投影片 + 單元課本 + 工作紙 + Colab 筆記本（教師模式顯示答案）。每個建模單元均附 🧪 模擬器直達鍵。','12 units in Chinese: slides, textbooks, worksheets, Colab notebooks (+ teacher keys).'],
+['04','🧑‍🔬 高中 S4–S6（英文版）','🧑‍🔬 Secondary S4–S6 (English)','12 units complete English (EMI) edition: slides, unit textbooks, worksheets, and Colab notebooks (teacher keys in Teacher mode), linked directly to Simulator v2.0.','12 units complete English (EMI) edition: slides, unit textbooks, worksheets, and Colab notebooks (teacher keys in Teacher mode), linked directly to Simulator v2.0.'],
+['05','🧪 進階選修','🧪 Electives','選修 A：代謝 FBA ・ 選修 B：微針 PK/PD（附對應模擬器） ・ 選修 C：酵素對接與 Langmuir。','Elective A: Metabolic FBA · B: Microneedle PK/PD (with Simulator link) · C: Enzyme Docking & Langmuir.'],
 ['06','📚 教師參考寶典','📚 Reference Library','三冊深度參考書（中英雙語深度自學與教師手冊）。','Three-volume in-depth reference library (bilingual Chinese/English editions for teachers & iGEM teams).'],
 ['07','🗄️ 舊版存檔','🗄️ Legacy Archive','舊版六單元教材（僅供教師參考）。','Legacy 6-module edition (bilingual teacher reference only).'],
 ['08','📊 研究報告','📊 Research Report','教育研究與課程評鑑報告（中文版）及量化圖表。','Educational Research & Curriculum Evaluation Report (English edition) and analytical figures.']];
-const M=window.MANIFEST;
+
+const M=window.MANIFEST||[];
 function t(zh,en){return L==='zh'?zh:en}
+
+function friendlyName(raw){
+  if(/Slides/i.test(raw)) return t('📊 課堂投影片','📊 Lesson Slides');
+  if(/TeacherKey|LessonPlan/i.test(raw)) return t('🍎 教師教案與標準答案','🍎 Teacher Plan & Answer Key');
+  if(/Textbook/i.test(raw)) return t('📘 單元課本 / 教科書','📘 Textbook');
+  if(/Worksheet/i.test(raw)) return t('📝 學生工作紙','📝 Student Worksheet');
+  if(/Portfolio_Page/i.test(raw)) return t('🗂️ 學習檔案頁','🗂️ Portfolio Page');
+  if(/\.ipynb$/i.test(raw)) return t('💻 Google Colab 互動筆記本','💻 Google Colab Notebook');
+  if(/\.csv$/i.test(raw)) return t('📈 96 孔板實測原始數據','📈 96-Well Raw Dataset');
+  return raw;
+}
+
 function syncTrackToLang(){
- if(L==='en'){if(cur==='01')cur='02';if(cur==='03')cur='04';}
- else{if(cur==='02')cur='01';if(cur==='04')cur='03';}
- localStorage.setItem('track',cur);
+  if(L==='en'){if(cur==='01')cur='02';if(cur==='03')cur='04';}
+  else{if(cur==='02')cur='01';if(cur==='04')cur='03';}
+  localStorage.setItem('track',cur);
 }
-function setLang(newL){
- L=newL;localStorage.setItem('lang',L);syncTrackToLang();render();
-}
+function setLang(newL){L=newL;localStorage.setItem('lang',L);syncTrackToLang();render();}
 function matchLangFile(f){
- const name=f.p.split('/').pop();
- if(L==='zh'){
-  if(/^EN_|_EN\.(ipynb|md)$/i.test(name))return false;
- }else{
-  if(/^ZH_|_ZH\.(ipynb|md)$/i.test(name))return false;
- }
- return true;
+  const name=f.p.split('/').pop();
+  if(L==='zh'){if(/^EN_|_EN\.(ipynb|md)$/i.test(name))return false;}
+  else{if(/^ZH_|_ZH\.(ipynb|md)$/i.test(name))return false;}
+  return true;
 }
 function isBilingualShared(f){
- const name=f.p.split('/').pop();
- return /^(05|06|07)_/.test(f.p)&&!/(_EN|_ZH)\./i.test(name);
+  const name=f.p.split('/').pop();
+  return /^(05|06|07)_/.test(f.p)&&!/(_EN|_ZH)\./i.test(name);
 }
-function applyLang(){document.querySelectorAll('[data-zh]').forEach(e=>{const s=e.querySelector('small');const v=e.dataset[L];if(s){e.firstChild.nodeValue=v;s.textContent=s.dataset[L]}else e.textContent=v});document.documentElement.lang=L==='zh'?'zh-Hant':'en'}
-function links(f){const url=BASE+'materials/'+encodeURI(f.p);const a=[];
- if(f.e==='ipynb')a.push(`<a target="_blank" href="https://colab.research.google.com/github/${REPO}/blob/main/materials/${encodeURI(f.p)}">▶ Colab</a>`);
- if(f.e==='docx'||f.e==='pptx')a.push(`<a target="_blank" href="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(url)}">${t('預覽','View')}</a>`);
- if(f.e==='md')a.push(`<a href="report.html?file=${encodeURIComponent('materials/'+f.p)}">${t('閱讀','Read')}</a>`);
- if(f.e==='svg')a.push(`<a target="_blank" href="${url}">${t('檢視','View')}</a>`);
- a.push(`<a href="${url}" download>⬇</a>`);return a.join('')}
-function render(){applyLang();syncTrackToLang();
- if(!teacher&&(cur==='06'||cur==='07')){cur='00';localStorage.setItem('track',cur);}
- document.getElementById('langZh').classList.toggle('on',L==='zh');
- document.getElementById('langEn').classList.toggle('on',L==='en');
- document.getElementById('repLink').href='report.html?lang='+L;
- document.getElementById('mStu').classList.toggle('on',!teacher);document.getElementById('mTea').classList.toggle('on',teacher);
- const hideOpposite=L==='zh'?['02','04']:['01','03'];
- document.getElementById('tabs').innerHTML=TRACKS.filter(x=>(teacher||!['06','07'].includes(x[0]))&&!hideOpposite.includes(x[0])).map(x=>`<button class="tab ${x[0]===cur?'on':''}" data-k="${x[0]}">${t(x[1],x[2])}</button>`).join('');
- const T=TRACKS.find(x=>x[0]===cur)||TRACKS[0];
- const edBadge=L==='zh'?'<span class="ed-badge ed-zh">繁體中文版 (CMI)</span>':'<span class="ed-badge ed-en">English Edition (EMI)</span>';
- document.getElementById('intro').innerHTML=edBadge+t(T[3],T[4]);
- const q=document.getElementById('q').value.toLowerCase();
- let files=M.filter(f=>f.p.startsWith(cur+'_')&&(teacher||f.r==='student')&&matchLangFile(f)&&f.p.toLowerCase().includes(q));
- const groups={};const ov=t('總覽與總教材','Overview & master materials');files.forEach(f=>{const parts=f.p.split('/');const g=parts.length>2?parts[1]:ov;(groups[g]=groups[g]||[]).push(f)});
- const rank=g=>g===ov?0:(/^(Lesson|Unit)\d+/i.test(g)||/^Elective_/i.test(g)?1:2);
- const keys=Object.keys(groups).sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b));
- document.getElementById('grid').innerHTML=keys.map(g=>{const id=cur+'/'+g;return `<div class="card"><h3>${g.replace(/_/g,' ')}<label><input type="checkbox" data-id="${id}" ${done[id]?'checked':''}>${t('已完成','Done')}</label></h3>${groups[g].map(f=>`<div class="file"><span class="tag ${f.e}">${f.e}</span><span class="fn">${f.p.split('/').pop()}${f.r==='teacher'?`<span class="teach">${t('教師','Teacher')}</span>`:''}${isBilingualShared(f)?`<span class="bi">${t('中英雙語','Bilingual')}</span>`:''}</span><span class="acts">${links(f)}</span></div>`).join('')}</div>`}).join('')||`<p>${t('沒有符合的檔案。','No matching files.')}</p>`;
- const ids=keys.map(g=>cur+'/'+g);const n=ids.filter(i=>done[i]).length;document.getElementById('pbar').style.width=(ids.length?n/ids.length*100:0)+'%';
- const nb=M.filter(f=>f.e==='ipynb').length,sl=M.filter(f=>f.e==='pptx').length;
- document.getElementById('stats').innerHTML=[[M.length,t('份教材','files')],[sl,t('套投影片','slide decks')],[nb,t('份 Colab 筆記本','Colab notebooks')],['6 + 12',t('課 / 單元','lessons / units')],['ZH · EN',t('雙語','bilingual')]].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}
-document.addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;localStorage.setItem('track',k);render()}});
-document.addEventListener('change',e=>{const id=e.target.dataset.id;if(id){done[id]=e.target.checked;localStorage.setItem('done',JSON.stringify(done));render()}});
+function applyLang(){
+  document.querySelectorAll('[data-zh]').forEach(e=>{
+    const s=e.querySelector('small');const v=e.dataset[L];
+    if(s){e.firstChild.nodeValue=v;s.textContent=s.dataset[L];}
+    else e.textContent=v;
+  });
+  document.documentElement.lang=L==='zh'?'zh-Hant':'en';
+}
+function links(f){
+  const url=BASE+'materials/'+encodeURI(f.p);const a=[];
+  if(f.e==='ipynb')a.push(`<a target="_blank" href="https://colab.research.google.com/github/${REPO}/blob/main/materials/${encodeURI(f.p)}">▶ Colab</a>`);
+  if(f.e==='docx'||f.e==='pptx')a.push(`<a target="_blank" href="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(url)}">${t('預覽','View')}</a>`);
+  if(f.e==='md')a.push(`<a href="report.html?file=${encodeURIComponent('materials/'+f.p)}">${t('閱讀','Read')}</a>`);
+  if(f.e==='svg')a.push(`<a target="_blank" href="${url}">${t('檢視','View')}</a>`);
+  a.push(`<a href="${url}" download>⬇</a>`);return a.join('');
+}
+function renderSimBanner(){
+  const simDone=JSON.parse(localStorage.getItem('igem_sim_done_v2')||'{}');
+  const cleared=SIM_MISSIONS.filter(x=>simDone[x.m]).length;
+  document.getElementById('simProgPill').textContent=t(`${cleared} / 8 已通關`,`${cleared} / 8 Cleared`);
+  document.getElementById('simMainCta').href=`simulator.html?lang=${L}`;
+  document.getElementById('navSim').href=`simulator.html?lang=${L}`;
+  document.getElementById('simChips').innerHTML=SIM_MISSIONS.map(x=>
+    `<a class="sim-chip ${simDone[x.m]?'cleared':''}" href="simulator.html?m=${x.m}&lang=${L}">${simDone[x.m]?'✓ ':''}${t(x.zh,x.en)}</a>`
+  ).join('');
+}
+function render(){
+  applyLang();syncTrackToLang();renderSimBanner();
+  if(!teacher&&(cur==='06'||cur==='07')){cur='00';localStorage.setItem('track',cur);}
+  document.getElementById('langZh').classList.toggle('on',L==='zh');
+  document.getElementById('langEn').classList.toggle('on',L==='en');
+  document.getElementById('repLink').href='report.html?lang='+L;
+  document.getElementById('mStu').classList.toggle('on',!teacher);
+  document.getElementById('mTea').classList.toggle('on',teacher);
+  const hideOpposite=L==='zh'?['02','04']:['01','03'];
+  document.getElementById('tabs').innerHTML=TRACKS.filter(x=>(teacher||!['06','07'].includes(x[0]))&&!hideOpposite.includes(x[0]))
+    .map(x=>`<button class="tab ${x[0]===cur?'on':''}" data-k="${x[0]}">${t(x[1],x[2])}</button>`).join('');
+  const T=TRACKS.find(x=>x[0]===cur)||TRACKS[0];
+  const edBadge=L==='zh'?'<span class="ed-badge ed-zh">繁體中文版 (CMI)</span>':'<span class="ed-badge ed-en">English Edition (EMI)</span>';
+  document.getElementById('intro').innerHTML=edBadge+t(T[3],T[4]);
+  const q=document.getElementById('q').value.toLowerCase();
+  let files=M.filter(f=>f.p.startsWith(cur+'_')&&(teacher||f.r==='student')&&matchLangFile(f)&&f.p.toLowerCase().includes(q));
+  const groups={};const ov=t('總覽與總教材','Overview & master materials');
+  files.forEach(f=>{const parts=f.p.split('/');const g=parts.length>2?parts[1]:ov;(groups[g]=groups[g]||[]).push(f);});
+  const rank=g=>g===ov?0:(/^(Lesson|Unit)\d+/i.test(g)||/^Elective_/i.test(g)?1:2);
+  const keys=Object.keys(groups).sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b));
+  document.getElementById('grid').innerHTML=keys.map(g=>{
+    const id=cur+'/'+g;
+    const simInfo=UNIT_SIM_MAP[g];
+    const simBtn=simInfo?`<a class="sim-mini" href="simulator.html?m=${simInfo.m}&level=${simInfo.lvl}&lang=${L}">🧪 ${t('開啟模擬器','Simulator')}</a>`:'';
+    const isHl=hlUnit&&g===hlUnit;
+    return `<div class="card ${isHl?'hl':''}" data-unit="${g}">
+      <div class="card-head">
+        <h3>${g.replace(/_/g,' ')}</h3>
+        <div class="card-tools">${simBtn}<label><input type="checkbox" data-id="${id}" ${done[id]?'checked':''}>${t('已完成','Done')}</label></div>
+      </div>
+      ${groups[g].map(f=>{
+        const raw=f.p.split('/').pop();
+        const nice=friendlyName(raw);
+        const showSub=nice!==raw;
+        return `<div class="file"><span class="tag ${f.e}">${f.e}</span><span class="fn" title="${raw}">${nice}${f.r==='teacher'?`<span class="teach">${t('教師','Teacher')}</span>`:''}${isBilingualShared(f)?`<span class="bi">${t('中英雙語','Bilingual')}</span>`:''}${showSub?`<small>${raw}</small>`:''}</span><span class="acts">${links(f)}</span></div>`;
+      }).join('')}
+    </div>`;
+  }).join('')||`<p>${t('沒有符合的檔案。','No matching files.')}</p>`;
+  const ids=keys.map(g=>cur+'/'+g);const n=ids.filter(i=>done[i]).length;
+  document.getElementById('pbar').style.width=(ids.length?n/ids.length*100:0)+'%';
+  const nb=M.filter(f=>f.e==='ipynb').length,sl=M.filter(f=>f.e==='pptx').length;
+  document.getElementById('stats').innerHTML=[
+    [M.length,t('份教材','files')],[sl,t('套投影片','slide decks')],[nb,t('份 Colab 筆記本','Colab notebooks')],['8',t('大互動模擬任務','simulator missions')],['ZH · EN',t('雙語','bilingual')]
+  ].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+  if(hlUnit){
+    const target=document.querySelector(`.card[data-unit="${CSS.escape(hlUnit)}"]`);
+    if(target) setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'center'}),120);
+  }
+}
+
+document.addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;localStorage.setItem('track',k);render();}});
+document.addEventListener('change',e=>{const id=e.target.dataset.id;if(id){done[id]=e.target.checked;localStorage.setItem('done',JSON.stringify(done));render();}});
 document.getElementById('q').oninput=render;
 document.getElementById('langZh').onclick=()=>setLang('zh');
 document.getElementById('langEn').onclick=()=>setLang('en');
-document.getElementById('mStu').onclick=()=>{teacher=false;localStorage.setItem('teacher','0');render()};
-document.getElementById('mTea').onclick=()=>{teacher=true;localStorage.setItem('teacher','1');render()};
+document.getElementById('mStu').onclick=()=>{teacher=false;localStorage.setItem('teacher','0');render();};
+document.getElementById('mTea').onclick=()=>{teacher=true;localStorage.setItem('teacher','1');render();};
+document.getElementById('qrPri').onclick=()=>{teacher=false;localStorage.setItem('teacher','0');cur=L==='zh'?'01':'02';localStorage.setItem('track',cur);render();};
+document.getElementById('qrSec').onclick=()=>{teacher=false;localStorage.setItem('teacher','0');cur=L==='zh'?'03':'04';localStorage.setItem('track',cur);render();};
+document.getElementById('qrTea').onclick=()=>{teacher=true;localStorage.setItem('teacher','1');cur=L==='zh'?'03':'04';localStorage.setItem('track',cur);render();};
 render();
 </script>
 </body></html>

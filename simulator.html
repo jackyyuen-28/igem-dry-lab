@@ -1,93 +1,154 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iGEM Dry Lab Interactive Simulator ｜ 乾實驗室互動模擬器</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iGEM Dry Lab Interactive Simulator v2.0 ｜ 乾實驗室互動模擬器</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f7fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--pri:#0e7490;--acc:#10b981;--warn:#f59e0b;--bad:#dc2626}
+:root{
+  --bg:#f4f7fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;
+  --pri:#0e7490;--pri-d:#155e75;--acc:#10b981;--warn:#f59e0b;--bad:#dc2626;--vio:#7c3aed
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,'Noto Sans TC',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:44px}
-header{background:linear-gradient(120deg,#0f172a,#0e7490 60%,#0f766e);color:#fff;padding:24px 20px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+body{font-family:Inter,'Noto Sans TC',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:48px}
+header{background:linear-gradient(120deg,#0f172a,#0e7490 58%,#0f766e);color:#fff;padding:22px 20px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-h1{font-size:1.55rem;font-weight:800}h1 small{display:block;font-size:.86rem;font-weight:500;color:#cbd5e1;margin-top:2px}
-.navs{display:flex;flex-wrap:wrap;gap:8px}
-.btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:7px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem;text-decoration:none;font-weight:600}
+h1{font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+h1 .ver{display:inline-block;font-size:.7rem;font-weight:800;background:rgba(52,211,153,.2);color:#6ee7b7;border:1px solid rgba(52,211,153,.4);padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}
+h1 small{display:block;font-size:.85rem;font-weight:500;color:#cbd5e1;margin-top:3px}
+.navs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.83rem;text-decoration:none;font-weight:600;transition:.15s}
 .btn:hover{background:rgba(255,255,255,.22)}
-.prog-bar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:18px auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
-.xp-track{flex:1;min-width:200px;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.seg{display:inline-flex;border-radius:999px;border:1px solid rgba(255,255,255,.38);overflow:hidden}
+.seg button{border:none;background:rgba(255,255,255,.08);color:#e2e8f0;padding:6px 12px;cursor:pointer;font:inherit;font-size:.8rem;font-weight:700;transition:.15s}
+.seg button.on{background:#fff;color:#0f172a}
+.prog-bar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 18px;margin:16px auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.xp-track{flex:1;min-width:180px;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
 .xp-fill{height:100%;background:linear-gradient(90deg,#10b981,#06b6d4);width:0;transition:width .35s ease}
 .gold-banner{display:none;background:linear-gradient(120deg,#fef3c7,#fde68a);border:1.5px solid #f59e0b;color:#78350f;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:700;text-align:center}
 .gold-banner.show{display:block}
-.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-bottom:18px}
-.mtab{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit;transition:.15s}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:16px}
+.mtab{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:9px 11px;text-align:left;cursor:pointer;font:inherit;transition:.15s}
 .mtab:hover{border-color:var(--pri)}
 .mtab.on{background:#0f172a;color:#fff;border-color:#0f172a}
-.mtab .mnum{font-size:.72rem;font-weight:700;opacity:.75;display:flex;justify-content:space-between}
-.mtab .mname{font-size:.86rem;font-weight:700;margin-top:2px}
-.mtab.done .mnum::after{content:"✓";color:#34d399;font-weight:900}
+.mtab .mnum{font-size:.69rem;font-weight:700;opacity:.75;display:flex;justify-content:space-between;align-items:center}
+.mtab .mname{font-size:.82rem;font-weight:700;margin-top:2px;line-height:1.3}
+.mtab .mnew{font-size:.62rem;background:#10b981;color:#fff;padding:1px 5px;border-radius:4px;font-weight:800}
+.mtab.done .mnum::after{content:"✓";color:#34d399;font-weight:900;font-size:.85rem}
 .lab-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(15,23,42,.05)}
-.lab-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
-.pair-pill{font-size:.76rem;font-weight:700;background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc;padding:4px 10px;border-radius:999px;text-decoration:none}
+.lab-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.lab-head h2{font-size:1.22rem;font-weight:800}
+.head-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pair-pill{font-size:.76rem;font-weight:700;background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc;padding:5px 11px;border-radius:999px;text-decoration:none}
+.pair-pill:hover{background:#cffafe}
 .mission-box{background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid #10b981;border-radius:10px;padding:11px 14px;margin-bottom:16px;font-size:.88rem}
 .mission-box.pass{background:#dcfce7;border-color:#22c55e}
-.lab-grid{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
-@media(max-width:860px){.lab-grid{grid-template-columns:1fr}}
+.lab-grid{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+@media(max-width:880px){.lab-grid{grid-template-columns:1fr}}
 .ctrl{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px}
 .ctrl-row{margin-bottom:12px}
-.ctrl-row label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;margin-bottom:4px}
+.ctrl-row label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;margin-bottom:4px;gap:8px}
 .ctrl-row input[type=range]{width:100%;accent-color:var(--pri);cursor:pointer}
-.act-btn{background:var(--pri);color:#fff;border:none;border-radius:9px;padding:8px 13px;font:inherit;font-size:.83rem;font-weight:700;cursor:pointer;margin-right:6px;margin-top:4px}
+.btn-group{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.act-btn{background:var(--pri);color:#fff;border:none;border-radius:9px;padding:7px 12px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;transition:.15s}
+.act-btn:hover{filter:brightness(1.06)}
+.act-btn:disabled{opacity:.48;cursor:not-allowed}
 .act-btn.sec{background:#e2e8f0;color:#0f172a}
 .act-btn.acc{background:#059669}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.act-btn.warn{background:#d97706}
+.act-btn.vio{background:#7c3aed}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-bottom:12px}
 .kpi{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
-.kpi span{display:block;font-size:.72rem;color:var(--mut);font-weight:600}
-.kpi b{font-family:'JetBrains Mono',monospace;font-size:1.05rem;color:var(--ink)}
-.kpi.ok b{color:#059669}.kpi.bad b{color:#dc2626}
-canvas{width:100%;height:340px;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}
-.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpi span{display:block;font-size:.71rem;color:var(--mut);font-weight:600}
+.kpi b{font-family:'JetBrains Mono',monospace;font-size:1.02rem;color:var(--ink)}
+.kpi.ok b{color:#059669}.kpi.bad b{color:#dc2626}.kpi.warn b{color:#d97706}
+canvas{width:100%;height:345px;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}
+canvas.strip-cv{height:58px;margin-bottom:8px;border-radius:10px}
+.subgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
 @media(max-width:780px){.subgrid{grid-template-columns:1fr}}
-.quiz-box{margin-top:12px;padding:10px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;font-size:.84rem}
+.quiz-box{margin-top:12px;padding:10px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;font-size:.83rem}
 .quiz-opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.qopt{padding:5px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;font:inherit;font-size:.82rem;font-weight:700}
+.qopt{padding:5px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;font:inherit;font-size:.8rem;font-weight:700}
 .qopt.sel{background:#0f172a;color:#fff;border-color:#0f172a}
-.note{font-size:.8rem;color:var(--mut);margin-top:8px}
+.note{font-size:.8rem;color:var(--mut);margin-top:4px}
+.formula-card{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:.76rem;color:#334155}
+details.code-box{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#0f172a;color:#e2e8f0;overflow:hidden}
+details.code-box summary{padding:9px 13px;font-size:.8rem;font-weight:700;cursor:pointer;background:#1e293b;display:flex;justify-content:space-between;align-items:center}
+details.code-box pre{padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:.74rem;overflow-x:auto;line-height:1.5;color:#bae6fd}
+.export-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:flex-end;align-items:center}
+.toast{position:fixed;bottom:20px;right:20px;background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:.84rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+.toast.show{opacity:1}
+.mini-pill{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#f1f5f9;color:#334155;border:1px solid var(--line);cursor:pointer}
+.mini-pill.on{background:#0e7490;color:#fff;border-color:#0e7490}
 </style>
 </head>
 <body>
 <header><div class="wrap top">
-<div>
-<h1 id="title">iGEM Dry Lab 互動模擬器<small id="sub">與 P5–P6 及 S4–S6 課程 100% 同步的六大生物數學實驗室</small></h1>
-</div>
-<div class="navs">
-<a class="btn" href="index.html" id="navHub">← 返回教材平台</a>
-<a class="btn" href="report.html?lang=zh" id="navRep">📊 研究報告</a>
-<a class="btn" href="https://jackyyuen-28.github.io/" id="navMain">🏠 返回主頁</a>
-<button class="btn" id="langBtn">EN / 中</button>
-</div>
+  <div>
+    <h1 id="title">iGEM Dry Lab 互動模擬器<span class="ver">v2.0</span><small id="sub">與 P5–P6 及 S4–S6 課程 100% 同步的八大生物數學實驗室</small></h1>
+  </div>
+  <div class="navs">
+    <div class="seg" role="group" aria-label="Level mode">
+      <button id="lvlPri">🧒 高小探究</button>
+      <button id="lvlSec">🧑‍🔬 高中建模</button>
+    </div>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="langZh">繁中</button>
+      <button id="langEn">EN</button>
+    </div>
+    <a class="btn" href="index.html" id="navHub">← 返回教材平台</a>
+    <a class="btn" href="report.html?lang=zh" id="navRep">📊 研究報告</a>
+    <a class="btn" href="https://jackyyuen-28.github.io/" id="navMain">🏠 主頁</a>
+  </div>
 </div></header>
 
 <main class="wrap">
-<div class="prog-bar">
-<div><strong id="progLbl">任務進度：0 / 6 已通關</strong> <span class="note" id="progHint">完成所有 6 個乾實驗室任務可解鎖金獎徽章</span></div>
-<div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
-<button class="act-btn sec" id="resetProg" style="margin:0">↺ 重設進度</button>
-</div>
+  <div class="prog-bar">
+    <div><strong id="progLbl">任務進度：0 / 8 已通關</strong> <span class="note" id="progHint">完成全部 8 個乾實驗室任務可解鎖金獎建模師徽章</span></div>
+    <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+    <button class="act-btn sec" id="resetProg" style="margin:0">↺ 重設進度</button>
+  </div>
 
-<div class="gold-banner" id="goldBanner">🏆 恭喜通關全部 6 大任務！你已解鎖「iGEM Dry Lab 金獎建模師徽章」（Gold Modeler Badge）！</div>
+  <div class="gold-banner" id="goldBanner">🏆 恭喜通關全部 8 大任務！你已解鎖「iGEM Dry Lab 金獎建模師徽章」（Gold Modeler Badge）！</div>
 
-<div class="tabs" id="mtabs"></div>
-
-<section class="lab-panel" id="panel"></section>
+  <div class="tabs" id="mtabs"></div>
+  <section class="lab-panel" id="panel"></section>
 </main>
+<div class="toast" id="toast"></div>
 
 <script>
-let L=localStorage.getItem('lang')||'zh';
-let curM=Number(localStorage.getItem('sim_m')||0);
-const done=JSON.parse(localStorage.getItem('igem_sim_done')||'{}');
+// --- URL Query Parsing & Persistent State ---
+const QP=new URLSearchParams(location.search);
+let L=QP.get('lang')||localStorage.getItem('lang')||'zh';
+if(L!=='zh'&&L!=='en')L='zh';
+localStorage.setItem('lang',L);
+
+let LVL=QP.get('level')||localStorage.getItem('sim_level')||'s4s6';
+if(LVL!=='p5p6'&&LVL!=='s4s6')LVL='s4s6';
+localStorage.setItem('sim_level',LVL);
+
+let curM=QP.has('m')?Math.max(0,Math.min(7,Number(QP.get('m'))||0)):Number(localStorage.getItem('sim_m')||0);
+if(curM<0||curM>7)curM=0;
+
+let done=JSON.parse(localStorage.getItem('igem_sim_done_v2')||'null');
+if(!done){
+  done={};
+  const oldDone=JSON.parse(localStorage.getItem('igem_sim_done')||'{}');
+  const remap={0:0,1:1,2:3,3:4,4:5,5:6};
+  Object.keys(oldDone).forEach(k=>{if(oldDone[k]&&remap[k]!==undefined)done[remap[k]]=true;});
+  if(Object.keys(done).length)localStorage.setItem('igem_sim_done_v2',JSON.stringify(done));
+}
 const t=(zh,en)=>L==='zh'?zh:en;
+const isPri=()=>LVL==='p5p6';
+
+function showToast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(showToast._tm);
+  showToast._tm=setTimeout(()=>el.classList.remove('show'),2200);
+}
 
 const CSV_DATA={
   ppb:[0,1,2.5,5,7.5,10,15,25,40],
@@ -98,66 +159,97 @@ const CSV_DATA={
 };
 
 const MISSIONS=[
-  {id:0,zh:'1. 細菌生長與歐拉法',en:'1. Growth & Euler ODE',pairZh:'P5–P6 建模 Ch.4 · S4–S6 Unit 03',pairEn:'P5–P6 Math Ch.4 · S4–S6 Unit 03'},
-  {id:1,zh:'2. Hill 生物發光開關',en:'2. Hill Biosensor Switch',pairZh:'P5–P6 L02 · S4–S6 Unit 04 · S5–S6 Ch.5',pairEn:'P5–P6 L02 · S4–S6 Unit 04 · S5–S6 Ch.5'},
-  {id:2,zh:'3. 單細胞隨機保安模擬',en:'3. Stochastic Biosafety',pairZh:'P5–P6 L03 · S4–S6 Unit 06',pairEn:'P5–P6 L03 · S4–S6 Unit 06'},
-  {id:3,zh:'4. 一維空間擴散與防串擾',en:'4. 1D Spatial Diffusion PDE',pairZh:'P5–P6 L04 · S4–S6 Unit 07',pairEn:'P5–P6 L04 · S4–S6 Unit 07'},
-  {id:4,zh:'5. 96 孔板清洗與曲線擬合',en:'5. 96-Well Fit & Cleaning',pairZh:'P5–P6 L05 · S4–S6 Units 08–09',pairEn:'P5–P6 L05 · S4–S6 Units 08–09'},
-  {id:5,zh:'6. 最佳藥濃與龍捲風敏感度',en:'6. Drug PK & Tornado',pairZh:'S4–S6 Unit 11 · S5–S6 Ch.4/8 · Elective B',pairEn:'S4–S6 Unit 11 · S5–S6 Ch.4/8 · Elective B'}
+  {id:0,zh:'1. 細菌生長與歐拉法',en:'1. Growth & Euler ODE',pairZh:'P5–P6 建模 Ch.4 · S4–S6 Unit 03',pairEn:'P5–P6 Math Ch.4 · S4–S6 Unit 03',trackZh:'03',trackEn:'04',unit:'Unit03'},
+  {id:1,zh:'2. Hill 生物發光開關',en:'2. Hill Biosensor Switch',pairZh:'P5–P6 L02 · S4–S6 Unit 04',pairEn:'P5–P6 L02 · S4–S6 Unit 04',trackZh:'03',trackEn:'04',unit:'Unit04',priTrackZh:'01',priTrackEn:'02',priUnit:'Lesson02'},
+  {id:2,zh:'3. 基因雙穩態記憶開關',en:'3. Toggle Switch Memory',pairZh:'S4–S6 Unit 05（雙穩態記憶）',pairEn:'S4–S6 Unit 05 (Bistable Memory)',trackZh:'03',trackEn:'04',unit:'Unit05',isNew:true},
+  {id:3,zh:'4. 單細胞隨機保安模擬',en:'4. Stochastic Biosafety',pairZh:'P5–P6 L03 · S4–S6 Unit 06',pairEn:'P5–P6 L03 · S4–S6 Unit 06',trackZh:'03',trackEn:'04',unit:'Unit06',priTrackZh:'01',priTrackEn:'02',priUnit:'Lesson03'},
+  {id:4,zh:'5. 一維空間擴散與防串擾',en:'5. 1D Spatial Diffusion PDE',pairZh:'P5–P6 L04 · S4–S6 Unit 07',pairEn:'P5–P6 L04 · S4–S6 Unit 07',trackZh:'03',trackEn:'04',unit:'Unit07',priTrackZh:'01',priTrackEn:'02',priUnit:'Lesson04'},
+  {id:5,zh:'6. 96 孔板清洗與曲線擬合',en:'6. 96-Well Fit & Residuals',pairZh:'P5–P6 L05 · S4–S6 Units 08–09',pairEn:'P5–P6 L05 · S4–S6 Units 08–09',trackZh:'03',trackEn:'04',unit:'Unit09',priTrackZh:'01',priTrackEn:'02',priUnit:'Lesson05'},
+  {id:6,zh:'7. 雙向龍捲風敏感度',en:'7. Bidirectional Tornado',pairZh:'S4–S6 Unit 11 · S5–S6 Ch.8',pairEn:'S4–S6 Unit 11 · S5–S6 Ch.8',trackZh:'03',trackEn:'04',unit:'Unit11'},
+  {id:7,zh:'8. 藥物動力學與治療窗',en:'8. Drug PK & Window',pairZh:'S5–S6 Ch.4 · 選修 B 微針 PK/PD',pairEn:'S5–S6 Ch.4 · Elective B PK/PD',trackZh:'05',trackEn:'05',unit:'Elective_B_Transdermal_Microneedle_PKPD'}
 ];
 
 // Persistent state per mission
 const S={
-  m1:{r:0.70,K:1.6,dt:1.50},
-  m2:{K:10.0,n:1.0,a0:120,Vmax:4000},
-  m3:{S0:5,trajs:null,breaches:0,pct:null},
-  m4:{dist:1.0,D:0.025,wall:false,profile:null,ctrlPct:0},
-  m5:{subBlank:false,K:7.0,n:1.5,Vmax:3500,a0:200},
-  m6:{D:22,ka:0.80,ke:0.20,quiz:''}
+  m1:{r:0.70,K:1.60,dt:1.50},
+  m2:{K:10.0,n:1.0,a0:120,Vmax:4000,unit:'ppb'},
+  m3:{alpha:4.0,n:2.5,pulse:0.0,resetPulse:false},
+  m4:{S0:5,mode:'walk',trajs:null,breaches:0,pct:null,detLine:5},
+  m5:{dist:1.0,D:0.025,wall:false,frames:null,frameIdx:60,playing:false,timer:null,ctrlIdx:14,wallIdx:9},
+  m6:{subBlank:false,K:7.0,n:1.5,Vmax:3500,a0:200,fitted:false},
+  m7:{pct:20,safeX:2,testX:15,K:9.45,n:2.82,Vmax:4208,a0:111,quiz:''},
+  m8:{D:22,ka:0.80,ke:0.20,secondDose:false,quiz:''}
 };
 
-function markPass(id,ok){
-  if(ok && !done[id]){done[id]=true;localStorage.setItem('igem_sim_done',JSON.stringify(done));updateProgress();}
+function stopM5Anim(){
+  if(S.m5.timer){clearInterval(S.m5.timer);S.m5.timer=null;}
+  S.m5.playing=false;
 }
+
+function markPass(id,ok){
+  if(ok && !done[id]){
+    done[id]=true;
+    localStorage.setItem('igem_sim_done_v2',JSON.stringify(done));
+    updateProgress();
+  }
+}
+
 function updateProgress(){
   const n=MISSIONS.filter(m=>done[m.id]).length;
-  document.getElementById('progLbl').textContent=t(`任務進度：${n} / 6 已通關`,`Mission Progress: ${n} / 6 Cleared`);
-  document.getElementById('xpFill').style.width=(n/6*100)+'%';
-  document.getElementById('goldBanner').classList.toggle('show',n===6);
+  document.getElementById('progLbl').textContent=t(`任務進度：${n} / 8 已通關`,`Mission Progress: ${n} / 8 Cleared`);
+  document.getElementById('xpFill').style.width=(n/8*100)+'%';
+  document.getElementById('goldBanner').classList.toggle('show',n===8);
   renderTabs();
 }
+
 function renderTabs(){
   document.getElementById('mtabs').innerHTML=MISSIONS.map(m=>
     `<button class="mtab ${curM===m.id?'on':''} ${done[m.id]?'done':''}" onclick="selectM(${m.id})">
-      <div class="mnum"><span>MISSION 0${m.id+1}</span></div>
+      <div class="mnum"><span>M0${m.id+1}</span>${m.isNew?`<span class="mnew">NEW</span>`:''}</div>
       <div class="mname">${t(m.zh,m.en)}</div>
     </button>`).join('');
 }
-function selectM(id){curM=id;localStorage.setItem('sim_m',id);renderTabs();renderPanel();}
 
-function setupCanvas(cv){
+function selectM(id){
+  stopM5Anim();
+  curM=id;
+  localStorage.setItem('sim_m',id);
+  const url=new URL(location.href);
+  url.searchParams.set('m',id);
+  history.replaceState(null,'',url.toString());
+  renderTabs();
+  renderPanel();
+}
+
+// --- Canvas Helpers ---
+function setupCanvas(cv,defaultH=345){
   const dpr=window.devicePixelRatio||1;
-  const w=cv.clientWidth||680, h=cv.clientHeight||340;
+  const w=cv.clientWidth||660, h=cv.clientHeight||defaultH;
   cv.width=w*dpr; cv.height=h*dpr;
   const ctx=cv.getContext('2d');
   ctx.setTransform(dpr,0,0,dpr,0,0);
   return {ctx,w,h};
 }
+
 function drawAxes(ctx,w,h,pad,xMin,xMax,yMin,yMax,xLbl,yLbl,xTicks=5,yTicks=5){
   const pw=w-pad.l-pad.r, ph=h-pad.t-pad.b;
   const tx=x=>pad.l+(x-xMin)/(xMax-xMin)*pw;
   const ty=y=>pad.t+ph-(y-yMin)/(yMax-yMin)*ph;
-  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);
   ctx.strokeStyle='#e2e8f0';ctx.lineWidth=1;ctx.font='11px JetBrains Mono,sans-serif';ctx.fillStyle='#64748b';
   for(let i=0;i<=yTicks;i++){
     const v=yMin+(yMax-yMin)*i/yTicks, y=ty(v);
     ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();
-    ctx.textAlign='right';ctx.fillText(v>=100?Math.round(v):v.toFixed(1),pad.l-6,y+4);
+    ctx.textAlign='right';
+    const lbl=Math.abs(v)>=100?Math.round(v):(Math.abs(v)>=10?v.toFixed(0):v.toFixed(1));
+    ctx.fillText(lbl,pad.l-6,y+4);
   }
   for(let i=0;i<=xTicks;i++){
     const v=xMin+(xMax-xMin)*i/xTicks, x=tx(v);
     ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,h-pad.b);ctx.stroke();
-    ctx.textAlign='center';ctx.fillText(v>=10?Math.round(v):v.toFixed(1),x,h-pad.b+16);
+    ctx.textAlign='center';
+    const lbl=Math.abs(v)>=10?Math.round(v):v.toFixed(1);
+    ctx.fillText(lbl,x,h-pad.b+16);
   }
   ctx.strokeStyle='#334155';ctx.lineWidth=1.5;
   ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,h-pad.b);ctx.lineTo(w-pad.r,h-pad.b);ctx.stroke();
@@ -167,34 +259,116 @@ function drawAxes(ctx,w,h,pad,xMin,xMax,yMin,yMax,xLbl,yLbl,xTicks=5,yTicks=5){
   return {tx,ty,pw,ph};
 }
 
-function renderPanel(){
-  const p=document.getElementById('panel');
-  const m=MISSIONS[curM];
-  const pair=`<a class="pair-pill" href="index.html">📘 ${t('對應教材：'+m.pairZh,'Curriculum: '+m.pairEn)}</a>`;
-  if(curM===0) renderM1(p,m,pair);
-  else if(curM===1) renderM2(p,m,pair);
-  else if(curM===2) renderM3(p,m,pair);
-  else if(curM===3) renderM4(p,m,pair);
-  else if(curM===4) renderM5(p,m,pair);
-  else renderM6(p,m,pair);
+function drawLegend(ctx,items,x,y){
+  ctx.save();
+  ctx.font='600 11px Inter,Noto Sans TC,sans-serif';
+  let maxW=0;
+  items.forEach(it=>{maxW=Math.max(maxW,ctx.measureText(it.label).width);});
+  const bw=maxW+34, bh=items.length*19+10;
+  ctx.fillStyle='rgba(255,255,255,0.92)';
+  ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;
+  ctx.beginPath();ctx.roundRect(x,y,bw,bh,7);ctx.fill();ctx.stroke();
+  items.forEach((it,i)=>{
+    const iy=y+15+i*19;
+    ctx.strokeStyle=it.color;ctx.lineWidth=it.dash?2:2.6;
+    if(it.dash)ctx.setLineDash([4,3]);else ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(x+9,iy-3);ctx.lineTo(x+25,iy-3);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#0f172a';ctx.textAlign='left';ctx.fillText(it.label,x+30,iy);
+  });
+  ctx.restore();
 }
 
-// --- MISSION 1: Logistic Growth & Euler ---
+// --- Export PNG & Lab Summary ---
+function exportCanvasPNG(canvasIds,filename,titleText){
+  const cvs=canvasIds.map(id=>document.getElementById(id)).filter(Boolean);
+  if(!cvs.length)return;
+  const pad=24, gap=14, headH=42;
+  const totalW=Math.max(...cvs.map(c=>c.width))+pad*2;
+  const totalH=headH+cvs.reduce((s,c)=>s+c.height,0)+gap*(cvs.length-1)+pad*2;
+  const out=document.createElement('canvas');
+  out.width=totalW;out.height=totalH;
+  const ctx=out.getContext('2d');
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,totalW,totalH);
+  ctx.fillStyle='#0f172a';ctx.font='bold 24px Inter,Noto Sans TC,sans-serif';
+  ctx.fillText(titleText,pad,pad+24);
+  let y=pad+headH;
+  cvs.forEach(c=>{ctx.drawImage(c,pad,y);y+=c.height+gap;});
+  const a=document.createElement('a');
+  a.download=filename;a.href=out.toDataURL('image/png');a.click();
+  showToast(t('已下載高清圖表 PNG！','Downloaded chart PNG!'));
+}
+
+function copyLabSummary(text){
+  navigator.clipboard.writeText(text).then(()=>showToast(t('已複製實驗紀錄摘要！可直接貼入工作紙','Copied lab summary! Ready to paste into worksheet'))).catch(()=>showToast(text));
+}
+
+function renderCodeBox(pyCode){
+  if(isPri())return '';
+  const esc=pyCode.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  return `<details class="code-box"><summary><span>🐍 ${t('對應 Python / Google Colab 程式碼（同步目前參數）','Matching Python / Colab Snippet (Synced to Sliders)')}</span><span style="font-size:.72rem;color:#94a3b8">${t('點擊展開','Click to expand')}</span></summary><pre>${esc}</pre></details>`;
+}
+
+function exportBarHTML(canvasIds,fileStem,summaryFnName){
+  const m=MISSIONS[curM];
+  const title=t(m.zh,m.en);
+  return `<div class="export-bar">
+    <button class="act-btn sec" onclick="exportCanvasPNG(${JSON.stringify(canvasIds).replace(/"/g,"'")},'${fileStem}.png','iGEM Dry Lab · ${title.replace(/'/g,"")}')">📷 ${t('下載圖表 PNG','Download PNG')}</button>
+    <button class="act-btn sec" onclick="copyLabSummary(${summaryFnName}())">📋 ${t('複製實驗紀錄','Copy Lab Summary')}</button>
+  </div>`;
+}
+
+function pairLinkHTML(m){
+  const usePri=isPri()&&m.priUnit;
+  const tr=usePri?(L==='zh'?m.priTrackZh:m.priTrackEn):(L==='zh'?m.trackZh:m.trackEn);
+  const un=usePri?m.priUnit:m.unit;
+  return `<a class="pair-pill" href="index.html?track=${tr}&unit=${encodeURIComponent(un)}&lang=${L}">📘 ${t('對應教材：'+m.pairZh,'Curriculum: '+m.pairEn)} →</a>`;
+}
+
+function renderPanel(){
+  stopM5Anim();
+  const p=document.getElementById('panel');
+  const m=MISSIONS[curM];
+  const pair=pairLinkHTML(m);
+  if(curM===0)renderM1(p,m,pair);
+  else if(curM===1)renderM2(p,m,pair);
+  else if(curM===2)renderM3(p,m,pair);
+  else if(curM===3)renderM4(p,m,pair);
+  else if(curM===4)renderM5(p,m,pair);
+  else if(curM===5)renderM6(p,m,pair);
+  else if(curM===6)renderM7(p,m,pair);
+  else renderM8(p,m,pair);
+}
+
+// =========================================================
+// MISSION 1: Logistic Growth & Euler ODE
+// =========================================================
+function m1Summary(){
+  const {r,K,dt}=S.m1;
+  return `[iGEM Dry Lab M1 - Growth ODE] r=${r.toFixed(2)}/h, K=${K.toFixed(2)} OD, Euler Δt=${dt.toFixed(2)}h, Error@6h=${S.m1._err?.toFixed(4)||'?'} OD`;
+}
 function renderM1(p,m,pair){
   const st=S.m1;
-  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">dN/dt = r · N · (1 − N/K), N₀ = 0.05 OD₆₀₀</div></div>${pair}</div>
+  const subNote=isPri()
+    ?t('想像細菌每小時不斷複製，但培養皿食物有限（空間上限 K）。步長 Δt 太大會算歪！','Imagine bacteria multiplying until food runs out (capacity K). Too large a time step Δt causes big errors!')
+    :'dN/dt = r · N · (1 − N/K), N₀ = 0.05 OD₆₀₀ · Euler vs RK4 Exact';
+  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">${subNote}</div></div><div class="head-acts">${pair}</div></div>
   <div class="mission-box" id="m1box"></div>
   <div class="lab-grid"><div class="ctrl">
     <div class="ctrl-row"><label><span>${t('生長率 r (/h)','Growth rate r (/h)')}</span><b id="v_r">${st.r.toFixed(2)}</b></label>
-      <input type="range" min="0.20" max="1.20" step="0.05" value="${st.r}" oninput="S.m1.r=+this.value;runM1()"></div>
+      <input id="sl_r" type="range" min="0.20" max="1.40" step="0.05" value="${st.r}" oninput="S.m1.r=+this.value;runM1()"></div>
     <div class="ctrl-row"><label><span>${t('承載力 K (OD)','Capacity K (OD)')}</span><b id="v_K">${st.K.toFixed(2)}</b></label>
-      <input type="range" min="0.60" max="2.50" step="0.10" value="${st.K}" oninput="S.m1.K=+this.value;runM1()"></div>
+      <input id="sl_K" type="range" min="0.60" max="2.50" step="0.10" value="${st.K}" oninput="S.m1.K=+this.value;runM1()"></div>
     <div class="ctrl-row"><label><span>${t('歐拉步長 Δt (h)','Euler step Δt (h)')}</span><b id="v_dt">${st.dt.toFixed(2)}</b></label>
-      <input type="range" min="0.05" max="1.50" step="0.05" value="${st.dt}" oninput="S.m1.dt=+this.value;runM1()"></div>
-    <button class="act-btn" onclick="S.m1.r=0.70;S.m1.K=1.60;renderPanel()">${t('正常組 (r=0.70)','Baseline (r=0.70)')}</button>
-    <button class="act-btn sec" onclick="S.m1.r=0.45;S.m1.K=1.60;renderPanel()">${t('鉛毒壓力 (r=0.45)','Lead Stress (r=0.45)')}</button>
+      <input id="sl_dt" type="range" min="0.05" max="2.50" step="0.05" value="${st.dt}" oninput="S.m1.dt=+this.value;runM1()"></div>
+    <div class="btn-group">
+      <button class="act-btn" onclick="S.m1.r=0.70;S.m1.K=1.60;S.m1.dt=1.50;renderPanel()">${t('正常組 (r=0.70)','Baseline (r=0.70)')}</button>
+      <button class="act-btn sec" onclick="S.m1.r=0.45;S.m1.K=1.60;renderPanel()">${t('鉛毒壓力 (r=0.45)','Lead Stress (r=0.45)')}</button>
+      <button class="act-btn warn" onclick="S.m1.r=1.15;S.m1.K=1.60;S.m1.dt=2.30;renderPanel()">⚠️ ${t('過衝震盪示範','Overshoot Demo')}</button>
+    </div>
+    <div id="m1code"></div>
   </div>
-  <div><div class="kpis" id="m1kpis"></div><canvas id="cv1"></canvas></div></div>`;
+  <div><div class="kpis" id="m1kpis"></div><canvas id="cv1"></canvas>${exportBarHTML(['cv1'],'M1_Growth_Euler_ODE','m1Summary')}</div></div>`;
   runM1();
 }
 function runM1(){
@@ -203,364 +377,852 @@ function runM1(){
   document.getElementById('v_K').textContent=K.toFixed(2);
   document.getElementById('v_dt').textContent=dt.toFixed(2);
   const f=N=>r*N*(1-N/K);
-  // RK4 exact
   const ex=[]; let N=0.05, h=0.02;
   for(let t0=0;t0<=12.0001;t0+=h){ex.push([t0,N]);const k1=f(N),k2=f(N+h*k1/2),k3=f(N+h*k2/2),k4=f(N+h*k3);N+=h*(k1+2*k2+2*k3+k4)/6;}
-  // Euler
   const eu=[]; N=0.05;
-  for(let t0=0;t0<=12+1e-9;t0+=dt){eu.push([t0,N]);N=N+f(N)*dt;}
+  for(let t0=0;t0<=12+1e-9;t0+=dt){eu.push([t0,Math.max(0,N)]);N=N+f(N)*dt;}
   const valAt=(arr,target)=>arr.reduce((best,pt)=>Math.abs(pt[0]-target)<Math.abs(best[0]-target)?pt:best,arr[0])[1];
   const ex6=valAt(ex,6), eu6=valAt(eu,6), err=Math.abs(eu6-ex6);
-  const pass=err<0.04;
+  S.m1._err=err;
+  // Anti-cheese: require dt <= 0.35 AND err < 0.04 AND r >= 0.45
+  const pass=err<0.04 && dt<=0.35 && r>=0.45;
   markPass(0,pass);
   const box=document.getElementById('m1box');
   box.className='mission-box'+(pass?' pass':'');
-  box.innerHTML=pass?t(`🎉 通關！Δt = ${dt.toFixed(2)} h 時，t=6h 歐拉誤差僅 ${err.toFixed(4)} OD（< 0.04）。`,`🎉 Cleared! At Δt = ${dt.toFixed(2)} h, Euler error at t=6h is ${err.toFixed(4)} OD (< 0.04).`)
-    :t(`🎯 任務目標：調整步長 Δt，使 t=6h 的歐拉誤差 < 0.04 OD（目前為 ${err.toFixed(4)} OD）。提示：Δt 越小越精確！`,`🎯 Goal: Tune step size Δt so Euler error at t=6h is < 0.04 OD (currently ${err.toFixed(4)} OD).`);
+  if(pass){
+    box.innerHTML=t(`🎉 通關！在 r=${r.toFixed(2)}、Δt=${dt.toFixed(2)} h 時，t=6h 歐拉誤差僅 ${err.toFixed(4)} OD（< 0.04）。`,`🎉 Cleared! At r=${r.toFixed(2)}, Δt=${dt.toFixed(2)} h, Euler error at t=6h is ${err.toFixed(4)} OD (< 0.04).`);
+  }else if(r<0.45){
+    box.innerHTML=t(`⚠️ 生長率 r 調太低會掩蓋步長誤差！請保持 r ≥ 0.45，並將步長 Δt 縮小至 ≤ 0.35 h 使誤差 < 0.04 OD。`,`⚠️ Very low r hides step error! Keep r ≥ 0.45 and reduce Δt ≤ 0.35 h until error < 0.04 OD.`);
+  }else{
+    box.innerHTML=t(`🎯 任務目標：保持 r ≥ 0.45，將歐拉步長 Δt 調小（≤ 0.35 h），使 t=6h 誤差 < 0.04 OD（目前 ${err.toFixed(4)} OD）。`,`🎯 Goal: Keep r ≥ 0.45 and shrink Δt (≤ 0.35 h) so Euler error at t=6h is < 0.04 OD (now ${err.toFixed(4)} OD).`);
+  }
   document.getElementById('m1kpis').innerHTML=
     `<div class="kpi"><span>${t('t=6h 精確解','t=6h Exact')}</span><b>${ex6.toFixed(3)} OD</b></div>
      <div class="kpi"><span>${t('t=6h 歐拉法','t=6h Euler')}</span><b>${eu6.toFixed(3)} OD</b></div>
-     <div class="kpi ${pass?'ok':'bad'}"><span>${t('絕對誤差','Abs Error')}</span><b>${err.toFixed(4)}</b></div>`;
+     <div class="kpi ${err<0.04?'ok':'bad'}"><span>${t('t=6h 絕對誤差','Abs Error')}</span><b>${err.toFixed(4)}</b></div>
+     <div class="kpi ${dt<=0.35?'ok':'warn'}"><span>${t('歐拉步長 Δt','Step Δt')}</span><b>${dt.toFixed(2)} h</b></div>`;
   const cv=document.getElementById('cv1'), {ctx,w,h:ch}=setupCanvas(cv);
-  const {tx,ty}=drawAxes(ctx,w,ch,{l:54,r:20,t:20,b:38},0,12,0,Math.max(K*1.15,1.8),t('培養時間 t (小時)','Time t (h)'),t('細菌密度 N (OD600)','Density N (OD600)'),6,5);
+  const maxEu=Math.max(...eu.map(p=>p[1]));
+  const yMax=Math.max(K*1.2,maxEu*1.08,1.8);
+  const {tx,ty}=drawAxes(ctx,w,ch,{l:54,r:20,t:20,b:38},0,12,0,yMax,t('培養時間 t (小時)','Time t (h)'),t('細菌密度 N (OD600)','Density N (OD600)'),6,5);
+  // t=6h vertical guide
+  ctx.setLineDash([3,3]);ctx.strokeStyle='#94a3b8';ctx.beginPath();ctx.moveTo(tx(6),ty(0));ctx.lineTo(tx(6),ty(yMax));ctx.stroke();
   // K line
-  ctx.setLineDash([5,5]);ctx.strokeStyle='#94a3b8';ctx.beginPath();ctx.moveTo(tx(0),ty(K));ctx.lineTo(tx(12),ty(K));ctx.stroke();ctx.setLineDash([]);
+  ctx.setLineDash([6,4]);ctx.strokeStyle='#10b981';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(tx(0),ty(K));ctx.lineTo(tx(12),ty(K));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#059669';ctx.font='bold 11px JetBrains Mono,sans-serif';ctx.textAlign='left';ctx.fillText(`K = ${K.toFixed(2)}`,tx(0.3),ty(K)-6);
   // Exact
   ctx.strokeStyle='#0f172a';ctx.lineWidth=2.6;ctx.beginPath();ex.forEach((pt,i)=>i?ctx.lineTo(tx(pt[0]),ty(pt[1])):ctx.moveTo(tx(pt[0]),ty(pt[1])));ctx.stroke();
   // Euler
   ctx.strokeStyle='#d97706';ctx.lineWidth=2.2;ctx.beginPath();eu.forEach((pt,i)=>i?ctx.lineTo(tx(pt[0]),ty(pt[1])):ctx.moveTo(tx(pt[0]),ty(pt[1])));ctx.stroke();
-  ctx.fillStyle='#d97706';eu.forEach(pt=>{ctx.beginPath();ctx.arc(tx(pt[0]),ty(pt[1]),3.8,0,6.28);ctx.fill();});
+  ctx.fillStyle='#d97706';eu.forEach(pt=>{ctx.beginPath();ctx.arc(tx(pt[0]),ty(pt[1]),3.6,0,6.28);ctx.fill();});
+  // Error highlight at t=6
+  ctx.strokeStyle='#dc2626';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(tx(6),ty(ex6));ctx.lineTo(tx(6),ty(eu6));ctx.stroke();
+  drawLegend(ctx,[
+    {color:'#0f172a',label:t('精確解 (RK4)','Exact (RK4)')},
+    {color:'#d97706',label:t(`歐拉近似 (Δt=${dt.toFixed(2)}h)`,`Euler (Δt=${dt.toFixed(2)}h)`)},
+    {color:'#10b981',label:t('承載力 K','Capacity K'),dash:true}
+  ],w-182,26);
+  document.getElementById('m1code').innerHTML=renderCodeBox(
+`r, K, dt = ${r.toFixed(2)}, ${K.toFixed(2)}, ${dt.toFixed(2)}
+N, t = 0.05, 0.0
+while t <= 12:
+    N = N + r * N * (1 - N / K) * dt
+    t += dt`);
 }
 
-// --- MISSION 2: Hill Switch ---
+// =========================================================
+// MISSION 2: Hill Biosensor Switch
+// =========================================================
+function m2Summary(){
+  const {K,n,a0,Vmax}=S.m2;
+  return `[iGEM Dry Lab M2 - Hill Switch] K=${K.toFixed(1)} ppb (${(K*4.826).toFixed(1)} nM), n=${n.toFixed(1)}, a0=${a0}, Vmax=${Vmax}, SNR=${S.m2._snr?.toFixed(1)||'?'}x`;
+}
 function renderM2(p,m,pair){
   const st=S.m2;
-  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">y(x) = a₀ + Vmax · xⁿ / (Kⁿ + xⁿ) · WHO 10 ppb = 48.26 nM (Pb MW = 207.2)</div></div>${pair}</div>
+  const subNote=isPri()
+    ?t('把「慢慢變亮」的調光掣，改造成遇鉛超標才瞬間亮燈的「聰明按鈕掣」！','Turn a gradual dimmer switch into a sharp push-button alarm that lights up only when lead is unsafe!')
+    :'y(x) = a₀ + Vmax · xⁿ / (Kⁿ + xⁿ) · WHO 10 ppb = 48.26 nM (Pb MW = 207.2)';
+  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">${subNote}</div></div>
+    <div class="head-acts">
+      <button class="mini-pill ${st.unit==='ppb'?'on':''}" onclick="S.m2.unit='ppb';renderPanel()">ppb</button>
+      <button class="mini-pill ${st.unit==='nM'?'on':''}" onclick="S.m2.unit='nM';renderPanel()">nM (×4.826)</button>
+      ${pair}
+    </div></div>
   <div class="mission-box" id="m2box"></div>
   <div class="lab-grid"><div class="ctrl">
-    <div class="ctrl-row"><label><span>${t('門檻 K (ppb)','Threshold K (ppb)')}</span><b id="v_K2">${st.K.toFixed(1)}</b></label>
+    <div class="ctrl-row"><label><span>${t('門檻 K','Threshold K')} (${st.unit})</span><b id="v_K2"></b></label>
       <input type="range" min="2" max="20" step="0.5" value="${st.K}" oninput="S.m2.K=+this.value;runM2()"></div>
-    <div class="ctrl-row"><label><span>${t('蛋白合作數 n','Cooperativity n')}</span><b id="v_n2">${st.n.toFixed(1)}</b></label>
+    <div class="ctrl-row"><label><span>${t('蛋白合作數 n (Hill 係數)','Cooperativity n')}</span><b id="v_n2">${st.n.toFixed(1)}</b></label>
       <input type="range" min="1.0" max="6.0" step="0.2" value="${st.n}" oninput="S.m2.n=+this.value;runM2()"></div>
     <div class="ctrl-row"><label><span>${t('底色漏光 a₀ (RFU)','Basal leak a₀ (RFU)')}</span><b id="v_a02">${st.a0}</b></label>
       <input type="range" min="0" max="400" step="10" value="${st.a0}" oninput="S.m2.a0=+this.value;runM2()"></div>
     <div class="ctrl-row"><label><span>${t('最大亮度 Vmax (RFU)','Max Gain Vmax')}</span><b id="v_vm2">${st.Vmax}</b></label>
       <input type="range" min="1000" max="5000" step="100" value="${st.Vmax}" oninput="S.m2.Vmax=+this.value;runM2()"></div>
-    <button class="act-btn sec" onclick="S.m2={K:10,n:1,a0:120,Vmax:4000};renderPanel()">${t('舊款調光掣 (n=1)','Old Dimmer (n=1)')}</button>
-    <button class="act-btn" onclick="S.m2={K:9.5,n:4.0,a0:100,Vmax:4200};renderPanel()">${t('4蛋白按鈕掣','4-Protein Push-Button')}</button>
+    <div class="btn-group">
+      <button class="act-btn sec" onclick="S.m2.K=10;S.m2.n=1;S.m2.a0=120;S.m2.Vmax=4000;renderPanel()">${t('舊款調光掣 (n=1)','Old Dimmer (n=1)')}</button>
+      <button class="act-btn sec" onclick="S.m2.K=10;S.m2.n=2.2;S.m2.a0=120;S.m2.Vmax=4000;renderPanel()">${t('雙聚體起點 (n=2.2)','Dimer Start (n=2.2)')}</button>
+    </div>
+    <div id="m2code"></div>
   </div>
-  <div><div class="kpis" id="m2kpis"></div><canvas id="cv2"></canvas></div></div>`;
+  <div><div class="kpis" id="m2kpis"></div><canvas id="cv2"></canvas>${exportBarHTML(['cv2'],'M2_Hill_Switch','m2Summary')}</div></div>`;
   runM2();
 }
 function runM2(){
-  const {K,n,a0,Vmax}=S.m2;
-  document.getElementById('v_K2').textContent=K.toFixed(1);
+  const {K,n,a0,Vmax,unit}=S.m2;
+  const mul=unit==='nM'?4.826:1;
+  document.getElementById('v_K2').textContent=(K*mul).toFixed(1)+' '+unit;
   document.getElementById('v_n2').textContent=n.toFixed(1);
   document.getElementById('v_a02').textContent=a0;
   document.getElementById('v_vm2').textContent=Vmax;
   const hill=x=>a0+Vmax*(Math.pow(x,n)/(Math.pow(K,n)+Math.pow(x,n)));
   const y2=hill(2), y15=hill(15), snr=y15/Math.max(y2,1);
+  S.m2._snr=snr;
   const pass=y2<200 && y15>3000 && snr>=20;
   markPass(1,pass);
   const box=document.getElementById('m2box');
   box.className='mission-box'+(pass?' pass':'');
   box.innerHTML=pass?t(`🎉 通關！安全水(2 ppb) 僅 ${y2.toFixed(0)} RFU、超標(15 ppb) 達 ${y15.toFixed(0)} RFU，訊噪比 ${snr.toFixed(1)}×！`,`🎉 Cleared! Safe (2 ppb) = ${y2.toFixed(0)} RFU, Unsafe (15 ppb) = ${y15.toFixed(0)} RFU, SNR = ${snr.toFixed(1)}×!`)
-    :t(`🎯 任務目標：打造精準按鈕開關，使 2 ppb < 200 RFU、15 ppb > 3000 RFU，且訊噪比 SNR ≥ 20×。提示：提高合作數 n！`,`🎯 Goal: Design a sharp push-button switch with y(2 ppb) < 200, y(15 ppb) > 3000, and SNR ≥ 20×.`);
+    :t(`🎯 任務目標：調整參數使安全水(2 ppb) < 200 RFU、超標(15 ppb) > 3000 RFU，且訊噪比 SNR ≥ 20×。提示：提高蛋白合作數 n！`,`🎯 Goal: Tune parameters so y(2 ppb) < 200, y(15 ppb) > 3000, and SNR ≥ 20×. Hint: Increase cooperativity n!`);
   document.getElementById('m2kpis').innerHTML=
     `<div class="kpi ${y2<200?'ok':'bad'}"><span>${t('安全水 2 ppb','Safe 2 ppb')}</span><b>${y2.toFixed(0)} RFU</b></div>
      <div class="kpi ${y15>3000?'ok':'bad'}"><span>${t('超標 15 ppb','Unsafe 15 ppb')}</span><b>${y15.toFixed(0)} RFU</b></div>
      <div class="kpi ${snr>=20?'ok':'bad'}"><span>${t('訊噪比 SNR','SNR (15/2)')}</span><b>${snr.toFixed(1)}×</b></div>`;
   const cv=document.getElementById('cv2'), {ctx,w,h}=setupCanvas(cv);
-  const yMax=Math.max(4500,a0+Vmax+300);
-  const {tx,ty}=drawAxes(ctx,w,h,{l:58,r:20,t:20,b:38},0,25,0,yMax,t('水中鉛濃度 (ppb · 10 ppb = 48.26 nM)','Lead Concentration (ppb)'),t('發光亮度 (RFU)','Fluorescence (RFU)'),5,5);
-  ctx.fillStyle='rgba(16,185,129,0.08)';ctx.fillRect(tx(0),ty(yMax),tx(5)-tx(0),ty(0)-ty(yMax));
-  ctx.setLineDash([5,4]);ctx.strokeStyle='#dc2626';ctx.beginPath();ctx.moveTo(tx(10),ty(0));ctx.lineTo(tx(10),ty(yMax));ctx.stroke();ctx.setLineDash([]);
+  const yMax=Math.max(4600,a0+Vmax+300);
+  const {tx,ty}=drawAxes(ctx,w,h,{l:58,r:20,t:20,b:38},0,25*mul,0,yMax,
+    unit==='ppb'?t('水中鉛濃度 (ppb · WHO 標準 = 10 ppb)','Lead Concentration (ppb · WHO = 10 ppb)'):t('水中鉛濃度 (nM · WHO 標準 = 48.3 nM)','Lead Concentration (nM · WHO = 48.3 nM)'),
+    t('發光亮度 (RFU)','Fluorescence (RFU)'),5,5);
+  // Safe zone
+  ctx.fillStyle='rgba(16,185,129,0.10)';ctx.fillRect(tx(0),ty(yMax),tx(5*mul)-tx(0),ty(0)-ty(yMax));
+  ctx.fillStyle='#059669';ctx.font='bold 10px Inter,Noto Sans TC,sans-serif';ctx.textAlign='left';
+  ctx.fillText(t('安全區','Safe'),tx(0.4*mul),ty(yMax)+14);
+  // WHO line
+  ctx.setLineDash([5,4]);ctx.strokeStyle='#dc2626';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(tx(10*mul),ty(0));ctx.lineTo(tx(10*mul),ty(yMax));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#dc2626';ctx.fillText('WHO 10 ppb',tx(10.3*mul),ty(yMax)+14);
+  // Hill curve
   ctx.strokeStyle='#0e7490';ctx.lineWidth=3;ctx.beginPath();
-  for(let x=0;x<=25;x+=0.25){const y=hill(x);x===0?ctx.moveTo(tx(x),ty(y)):ctx.lineTo(tx(x),ty(y));}
+  for(let x=0;x<=25;x+=0.25){const y=hill(x);x===0?ctx.moveTo(tx(x*mul),ty(y)):ctx.lineTo(tx(x*mul),ty(y));}
   ctx.stroke();
-  [[2,y2,'#059669'],[15,y15,'#dc2626']].forEach(([px,py,col])=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(tx(px),ty(py),5.5,0,6.28);ctx.fill();});
+  [[2,y2,'#059669',t('2 ppb','2 ppb')],[15,y15,'#dc2626',t('15 ppb','15 ppb')]].forEach(([px,py,col,lb])=>{
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(tx(px*mul),ty(py),5.5,0,6.28);ctx.fill();
+    ctx.font='bold 11px JetBrains Mono,sans-serif';ctx.textAlign='left';
+    ctx.fillText(`${lb}: ${py.toFixed(0)}`,tx(px*mul)+8,ty(py)-4);
+  });
+  drawLegend(ctx,[
+    {color:'#0e7490',label:`Hill (n=${n.toFixed(1)}, K=${K.toFixed(1)})`},
+    {color:'#dc2626',label:t('WHO 警戒線 (10 ppb)','WHO Limit (10 ppb)'),dash:true}
+  ],w-188,h-92);
+  document.getElementById('m2code').innerHTML=renderCodeBox(
+`def hill(x, a0=${a0}, Vmax=${Vmax}, K=${K.toFixed(1)}, n=${n.toFixed(1)}):
+    return a0 + Vmax * (x**n) / (K**n + x**n)
+snr = hill(15) / hill(2)  # ${snr.toFixed(2)}x`);
 }
 
-// --- MISSION 3: Stochastic Biosafety ---
+// =========================================================
+// MISSION 3 (NEW): Genetic Toggle Switch (Bistable Memory)
+// =========================================================
+function m3Summary(){
+  const {alpha,n,pulse}=S.m3;
+  return `[iGEM Dry Lab M3 - Toggle Switch] alpha=${alpha.toFixed(1)}, n=${n.toFixed(1)}, Pulse=${pulse.toFixed(1)}, Final U(20h)=${S.m3._uEnd?.toFixed(2)||'?'}, V(20h)=${S.m3._vEnd?.toFixed(2)||'?'}`;
+}
 function renderM3(p,m,pair){
-  if(!S.m3.trajs) simM3(false);
-  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">${t('模擬 200 隻細菌 25 回合隨機分子碰撞（每次 ±1）','Simulate 200 cells over 25 random ±1 molecular collision steps')}</div></div>${pair}</div>
+  const st=S.m3;
+  const subNote=isPri()
+    ?t('兩個互相壓制的基因像「蹺蹺板」：短暫推一下（誘導脈衝），撤走後細胞仍會「記住」開著的狀態！','Two mutually repressing genes act like a seesaw: a brief push locks the cell in ON memory even after the signal is gone!')
+    :'du/dt = α/(1 + vⁿ) − u + I_pulse(t),  dv/dt = α/(1 + uⁿ) − v  (Gardner Toggle Switch · Unit 05)';
+  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">${subNote}</div></div><div class="head-acts">${pair}</div></div>
   <div class="mission-box" id="m3box"></div>
   <div class="lab-grid"><div class="ctrl">
-    <div class="ctrl-row"><label><span>${t('保護蛋白數 S₀ (保安人數)','Guard Copy Number S₀')}</span><b id="v_S0">${S.m3.S0}</b></label>
-      <input type="range" min="3" max="40" step="1" value="${S.m3.S0}" oninput="S.m3.S0=+this.value;simM3(true)"></div>
-    <button class="act-btn" onclick="simM3(true)">🎲 ${t('重跑 200 隻細胞','Run 200-Cell Sim')}</button>
-    <button class="act-btn sec" onclick="S.m3.S0=5;simM3(true)">S₀ = 5</button>
-    <button class="act-btn sec" onclick="S.m3.S0=25;simM3(true)">S₀ = 25</button>
+    <div class="ctrl-row"><label><span>${t('基因表現強度 α','Synthesis Rate α')}</span><b id="v_al3">${st.alpha.toFixed(1)}</b></label>
+      <input type="range" min="1.5" max="6.0" step="0.1" value="${st.alpha}" oninput="S.m3.alpha=+this.value;runM3()"></div>
+    <div class="ctrl-row"><label><span>${t('互抑合作數 n','Repression Cooperativity n')}</span><b id="v_n3">${st.n.toFixed(1)}</b></label>
+      <input type="range" min="1.0" max="4.0" step="0.1" value="${st.n}" oninput="S.m3.n=+this.value;runM3()"></div>
+    <div class="ctrl-row"><label><span>${t('短暫誘導脈衝 I (t=4–7h)','Inducer Pulse I (t=4–7h)')}</span><b id="v_p3">${st.pulse.toFixed(1)}</b></label>
+      <input type="range" min="0.0" max="6.0" step="0.2" value="${st.pulse}" oninput="S.m3.pulse=+this.value;runM3()"></div>
+    <div class="ctrl-row"><label style="justify-content:flex-start;gap:8px;cursor:pointer">
+      <input type="checkbox" ${st.resetPulse?'checked':''} onchange="S.m3.resetPulse=this.checked;runM3()">
+      <span>${t('在 t=13–15h 加入重置脈衝（翻回 OFF）','Add Reset Pulse at t=13–15h (Flip OFF)')}</span></label></div>
+    <div class="btn-group">
+      <button class="act-btn vio" onclick="S.m3.pulse=4.0;S.m3.resetPulse=false;renderPanel()">⚡ ${t('施加誘導脈衝','Apply ON Pulse')}</button>
+      <button class="act-btn sec" onclick="S.m3.alpha=4.0;S.m3.n=1.0;S.m3.pulse=4.0;S.m3.resetPulse=false;renderPanel()">${t('無合作性對照 (n=1)','No-Coop Demo (n=1)')}</button>
+    </div>
+    <div id="m3code"></div>
   </div>
-  <div><div class="kpis" id="m3kpis"></div><canvas id="cv3"></canvas></div></div>`;
-  drawM3();
+  <div><div class="kpis" id="m3kpis"></div><canvas id="cv3m"></canvas>${exportBarHTML(['cv3m'],'M3_Toggle_Switch_Memory','m3Summary')}</div></div>`;
+  runM3();
 }
-function simM3(redraw){
-  const S0=S.m3.S0;
+function runM3(){
+  const {alpha,n,pulse,resetPulse}=S.m3;
+  document.getElementById('v_al3').textContent=alpha.toFixed(1);
+  document.getElementById('v_n3').textContent=n.toFixed(1);
+  document.getElementById('v_p3').textContent=pulse.toFixed(1);
+  // Start in OFF state: U low, V high
+  let u=0.1, v=alpha, dt=0.05;
+  const pts=[];
+  for(let t0=0;t0<=20.0001;t0+=dt){
+    pts.push([t0,u,v]);
+    const ip=(t0>=4&&t0<=7)?pulse:0;
+    const ir=(resetPulse&&t0>=13&&t0<=15)?5.0:0;
+    const du=(alpha/(1+Math.pow(Math.max(v,0),n))-u+ip);
+    const dv=(alpha/(1+Math.pow(Math.max(u,0),n))-v+ir);
+    u=Math.max(0,u+du*dt);
+    v=Math.max(0,v+dv*dt);
+  }
+  const last=pts[pts.length-1];
+  const uEnd=last[1], vEnd=last[2];
+  S.m3._uEnd=uEnd; S.m3._vEnd=vEnd;
+  const locked=uEnd>2.5 && uEnd>2*vEnd && !resetPulse && pulse>0 && n>=2.0;
+  markPass(2,locked);
+  const box=document.getElementById('m3box');
+  box.className='mission-box'+(locked?' pass':'');
+  if(locked){
+    box.innerHTML=t(`🎉 通關！脈衝在 t=7h 撤走後，直到 t=20h 蛋白 U 仍鎖定在高位（${uEnd.toFixed(2)} vs V=${vEnd.toFixed(2)}），成功寫入細胞記憶！`,`🎉 Cleared! Even after the pulse ended at t=7h, U stayed locked HIGH at t=20h (${uEnd.toFixed(2)} vs V=${vEnd.toFixed(2)})—true bistable memory!`);
+  }else if(n<2.0 && pulse>0){
+    box.innerHTML=t(`💡 注意：當合作數 n < 2 時，脈衝一撤走細胞就「失憶」掉回中間態！試著提高 n ≥ 2.0 並施加足夠脈衝。`,`💡 Notice: When n < 2, the cell forgets once the pulse ends! Raise n ≥ 2.0 and apply a pulse.`);
+  }else{
+    box.innerHTML=t(`🎯 任務目標：調整 α、n（≥ 2.0）並在 t=4–7h 施加短暫脈衝（勿勾重置），使撤走脈衝後 t=20h 時 U 仍鎖定 > 2.5 且 U > 2V！`,`🎯 Goal: Tune α, n (≥ 2.0) and apply a brief pulse (t=4–7h, no reset) so U stays locked > 2.5 and U > 2V at t=20h!`);
+  }
+  const stateLbl=uEnd>2.5&&uEnd>2*vEnd?t('ON 記憶鎖定 🔒','ON Locked 🔒'):(vEnd>2.5&&vEnd>2*uEnd?t('OFF 初始態','OFF State'):t('單穩態（無記憶）','Monostable'));
+  document.getElementById('m3kpis').innerHTML=
+    `<div class="kpi ${uEnd>2.5?'ok':'bad'}"><span>${t('t=20h 記憶蛋白 U','t=20h Protein U')}</span><b>${uEnd.toFixed(2)}</b></div>
+     <div class="kpi"><span>${t('t=20h 抑制蛋白 V','t=20h Repressor V')}</span><b>${vEnd.toFixed(2)}</b></div>
+     <div class="kpi ${locked?'ok':'warn'}"><span>${t('細胞狀態','Cell State')}</span><b>${stateLbl}</b></div>`;
+  const cv=document.getElementById('cv3m'), {ctx,w,h}=setupCanvas(cv);
+  const yMax=Math.max(6.5,alpha*1.35);
+  const {tx,ty}=drawAxes(ctx,w,h,{l:50,r:18,t:20,b:38},0,20,0,yMax,t('時間 t (小時)','Time t (h)'),t('蛋白濃度 (a.u.)','Protein Conc. (a.u.)'),5,5);
+  // Pulse shading
+  if(pulse>0){
+    ctx.fillStyle='rgba(124,58,237,0.12)';ctx.fillRect(tx(4),ty(yMax),tx(7)-tx(4),ty(0)-ty(yMax));
+    ctx.fillStyle='#7c3aed';ctx.font='bold 10px Inter,Noto Sans TC,sans-serif';ctx.textAlign='center';
+    ctx.fillText(t('誘導脈衝','ON Pulse'),tx(5.5),ty(yMax)+14);
+  }
+  if(resetPulse){
+    ctx.fillStyle='rgba(220,38,38,0.10)';ctx.fillRect(tx(13),ty(yMax),tx(15)-tx(13),ty(0)-ty(yMax));
+    ctx.fillStyle='#dc2626';ctx.font='bold 10px Inter,Noto Sans TC,sans-serif';ctx.textAlign='center';
+    ctx.fillText(t('重置','Reset'),tx(14),ty(yMax)+14);
+  }
+  // U curve
+  ctx.strokeStyle='#059669';ctx.lineWidth=2.8;ctx.beginPath();pts.forEach((pt,i)=>i?ctx.lineTo(tx(pt[0]),ty(pt[1])):ctx.moveTo(tx(pt[0]),ty(pt[1])));ctx.stroke();
+  // V curve
+  ctx.strokeStyle='#dc2626';ctx.lineWidth=2.4;ctx.beginPath();pts.forEach((pt,i)=>i?ctx.lineTo(tx(pt[0]),ty(pt[2])):ctx.moveTo(tx(pt[0]),ty(pt[2])));ctx.stroke();
+  drawLegend(ctx,[
+    {color:'#059669',label:t('蛋白 U (ON / GFP)','Protein U (ON / GFP)')},
+    {color:'#dc2626',label:t('蛋白 V (OFF / 抑制子)','Protein V (OFF / Repressor)')}
+  ],w-195,26);
+  document.getElementById('m3code').innerHTML=renderCodeBox(
+`alpha, n, pulse = ${alpha.toFixed(1)}, ${n.toFixed(1)}, ${pulse.toFixed(1)}
+# du/dt = alpha/(1 + v**n) - u + I_pulse(t)
+# dv/dt = alpha/(1 + u**n) - v`);
+}
+
+// =========================================================
+// MISSION 4: Stochastic Biosafety (Fixed slider sync + Det line)
+// =========================================================
+function m4Summary(){
+  const {S0,breaches,pct,mode}=S.m4;
+  return `[iGEM Dry Lab M4 - Stochastic Biosafety] Mode=${mode}, S0=${S0}, Breached=${breaches}/200 (${pct.toFixed(1)}%)`;
+}
+function renderM4(p,m,pair){
+  if(!S.m4.trajs)simM4(false);
+  const subNote=isPri()
+    ?t('模擬 200 隻細菌 25 回合「擲骰子」隨機碰撞：保護蛋白（保安）歸零就會誤觸發洩漏！','Simulate 200 cells over 25 dice-roll steps: if guard proteins hit zero, biosafety is breached!')
+    :t('對比確定性平均線與 200 隻單細胞隨機軌跡（支援隨機漫步與出生-死亡 Gillespie 近似）','Compare Deterministic mean vs 200 stochastic single-cell trajectories (Random Walk / Birth-Death)');
+  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">${subNote}</div></div>
+    <div class="head-acts">
+      ${!isPri()?`<button class="mini-pill ${S.m4.mode==='walk'?'on':''}" onclick="S.m4.mode='walk';simM4(true);renderPanel()">${t('隨機漫步','Random Walk')}</button>
+      <button class="mini-pill ${S.m4.mode==='bd'?'on':''}" onclick="S.m4.mode='bd';simM4(true);renderPanel()">${t('出生-死亡 (Gillespie)','Birth-Death')}</button>`:''}
+      ${pair}
+    </div></div>
+  <div class="mission-box" id="m4box"></div>
+  <div class="lab-grid"><div class="ctrl">
+    <div class="ctrl-row"><label><span>${t('保護蛋白數 S₀ (保安人數)','Guard Copy Number S₀')}</span><b id="v_S0">${S.m4.S0}</b></label>
+      <input id="sl_S0" type="range" min="3" max="40" step="1" value="${S.m4.S0}" oninput="S.m4.S0=+this.value;simM4(true)"></div>
+    <div class="btn-group">
+      <button class="act-btn" onclick="simM4(true)">🎲 ${t('重跑 200 隻細胞','Run 200-Cell Sim')}</button>
+      <button class="act-btn sec" onclick="setM4S0(5)">S₀ = 5</button>
+      <button class="act-btn sec" onclick="setM4S0(15)">S₀ = 15</button>
+    </div>
+    <div class="note" style="margin-top:10px">${t('💡 每次點擊「重跑」都是全新隨機抽樣，這就是蒙地卡羅（Monte Carlo）模擬的本質！','💡 Each click runs fresh Monte Carlo draws—watch how low S₀ occasionally breaches even when the average looks safe!')}</div>
+    <div id="m4code"></div>
+  </div>
+  <div><div class="kpis" id="m4kpis"></div><canvas id="cv4m"></canvas>${exportBarHTML(['cv4m'],'M4_Stochastic_Biosafety','m4Summary')}</div></div>`;
+  drawM4();
+}
+function setM4S0(val){
+  S.m4.S0=val;
+  const sl=document.getElementById('sl_S0');
+  if(sl)sl.value=val;
+  simM4(true);
+}
+function simM4(redraw){
+  const S0=S.m4.S0, bd=(S.m4.mode==='bd'&&!isPri());
   const trajs=[]; let breaches=0;
   for(let c=0;c<200;c++){
     const arr=[S0]; let x=S0, hit=false;
     for(let s=1;s<=25;s++){
-      if(!hit){x+=Math.random()<0.5?-1:1;if(x<=0){x=0;hit=true;}}
+      if(!hit){
+        if(!bd){
+          x+=Math.random()<0.5?-1:1;
+        }else{
+          // Birth-death with mean-reverting synthesis rate k_syn = 0.08*S0 and degradation rate 0.08*x
+          const pBirth=S0/(S0+Math.max(x,1));
+          x+=Math.random()<pBirth?1:-1;
+          // Extra bursty molecular noise
+          if(Math.random()<0.35) x+=Math.random()<0.5?-1:1;
+        }
+        if(x<=0){x=0;hit=true;}
+      }
       arr.push(x);
     }
     if(hit)breaches++;
-    if(c<45)trajs.push({arr,hit});
+    if(c<50)trajs.push({arr,hit});
   }
-  S.m3.trajs=trajs;S.m3.breaches=breaches;S.m3.pct=(breaches/200)*100;
-  if(redraw){document.getElementById('v_S0').textContent=S0;drawM3();}
-}
-function drawM3(){
-  const {S0,trajs,breaches,pct}=S.m3;
-  const pass=breaches===0 && S0<=30;
-  markPass(2,pass);
-  const box=document.getElementById('m3box');
-  box.className='mission-box'+(pass?' pass':'');
-  box.innerHTML=pass?t(`🎉 通關！設定 S₀ = ${S0} 個保安（≤ 30），200 隻細菌達到 0.0% 失守！`,`🎉 Cleared! With S₀ = ${S0} guards (≤ 30), 0.0% of 200 cells breached!`)
-    :t(`🎯 任務目標：調整保安拷貝數 S₀（且 S₀ ≤ 30），使 200 隻細菌的失守率降至 0.0%！（先試 S₀=5 再調高至 ~25）`,`🎯 Goal: Tune guard count S₀ (≤ 30) so breach risk across 200 cells hits 0.0%!`);
-  document.getElementById('m3kpis').innerHTML=
-    `<div class="kpi"><span>${t('起始保安數 S₀','Initial S₀')}</span><b>${S0}</b></div>
-     <div class="kpi ${breaches===0?'ok':'bad'}"><span>${t('歸零失守細胞','Breached Cells')}</span><b>${breaches} / 200</b></div>
-     <div class="kpi ${pass?'ok':'bad'}"><span>${t('失守風險','Breach Risk')}</span><b>${pct.toFixed(1)}%</b></div>`;
-  const cv=document.getElementById('cv3'), {ctx,w,h}=setupCanvas(cv);
-  const yMax=Math.max(35,S0+12);
-  const {tx,ty}=drawAxes(ctx,w,h,{l:48,r:18,t:18,b:36},0,25,0,yMax,t('隨機碰撞回合 (步數)','Random Collision Step'),t('剩餘保護蛋白數','Remaining Guards'),5,5);
-  trajs.forEach(tr=>{
-    ctx.strokeStyle=tr.hit?'rgba(220,38,38,0.55)':'rgba(14,116,144,0.35)';
-    ctx.lineWidth=tr.hit?1.6:1.2;
-    ctx.beginPath();tr.arr.forEach((v,i)=>i?ctx.lineTo(tx(i),ty(v)):ctx.moveTo(tx(i),ty(v)));ctx.stroke();
-  });
-}
-
-// --- MISSION 4: 1D Spatial Diffusion PDE ---
-function renderM4(p,m,pair){
-  simM4(false);
-  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">∂C/∂t = D · ∂²C/∂x² · ${t('試紙全長 4.0 cm (40 格)','4.0 cm paper strip (40 grid cells)')}</div></div>${pair}</div>
-  <div class="mission-box" id="m4box"></div>
-  <div class="lab-grid"><div class="ctrl">
-    <div class="ctrl-row"><label><span>${t('兩點間距 (cm)','Spot Spacing (cm)')}</span><b id="v_d4">${S.m4.dist.toFixed(1)} cm</b></label>
-      <input type="range" min="1.0" max="3.2" step="0.2" value="${S.m4.dist}" oninput="S.m4.dist=+this.value;simM4(true)"></div>
-    <div class="ctrl-row"><label><span>${t('擴散係數 D','Diffusion D')}</span><b id="v_D4">${S.m4.D.toFixed(3)}</b></label>
-      <input type="range" min="0.010" max="0.045" step="0.005" value="${S.m4.D}" oninput="S.m4.D=+this.value;simM4(true)"></div>
-    <div class="ctrl-row"><label style="justify-content:flex-start;gap:8px;cursor:pointer">
-      <input type="checkbox" ${S.m4.wall?'checked':''} onchange="S.m4.wall=this.checked;simM4(true)">
-      <span>${t('加上蠟筆防水牆（零通量屏障）','Add Wax-Crayon Hydrophobic Wall')}</span></label></div>
-    <button class="act-btn sec" onclick="S.m4.dist=1.0;S.m4.wall=false;renderPanel()">${t('重設 1 cm 串擾組','Reset 1 cm Crosstalk')}</button>
-  </div>
-  <div><div class="kpis" id="m4kpis"></div><canvas id="cv4"></canvas></div></div>`;
-  drawM4();
-}
-function simM4(redraw){
-  const N=40, dx=0.1, dt=0.05, steps=600; // 30 seconds
-  const alpha=S.m4.D*dt/(dx*dx); // <= 0.225 stable
-  let C=new Array(N).fill(0); C[4]=100; C[3]=50; C[5]=50;
-  const ctrlIdx=Math.min(38,4+Math.round(S.m4.dist/dx));
-  const wallIdx=Math.floor((4+ctrlIdx)/2);
-  for(let s=0;s<steps;s++){
-    const nxt=C.slice();
-    for(let i=0;i<N;i++){
-      const fluxL=(i===0 || (S.m4.wall && i===wallIdx+1))?0:alpha*(C[i-1]-C[i]);
-      const fluxR=(i===N-1 || (S.m4.wall && i===wallIdx))?0:alpha*(C[i+1]-C[i]);
-      nxt[i]=C[i]+fluxL+fluxR;
-    }
-    C=nxt;
+  S.m4.trajs=trajs;S.m4.breaches=breaches;S.m4.pct=(breaches/200)*100;S.m4.detLine=S0;
+  if(redraw){
+    const lbl=document.getElementById('v_S0');if(lbl)lbl.textContent=S0;
+    const sl=document.getElementById('sl_S0');if(sl)sl.value=S0;
+    drawM4();
   }
-  S.m4.profile=C;S.m4.ctrlIdx=ctrlIdx;S.m4.wallIdx=wallIdx;S.m4.ctrlPct=C[ctrlIdx];
-  if(redraw){document.getElementById('v_d4').textContent=S.m4.dist.toFixed(1)+' cm';document.getElementById('v_D4').textContent=S.m4.D.toFixed(3);drawM4();}
 }
 function drawM4(){
-  const {dist,wall,profile,ctrlIdx,wallIdx,ctrlPct}=S.m4;
-  const pass=ctrlPct<1.0;
+  const {S0,trajs,breaches,pct}=S.m4;
+  const pass=breaches===0 && S0<=30;
   markPass(3,pass);
   const box=document.getElementById('m4box');
   box.className='mission-box'+(pass?' pass':'');
-  box.innerHTML=pass?t(`🎉 通關！30 秒後對照點污染僅 ${ctrlPct.toFixed(2)}%（< 1%），成功防止串擾！`,`🎉 Cleared! Control spot contamination after 30s is ${ctrlPct.toFixed(2)}% (< 1%).`)
-    :t(`🎯 任務目標：將對照點污染壓低至 < 1.0%（目前 ${ctrlPct.toFixed(2)}%）。提示：拉大距離或啟用蠟筆防水牆！`,`🎯 Goal: Keep Control Spot contamination < 1.0% (currently ${ctrlPct.toFixed(2)}%). Space spots apart or enable the Wax Wall!`);
+  box.innerHTML=pass?t(`🎉 通關！設定 S₀ = ${S0} 個保安（≤ 30），200 隻細菌達到 0.0% 失守！試試按「重跑」驗證穩健度。`,`🎉 Cleared! With S₀ = ${S0} guards (≤ 30), 0.0% of 200 cells breached! Click Re-run to verify robustness.`)
+    :t(`🎯 任務目標：調整保安拷貝數 S₀（且 S₀ ≤ 30），使 200 隻細菌的失守率降至 0.0%！（留意黑色確定性平均線永遠 > 0，但低 S₀ 時仍有紅線歸零！）`,`🎯 Goal: Tune guard count S₀ (≤ 30) so breach risk across 200 cells hits 0.0%! (Notice the deterministic mean stays > 0 even when red cells breach!)`);
   document.getElementById('m4kpis').innerHTML=
-    `<div class="kpi"><span>${t('點距','Spacing')}</span><b>${dist.toFixed(1)} cm</b></div>
-     <div class="kpi"><span>${t('蠟筆防水牆','Wax Wall')}</span><b>${wall?t('已啟用','ON'):t('關閉','OFF')}</b></div>
-     <div class="kpi ${pass?'ok':'bad'}"><span>${t('對照點污染','Control Spot %')}</span><b>${ctrlPct.toFixed(2)}%</b></div>`;
-  const cv=document.getElementById('cv4'), {ctx,w,h}=setupCanvas(cv);
-  const {tx,ty}=drawAxes(ctx,w,h,{l:50,r:18,t:20,b:38},0,4.0,0,60,t('試紙位置 (cm)','Position on Strip (cm)'),t('染料濃度 (%)','Dye Conc. (%)'),4,6);
-  ctx.strokeStyle='#0e7490';ctx.lineWidth=2.6;ctx.beginPath();
-  profile.forEach((v,i)=>i?ctx.lineTo(tx(i*0.1),ty(v)):ctx.moveTo(tx(0),ty(v)));ctx.stroke();
-  // Control spot marker
-  ctx.setLineDash([4,4]);ctx.strokeStyle='#dc2626';ctx.beginPath();ctx.moveTo(tx(ctrlIdx*0.1),ty(0));ctx.lineTo(tx(ctrlIdx*0.1),ty(60));ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle='#dc2626';ctx.beginPath();ctx.arc(tx(ctrlIdx*0.1),ty(ctrlPct),5,0,6.28);ctx.fill();
-  if(wall){ctx.strokeStyle='#1e293b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(tx((wallIdx+0.5)*0.1),ty(0));ctx.lineTo(tx((wallIdx+0.5)*0.1),ty(55));ctx.stroke();}
+    `<div class="kpi"><span>${t('起始保安數 S₀','Initial S₀')}</span><b>${S0}</b></div>
+     <div class="kpi ${breaches===0?'ok':'bad'}"><span>${t('歸零失守細胞','Breached Cells')}</span><b>${breaches} / 200</b></div>
+     <div class="kpi ${pass?'ok':'bad'}"><span>${t('失守風險','Breach Risk')}</span><b>${pct.toFixed(1)}%</b></div>`;
+  const cv=document.getElementById('cv4m'), {ctx,w,h}=setupCanvas(cv);
+  const yMax=Math.max(36,S0+14);
+  const {tx,ty}=drawAxes(ctx,w,h,{l:48,r:18,t:18,b:36},0,25,0,yMax,t('隨機碰撞回合 (步數)','Random Collision Step'),t('剩餘保護蛋白數','Remaining Guards'),5,5);
+  trajs.forEach(tr=>{
+    ctx.strokeStyle=tr.hit?'rgba(220,38,38,0.6)':'rgba(14,116,144,0.32)';
+    ctx.lineWidth=tr.hit?1.7:1.2;
+    ctx.beginPath();tr.arr.forEach((v,i)=>i?ctx.lineTo(tx(i),ty(v)):ctx.moveTo(tx(i),ty(v)));ctx.stroke();
+  });
+  // Deterministic ODE mean line
+  ctx.setLineDash([6,4]);ctx.strokeStyle='#0f172a';ctx.lineWidth=2.4;
+  ctx.beginPath();ctx.moveTo(tx(0),ty(S0));ctx.lineTo(tx(25),ty(S0));ctx.stroke();ctx.setLineDash([]);
+  drawLegend(ctx,[
+    {color:'#0f172a',label:t(`確定性平均 (永遠=${S0})`,`Deterministic Mean (${S0})`),dash:true},
+    {color:'#0e7490',label:t('安全細胞軌跡','Safe Cells')},
+    {color:'#dc2626',label:t('歸零失守細胞','Breached Cells')}
+  ],w-192,24);
+  document.getElementById('m4code').innerHTML=renderCodeBox(
+`import numpy as np
+S0, cells, steps = ${S0}, 200, 25
+walks = S0 + np.cumsum(np.random.choice([-1, 1], (cells, steps)), axis=1)
+breach_rate = (walks.min(axis=1) <= 0).mean() * 100`);
 }
 
-// --- MISSION 5: 96-Well CSV Cleaning & Curve Fitting ---
+// =========================================================
+// MISSION 5: 1D Spatial Diffusion PDE (Animated + Paper Strip!)
+// =========================================================
+function m5Summary(){
+  const {dist,D,wall,frames,ctrlIdx}=S.m5;
+  const endPct=frames?frames[frames.length-1][ctrlIdx]:0;
+  return `[iGEM Dry Lab M5 - 1D Diffusion PDE] Spacing=${dist.toFixed(1)}cm, D=${D.toFixed(3)}, WaxWall=${wall?'ON':'OFF'}, Control@30s=${endPct.toFixed(2)}%`;
+}
 function renderM5(p,m,pair){
+  computeM5Frames();
   const st=S.m5;
-  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">${t('載入 HK_LeadSense_WetLab_96Well_RawData.csv 實測 9 組三重複數據','Exact 9-point triplicate dataset from HK_LeadSense_WetLab_96Well_RawData.csv')}</div></div>${pair}</div>
+  const subNote=isPri()
+    ?t('在紙巾上滴一滴染料，觀察 30 秒內它會不會滲透污染隔壁的對照點！按「播放動畫」看擴散過程！','Watch dye spread across a 4 cm paper strip over 30 seconds! Hit Play to see diffusion in action!')
+    :'∂C/∂t = D · ∂²C/∂x² · 4.0 cm paper strip (40 grid cells, Δt=0.05s, 0→30s)';
+  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">${subNote}</div></div><div class="head-acts">${pair}</div></div>
   <div class="mission-box" id="m5box"></div>
   <div class="lab-grid"><div class="ctrl">
+    <div class="ctrl-row"><label><span>${t('兩點間距 (cm)','Spot Spacing (cm)')}</span><b id="v_d5">${st.dist.toFixed(1)} cm</b></label>
+      <input type="range" min="1.0" max="3.2" step="0.2" value="${st.dist}" oninput="S.m5.dist=+this.value;computeM5Frames();drawM5()"></div>
+    <div class="ctrl-row"><label><span>${t('擴散係數 D (cm²/s)','Diffusion D (cm²/s)')}</span><b id="v_D5">${st.D.toFixed(3)}</b></label>
+      <input type="range" min="0.010" max="0.045" step="0.005" value="${st.D}" oninput="S.m5.D=+this.value;computeM5Frames();drawM5()"></div>
     <div class="ctrl-row"><label style="justify-content:flex-start;gap:8px;cursor:pointer">
-      <input type="checkbox" ${st.subBlank?'checked':''} onchange="S.m5.subBlank=this.checked;runM5()">
-      <span>${t('步驟 1：扣除純清水對照背景 (Blank)','Step 1: Subtract Blank Control')}</span></label></div>
-    <div class="ctrl-row"><label><span>K (ppb)</span><b id="v_K5">${st.K.toFixed(2)}</b></label>
-      <input type="range" min="4" max="16" step="0.05" value="${st.K}" oninput="S.m5.K=+this.value;runM5()"></div>
-    <div class="ctrl-row"><label><span>Hill n</span><b id="v_n5">${st.n.toFixed(2)}</b></label>
-      <input type="range" min="1.0" max="4.5" step="0.05" value="${st.n}" oninput="S.m5.n=+this.value;runM5()"></div>
-    <div class="ctrl-row"><label><span>Vmax (RFU)</span><b id="v_vm5">${st.Vmax.toFixed(0)}</b></label>
-      <input type="range" min="2500" max="5000" step="10" value="${st.Vmax}" oninput="S.m5.Vmax=+this.value;runM5()"></div>
-    <div class="ctrl-row"><label><span>a₀ (RFU)</span><b id="v_a5">${st.a0.toFixed(0)}</b></label>
-      <input type="range" min="0" max="300" step="5" value="${st.a0}" oninput="S.m5.a0=+this.value;runM5()"></div>
-    <button class="act-btn acc" onclick="autoFitM5()">⚡ ${t('執行最小平方法自動擬合','Run Auto-Fit (Least Squares)')}</button>
+      <input type="checkbox" ${st.wall?'checked':''} onchange="S.m5.wall=this.checked;computeM5Frames();drawM5()">
+      <span>${t('加上蠟筆防水牆（零通量屏障）','Add Wax-Crayon Hydrophobic Wall')}</span></label></div>
+    <div class="ctrl-row"><label><span>⏱ ${t('觀察時間 t','Time t')}</span><b id="v_t5">${(st.frameIdx*0.5).toFixed(1)} s</b></label>
+      <input id="sl_t5" type="range" min="0" max="60" step="1" value="${st.frameIdx}" oninput="stopM5Anim();S.m5.frameIdx=+this.value;drawM5()"></div>
+    <div class="btn-group">
+      <button class="act-btn acc" id="playBtn5" onclick="toggleM5Play()">▶ ${t('播放 30 秒擴散動畫','Play 30s Animation')}</button>
+      <button class="act-btn sec" onclick="stopM5Anim();S.m5.dist=1.0;S.m5.wall=false;S.m5.frameIdx=60;renderPanel()">${t('重設 1 cm 串擾組','Reset 1 cm')}</button>
+    </div>
+    <div id="m5code"></div>
   </div>
-  <div><div class="kpis" id="m5kpis"></div><canvas id="cv5"></canvas></div></div>`;
-  runM5();
+  <div>
+    <div class="kpis" id="m5kpis"></div>
+    <canvas id="cv5strip" class="strip-cv"></canvas>
+    <canvas id="cv5m"></canvas>
+    ${exportBarHTML(['cv5strip','cv5m'],'M5_1D_Diffusion_PDE','m5Summary')}
+  </div></div>`;
+  drawM5();
+}
+function computeM5Frames(){
+  const N=40, dx=0.1, dt=0.05, totalSteps=600; // 30s
+  const alpha=S.m5.D*dt/(dx*dx);
+  let C=new Array(N).fill(0); C[4]=100; C[3]=50; C[5]=50;
+  const ctrlIdx=Math.min(38,4+Math.round(S.m5.dist/dx));
+  const wallIdx=Math.floor((4+ctrlIdx)/2);
+  const frames=[C.slice()];
+  for(let s=1;s<=totalSteps;s++){
+    const nxt=C.slice();
+    for(let i=0;i<N;i++){
+      const fluxL=(i===0||(S.m5.wall&&i===wallIdx+1))?0:alpha*(C[i-1]-C[i]);
+      const fluxR=(i===N-1||(S.m5.wall&&i===wallIdx))?0:alpha*(C[i+1]-C[i]);
+      nxt[i]=C[i]+fluxL+fluxR;
+    }
+    C=nxt;
+    if(s%10===0)frames.push(C.slice()); // every 0.5s => 61 frames
+  }
+  S.m5.frames=frames;S.m5.ctrlIdx=ctrlIdx;S.m5.wallIdx=wallIdx;
+}
+function toggleM5Play(){
+  const btn=document.getElementById('playBtn5');
+  if(S.m5.playing){
+    stopM5Anim();
+    if(btn)btn.textContent='▶ '+t('播放 30 秒擴散動畫','Play 30s Animation');
+    return;
+  }
+  if(S.m5.frameIdx>=60)S.m5.frameIdx=0;
+  S.m5.playing=true;
+  if(btn)btn.textContent='⏸ '+t('暫停動畫','Pause');
+  S.m5.timer=setInterval(()=>{
+    S.m5.frameIdx++;
+    if(S.m5.frameIdx>=60){
+      S.m5.frameIdx=60;stopM5Anim();
+      const b=document.getElementById('playBtn5');
+      if(b)b.textContent='▶ '+t('重播 30 秒動畫','Replay 30s');
+    }
+    const sl=document.getElementById('sl_t5');if(sl)sl.value=S.m5.frameIdx;
+    drawM5();
+  },55);
+}
+function drawM5(){
+  const {dist,D,wall,frames,frameIdx,ctrlIdx,wallIdx}=S.m5;
+  const profile=frames[frameIdx];
+  const endPct=frames[frames.length-1][ctrlIdx];
+  const curPct=profile[ctrlIdx];
+  const elD=document.getElementById('v_d5');if(elD)elD.textContent=dist.toFixed(1)+' cm';
+  const elDiff=document.getElementById('v_D5');if(elDiff)elDiff.textContent=D.toFixed(3);
+  const elT=document.getElementById('v_t5');if(elT)elT.textContent=(frameIdx*0.5).toFixed(1)+' s';
+  const pass=endPct<1.0;
+  markPass(4,pass);
+  const box=document.getElementById('m5box');
+  box.className='mission-box'+(pass?' pass':'');
+  if(pass){
+    const strat=wall?t('（策略：蠟筆防水牆零通量隔離）','(Strategy: Wax-wall zero-flux barrier)'):t('（策略：足夠安全間距）','(Strategy: Sufficient spatial spacing)');
+    box.innerHTML=t(`🎉 通關！30 秒後對照點污染僅 ${endPct.toFixed(2)}%（< 1%）${strat}。`,`🎉 Cleared! Control spot contamination at 30s is ${endPct.toFixed(2)}% (< 1%) ${strat}.`);
+  }else{
+    box.innerHTML=t(`🎯 任務目標：將 30 秒後的對照點污染壓低至 < 1.0%（目前 t=30s 為 ${endPct.toFixed(2)}%）。提示：拉大距離或加上蠟筆防水牆！`,`🎯 Goal: Keep 30s Control Spot contamination < 1.0% (currently ${endPct.toFixed(2)}% at 30s). Space spots apart or enable Wax Wall!`);
+  }
+  document.getElementById('m5kpis').innerHTML=
+    `<div class="kpi"><span>${t('目前時間','Current t')}</span><b>${(frameIdx*0.5).toFixed(1)} s</b></div>
+     <div class="kpi"><span>${t('蠟筆防水牆','Wax Wall')}</span><b>${wall?t('已啟用','ON'):t('關閉','OFF')}</b></div>
+     <div class="kpi ${curPct<1?'ok':'bad'}"><span>${t('即時對照點','Control Now')}</span><b>${curPct.toFixed(2)}%</b></div>
+     <div class="kpi ${pass?'ok':'bad'}"><span>${t('t=30s 污染','Control @30s')}</span><b>${endPct.toFixed(2)}%</b></div>`;
+
+  // Paper strip visual
+  const cvs=document.getElementById('cv5strip'), {ctx:cs,w:ws,h:hs}=setupCanvas(cvs,58);
+  const padL=50, padR=18, stripW=ws-padL-padR;
+  cs.fillStyle='#f8fafc';cs.fillRect(0,0,ws,hs);
+  cs.fillStyle='#ffffff';cs.strokeStyle='#cbd5e1';cs.lineWidth=1.2;
+  cs.fillRect(padL,12,stripW,30);cs.strokeRect(padL,12,stripW,30);
+  const cellW=stripW/40;
+  profile.forEach((v,i)=>{
+    const alphaCol=Math.min(1,v/55);
+    if(alphaCol>0.01){
+      cs.fillStyle=`rgba(14,116,144,${alphaCol.toFixed(3)})`;
+      cs.fillRect(padL+i*cellW,13,cellW+0.5,28);
+    }
+  });
+  // Source & Control markers on strip
+  const sx=padL+4.5*cellW, cx=padL+(ctrlIdx+0.5)*cellW;
+  cs.strokeStyle='#0f172a';cs.lineWidth=1.5;cs.beginPath();cs.arc(sx,27,7,0,6.28);cs.stroke();
+  cs.strokeStyle='#dc2626';cs.lineWidth=2;cs.beginPath();cs.arc(cx,27,7,0,6.28);cs.stroke();
+  if(wall){
+    const wx=padL+(wallIdx+1)*cellW;
+    cs.fillStyle='#1e293b';cs.fillRect(wx-2.5,10,5,34);
+  }
+  cs.fillStyle='#475569';cs.font='bold 10px Inter,Noto Sans TC,sans-serif';cs.textAlign='left';
+  cs.fillText(t('試紙俯視圖','Strip View'),6,30);
+  cs.fillStyle='#0f172a';cs.textAlign='center';cs.fillText(t('滴加點','Drop'),sx,54);
+  cs.fillStyle='#dc2626';cs.fillText(t('對照點','Control'),cx,54);
+
+  // Concentration curve
+  const cv=document.getElementById('cv5m'), {ctx,w,h}=setupCanvas(cv);
+  const {tx,ty}=drawAxes(ctx,w,h,{l:50,r:18,t:20,b:38},0,4.0,0,65,t('試紙位置 (cm)','Position on Strip (cm)'),t('染料濃度 (%)','Dye Conc. (%)'),4,5);
+  ctx.strokeStyle='#0e7490';ctx.lineWidth=2.6;ctx.beginPath();
+  profile.forEach((v,i)=>i?ctx.lineTo(tx(i*0.1),ty(Math.min(65,v))):ctx.moveTo(tx(0),ty(Math.min(65,v))));ctx.stroke();
+  ctx.setLineDash([4,4]);ctx.strokeStyle='#dc2626';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(tx(ctrlIdx*0.1),ty(0));ctx.lineTo(tx(ctrlIdx*0.1),ty(65));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#dc2626';ctx.beginPath();ctx.arc(tx(ctrlIdx*0.1),ty(Math.min(65,curPct)),5,0,6.28);ctx.fill();
+  if(wall){
+    ctx.strokeStyle='#1e293b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(tx((wallIdx+0.5)*0.1),ty(0));ctx.lineTo(tx((wallIdx+0.5)*0.1),ty(60));ctx.stroke();
+    ctx.fillStyle='#1e293b';ctx.font='bold 11px Inter,Noto Sans TC,sans-serif';ctx.textAlign='center';ctx.fillText(t('蠟筆牆','Wax Wall'),tx((wallIdx+0.5)*0.1),ty(61));
+  }
+  drawLegend(ctx,[
+    {color:'#0e7490',label:t(`染料濃度分佈 (t=${(frameIdx*0.5).toFixed(1)}s)`,`Dye Profile (t=${(frameIdx*0.5).toFixed(1)}s)`)},
+    {color:'#dc2626',label:t(`對照點位置 (${(ctrlIdx*0.1).toFixed(1)} cm)`,`Control Spot (${(ctrlIdx*0.1).toFixed(1)} cm)`),dash:true}
+  ],w-205,24);
+  document.getElementById('m5code').innerHTML=renderCodeBox(
+`D, dx, dt = ${D.toFixed(3)}, 0.1, 0.05
+alpha = D * dt / (dx**2)  # ${(D*0.05/0.01).toFixed(3)} (<= 0.5 stable)
+# C_new[i] = C[i] + alpha*(C[i-1] - 2*C[i] + C[i+1])`);
+}
+
+// =========================================================
+// MISSION 6: 96-Well Cleaning, Curve Fit & Residual Plot
+// =========================================================
+function m6Summary(){
+  const {subBlank,K,n,Vmax,a0}=S.m6;
+  return `[iGEM Dry Lab M6 - 96-Well Fit] BlankSub=${subBlank}, K=${K.toFixed(2)}, n=${n.toFixed(2)}, Vmax=${Vmax.toFixed(0)}, a0=${a0.toFixed(0)}, R2=${S.m6._r2?.toFixed(4)||'?'}, RMSE=${S.m6._rmse?.toFixed(1)||'?'} RFU`;
+}
+function renderM6(p,m,pair){
+  const st=S.m6;
+  const subNote=isPri()
+    ?t('先扣除純清水背景雜訊，再用曲線穿過 9 組實測平均點，看看模型準不準！','First subtract pure-water blank noise, then fit the curve through the 9 triplicate wet-lab data points!')
+    :t('HK_LeadSense_WetLab_96Well_RawData.csv 實測三重複數據（樣本 SD, ddof=1）＋殘差圖分析','Exact 9-point triplicate dataset (Sample SD, ddof=1) + Residual Analysis (Units 08–09)');
+  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">${subNote}</div></div><div class="head-acts">${pair}</div></div>
+  <div class="mission-box" id="m6box"></div>
+  <div class="lab-grid"><div class="ctrl">
+    <div class="ctrl-row"><label style="justify-content:flex-start;gap:8px;cursor:pointer">
+      <input type="checkbox" ${st.subBlank?'checked':''} onchange="S.m6.subBlank=this.checked;renderPanel()">
+      <span>${t('步驟 1：扣除純清水對照背景 (Blank)','Step 1: Subtract Blank Control')}</span></label></div>
+    <div class="ctrl-row"><label><span>K (ppb)</span><b id="v_K6">${st.K.toFixed(2)}</b></label>
+      <input type="range" min="4" max="16" step="0.05" value="${st.K}" oninput="S.m6.K=+this.value;runM6()"></div>
+    <div class="ctrl-row"><label><span>Hill n</span><b id="v_n6">${st.n.toFixed(2)}</b></label>
+      <input type="range" min="1.0" max="4.5" step="0.05" value="${st.n}" oninput="S.m6.n=+this.value;runM6()"></div>
+    <div class="ctrl-row"><label><span>Vmax (RFU)</span><b id="v_vm6">${st.Vmax.toFixed(0)}</b></label>
+      <input type="range" min="2500" max="5000" step="10" value="${st.Vmax}" oninput="S.m6.Vmax=+this.value;runM6()"></div>
+    <div class="ctrl-row"><label><span>a₀ (RFU)</span><b id="v_a6">${st.a0.toFixed(0)}</b></label>
+      <input type="range" min="0" max="300" step="5" value="${st.a0}" oninput="S.m6.a0=+this.value;runM6()"></div>
+    <div class="btn-group">
+      <button class="act-btn acc" ${st.subBlank?'':'disabled'} title="${t('請先完成步驟 1 扣除背景','Complete Step 1 first')}" onclick="autoFitM6()">⚡ ${t('執行最小平方法擬合','Run Auto-Fit (NLS)')}</button>
+      <button class="act-btn sec" onclick="S.m6={subBlank:false,K:7.0,n:1.5,Vmax:3500,a0:200,fitted:false};renderPanel()">↺ ${t('重設','Reset')}</button>
+    </div>
+    <div id="m6code"></div>
+  </div>
+  <div><div class="kpis" id="m6kpis"></div>
+    <div class="subgrid"><canvas id="cv6fit"></canvas><canvas id="cv6res"></canvas></div>
+    ${exportBarHTML(['cv6fit','cv6res'],'M6_96Well_Fit_Residuals','m6Summary')}
+  </div></div>`;
+  runM6();
 }
 function getCleanY(){
   return CSV_DATA.ppb.map((_,i)=>{
-    const avg=(CSV_DATA.r1[i]+CSV_DATA.r2[i]+CSV_DATA.r3[i])/3;
-    const vals=[CSV_DATA.r1[i],CSV_DATA.r2[i],CSV_DATA.r3[i]].map(v=>S.m5.subBlank?v-CSV_DATA.blank[i]:v);
+    const vals=[CSV_DATA.r1[i],CSV_DATA.r2[i],CSV_DATA.r3[i]].map(v=>S.m6.subBlank?v-CSV_DATA.blank[i]:v);
     const mean=vals.reduce((a,b)=>a+b,0)/3;
-    const sd=Math.sqrt(vals.reduce((s,v)=>s+(v-mean)**2,0)/3);
+    // Sample SD (ddof=1, divide by n-1 = 2)
+    const sd=Math.sqrt(vals.reduce((s,v)=>s+(v-mean)**2,0)/2);
     return {x:CSV_DATA.ppb[i],mean,sd};
   });
 }
-function autoFitM5(){
-  if(!S.m5.subBlank) S.m5.subBlank=true;
+function autoFitM6(){
+  if(!S.m6.subBlank)return;
   const pts=getCleanY();
-  let best={K:9.45,n:2.82,Vmax:4208,a0:111};
+  // Genuine coordinate descent from current slider values
+  let best={K:S.m6.K,n:S.m6.n,Vmax:S.m6.Vmax,a0:S.m6.a0};
   const sse=p=>pts.reduce((s,pt)=>s+(pt.mean-(p.a0+p.Vmax*(pt.x**p.n)/(p.K**p.n+pt.x**p.n)))**2,0);
-  const steps={K:0.5,n:0.2,Vmax:50,a0:10};
-  for(let iter=0;iter<40;iter++){
+  const steps={K:1.5,n:0.5,Vmax:400,a0:50};
+  for(let iter=0;iter<90;iter++){
     for(const k of ['K','n','Vmax','a0']){
       for(const dir of [-1,1]){
         const cand={...best,[k]:best[k]+dir*steps[k]};
-        if(cand.K>1&&cand.n>0.5&&cand.Vmax>500&&cand.a0>=0&&sse(cand)<sse(best)) best=cand;
+        if(cand.K>1&&cand.n>0.5&&cand.Vmax>500&&cand.a0>=0&&sse(cand)<sse(best))best=cand;
       }
       steps[k]*=0.92;
     }
   }
-  Object.assign(S.m5,best);
+  Object.assign(S.m6,best,{fitted:true});
+  // Sync into Mission 7 Tornado parameters too!
+  S.m7.K=+best.K.toFixed(2);S.m7.n=+best.n.toFixed(2);S.m7.Vmax=Math.round(best.Vmax);S.m7.a0=Math.round(best.a0);
   renderPanel();
+  showToast(t('擬合完成！最佳參數已自動同步至 Mission 7 龍捲風分析','Fit converged! Best-fit params synced to Mission 7 Tornado'));
 }
-function runM5(){
-  const {subBlank,K,n,Vmax,a0}=S.m5;
-  document.getElementById('v_K5').textContent=K.toFixed(2);
-  document.getElementById('v_n5').textContent=n.toFixed(2);
-  document.getElementById('v_vm5').textContent=Vmax.toFixed(0);
-  document.getElementById('v_a5').textContent=a0.toFixed(0);
+function runM6(){
+  const {subBlank,K,n,Vmax,a0}=S.m6;
+  document.getElementById('v_K6').textContent=K.toFixed(2);
+  document.getElementById('v_n6').textContent=n.toFixed(2);
+  document.getElementById('v_vm6').textContent=Vmax.toFixed(0);
+  document.getElementById('v_a6').textContent=a0.toFixed(0);
   const pts=getCleanY();
   const pred=x=>a0+Vmax*(x**n)/(K**n+x**n);
   const yBar=pts.reduce((s,p)=>s+p.mean,0)/pts.length;
   const sse=pts.reduce((s,p)=>s+(p.mean-pred(p.x))**2,0);
   const sst=pts.reduce((s,p)=>s+(p.mean-yBar)**2,0);
   const r2=1-sse/sst, rmse=Math.sqrt(sse/pts.length);
+  S.m6._r2=r2;S.m6._rmse=rmse;
   const pass=subBlank && r2>=0.995 && rmse<=100;
-  markPass(4,pass);
-  const box=document.getElementById('m5box');
+  markPass(5,pass);
+  const box=document.getElementById('m6box');
   box.className='mission-box'+(pass?' pass':'');
-  box.innerHTML=pass?t(`🎉 通關！已扣背景並擬合出 R² = ${r2.toFixed(4)}、RMSE = ${rmse.toFixed(1)} RFU！`,`🎉 Cleared! Blank-subtracted fit reached R² = ${r2.toFixed(4)}, RMSE = ${rmse.toFixed(1)} RFU!`)
-    :t(`🎯 任務目標：勾選「扣除純清水背景」，再調整參數或按自動擬合使 R² ≥ 0.995 且 RMSE ≤ 100 RFU。`,`🎯 Goal: Check "Subtract Blank Control", then fit parameters so R² ≥ 0.995 and RMSE ≤ 100 RFU.`);
-  document.getElementById('m5kpis').innerHTML=
+  box.innerHTML=pass?t(`🎉 通關！已扣背景並擬合出 R² = ${r2.toFixed(4)}、RMSE = ${rmse.toFixed(1)} RFU，右側殘差隨機分佈在 0 附近！`,`🎉 Cleared! Blank-subtracted fit reached R² = ${r2.toFixed(4)}, RMSE = ${rmse.toFixed(1)} RFU, with balanced residuals!`)
+    :t(`🎯 任務目標：先勾選「步驟 1：扣除背景」，再手動調整滑桿或按自動擬合使 R² ≥ 0.995 且 RMSE ≤ 100 RFU。`,`🎯 Goal: Check Step 1 (Subtract Blank), then tune sliders or run Auto-Fit until R² ≥ 0.995 and RMSE ≤ 100 RFU.`);
+  document.getElementById('m6kpis').innerHTML=
     `<div class="kpi ${subBlank?'ok':'bad'}"><span>${t('扣除背景','Blank Sub')}</span><b>${subBlank?t('已扣除','YES'):t('未扣除','NO')}</b></div>
      <div class="kpi ${r2>=0.995?'ok':'bad'}"><span>R²</span><b>${r2.toFixed(4)}</b></div>
      <div class="kpi ${rmse<=100?'ok':'bad'}"><span>RMSE</span><b>${rmse.toFixed(1)} RFU</b></div>`;
-  const cv=document.getElementById('cv5'), {ctx,w,h}=setupCanvas(cv);
-  const {tx,ty}=drawAxes(ctx,w,h,{l:58,r:20,t:20,b:38},0,42,0,4800,t('鉛濃度 (ppb)','Lead Conc. (ppb)'),t('螢光亮度 (RFU)','GFP (RFU)'),7,5);
+
+  // Left canvas: Fit
+  const cv=document.getElementById('cv6fit'), {ctx,w,h}=setupCanvas(cv);
+  const {tx,ty}=drawAxes(ctx,w,h,{l:56,r:16,t:20,b:38},0,42,0,4800,t('鉛濃度 (ppb)','Lead Conc. (ppb)'),t('螢光亮度 (RFU)','GFP (RFU)'),7,5);
   ctx.strokeStyle='#0e7490';ctx.lineWidth=2.6;ctx.beginPath();
   for(let x=0;x<=42;x+=0.5){const y=pred(x);x===0?ctx.moveTo(tx(x),ty(y)):ctx.lineTo(tx(x),ty(y));}
   ctx.stroke();
   pts.forEach(pt=>{
-    ctx.strokeStyle='#475569';ctx.lineWidth=1.4;
+    ctx.strokeStyle='#475569';ctx.lineWidth=1.5;
     ctx.beginPath();ctx.moveTo(tx(pt.x),ty(pt.mean-pt.sd));ctx.lineTo(tx(pt.x),ty(pt.mean+pt.sd));ctx.stroke();
-    ctx.fillStyle='#0f172a';ctx.beginPath();ctx.arc(tx(pt.x),ty(pt.mean),4.5,0,6.28);ctx.fill();
+    ctx.fillStyle='#0f172a';ctx.beginPath();ctx.arc(tx(pt.x),ty(pt.mean),4.2,0,6.28);ctx.fill();
   });
+  drawLegend(ctx,[
+    {color:'#0f172a',label:t('實測平均 ± 樣本 SD','Wet-Lab Mean ± SD')},
+    {color:'#0e7490',label:t('Hill 擬合曲線','Hill Model Fit')}
+  ],w-172,h-86);
+
+  // Right canvas: Residuals
+  const cvr=document.getElementById('cv6res'), {ctx:cr,w:wr,h:hr}=setupCanvas(cvr);
+  const resList=pts.map(pt=>({x:pt.x,r:pt.mean-pred(pt.x)}));
+  const maxR=Math.max(250,...resList.map(z=>Math.abs(z.r)*1.2));
+  const {tx:rx,ty:ry}=drawAxes(cr,wr,hr,{l:54,r:14,t:24,b:38},0,42,-maxR,maxR,t('鉛濃度 (ppb)','Lead Conc. (ppb)'),t('殘差 (實測−模型)','Residual (RFU)'),4,4);
+  cr.fillStyle='#0f172a';cr.font='bold 11px Inter,Noto Sans TC,sans-serif';cr.textAlign='center';
+  cr.fillText(t('殘差診斷圖 (越接近 0 越佳)','Residual Plot (Closer to 0 = Better)'),wr/2,15);
+  cr.setLineDash([4,4]);cr.strokeStyle='#059669';cr.lineWidth=1.5;cr.beginPath();cr.moveTo(rx(0),ry(0));cr.lineTo(rx(42),ry(0));cr.stroke();cr.setLineDash([]);
+  resList.forEach(z=>{
+    cr.strokeStyle=Math.abs(z.r)>150?'#dc2626':'#0e7490';cr.lineWidth=2;
+    cr.beginPath();cr.moveTo(rx(z.x),ry(0));cr.lineTo(rx(z.x),ry(z.r));cr.stroke();
+    cr.fillStyle=Math.abs(z.r)>150?'#dc2626':'#0e7490';
+    cr.beginPath();cr.arc(rx(z.x),ry(z.r),4,0,6.28);cr.fill();
+  });
+  document.getElementById('m6code').innerHTML=renderCodeBox(
+`from scipy.optimize import curve_fit
+# Blank-subtracted triplicate mean & sample SD (ddof=1)
+popt, _ = curve_fit(hill, x_ppb, y_clean, p0=[${a0.toFixed(0)}, ${Vmax.toFixed(0)}, ${K.toFixed(2)}, ${n.toFixed(2)}])`);
 }
 
-// --- MISSION 6: Drug Kinetics PK & Tornado Sensitivity ---
-function renderM6(p,m,pair){
-  const st=S.m6;
-  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">${t('左：一級藥物動力學治療窗 (MEC=4, MTC=14 mg/L)｜右：±20% 龍捲風敏感度排序','Left: 1st-Order PK Therapeutic Window | Right: ±20% Tornado Sensitivity')}</div></div>${pair}</div>
-  <div class="mission-box" id="m6box"></div>
-  <div class="lab-grid"><div class="ctrl">
-    <div class="ctrl-row"><label><span>${t('劑量 Dose D (mg/L)','Dose D (mg/L)')}</span><b id="v_D6">${st.D}</b></label>
-      <input type="range" min="5" max="40" step="1" value="${st.D}" oninput="S.m6.D=+this.value;runM6()"></div>
-    <div class="ctrl-row"><label><span>${t('吸收速率 kₐ (/hr)','Absorption kₐ (/hr)')}</span><b id="v_ka">${st.ka.toFixed(2)}</b></label>
-      <input type="range" min="0.2" max="1.5" step="0.05" value="${st.ka}" oninput="S.m6.ka=+this.value;runM6()"></div>
-    <div class="ctrl-row"><label><span>${t('清除速率 kₑ (/hr)','Elimination kₑ (/hr)')}</span><b id="v_ke">${st.ke.toFixed(2)}</b></label>
-      <input type="range" min="0.05" max="0.50" step="0.05" value="${st.ke}" oninput="S.m6.ke=+this.value;runM6()"></div>
-    <div class="quiz-box"><b>${t('龍捲風圖驗收問題：哪個參數是第一大濕實驗優化槓桿？','Tornado Check: Which parameter is the #1 Wet-Lab Lever?')}</b>
-      <div class="quiz-opts">${['n','K','Vmax','a0'].map(k=>`<button class="qopt ${st.quiz===k?'sel':''}" onclick="S.m6.quiz='${k}';renderPanel()">${k}</button>`).join('')}</div>
-    </div>
-  </div>
-  <div><div class="kpis" id="m6kpis"></div>
-    <div class="subgrid"><canvas id="cv6a"></canvas><canvas id="cv6b"></canvas></div>
-  </div></div>`;
-  runM6();
+// =========================================================
+// MISSION 7: Dedicated Bidirectional Tornado Sensitivity
+// =========================================================
+function m7Summary(){
+  const {pct,K,n,Vmax,a0,quiz}=S.m7;
+  return `[iGEM Dry Lab M7 - Tornado Sensitivity] Perturbation=±${pct}%, Base(K=${K}, n=${n}, Vmax=${Vmax}, a0=${a0}), #1 Lever=${quiz||'?'}`;
 }
-function runM6(){
-  const {D,ka,ke,quiz}=S.m6;
-  document.getElementById('v_D6').textContent=D;
-  document.getElementById('v_ka').textContent=ka.toFixed(2);
-  document.getElementById('v_ke').textContent=ke.toFixed(2);
-  const conc=t0=>Math.abs(ka-ke)<1e-4?D*ka*t0*Math.exp(-ka*t0):D*(ka/(ka-ke))*(Math.exp(-ke*t0)-Math.exp(-ka*t0));
-  const pts=[]; let cmax=0, tmax=0, winHrs=0;
-  for(let t0=0;t0<=24;t0+=0.1){const c=conc(t0);pts.push([t0,c]);if(c>cmax){cmax=c;tmax=t0;}if(c>=4&&c<=14)winHrs+=0.1;}
-  const pass=cmax<14 && winHrs>=6.0 && quiz==='n';
-  markPass(5,pass);
-  const box=document.getElementById('m6box');
+function renderM7(p,m,pair){
+  const st=S.m7;
+  const subNote=isPri()
+    ?t('把每個零件分別調大／調小，看看改哪一個零件對感測器訊噪比（SNR）的幫助最大！','Wiggle each biological part up and down to discover which single upgrade gives the biggest boost to SNR!')
+    :t('對 HK_LeadSense 擬合參數進行 ±Δ% 雙向單變量敏感度分析（OAT），指導濕實驗優先優化順序','Bidirectional ±Δ% One-At-a-Time (OAT) Tornado Sensitivity on HK_LeadSense SNR (Unit 11)');
+  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">${subNote}</div></div><div class="head-acts">${pair}</div></div>
+  <div class="mission-box" id="m7box"></div>
+  <div class="lab-grid"><div class="ctrl">
+    <div class="ctrl-row"><label><span>${t('參數擾動幅度 (±%)','Perturbation (±%)')}</span><b id="v_pct7">±${st.pct}%</b></label>
+      <input type="range" min="10" max="35" step="5" value="${st.pct}" oninput="S.m7.pct=+this.value;runM7()"></div>
+    <div class="ctrl-row"><label><span>${t('測試超標濃度 (ppb)','Unsafe Test Conc. (ppb)')}</span><b id="v_tx7">${st.testX} ppb</b></label>
+      <input type="range" min="10" max="25" step="1" value="${st.testX}" oninput="S.m7.testX=+this.value;runM7()"></div>
+    <div class="formula-card">${t('基準參數','Baseline')}: K=${st.K}, n=${st.n}, Vmax=${st.Vmax}, a₀=${st.a0}</div>
+    <div class="quiz-box"><b>${t('龍捲風圖驗收問題：哪個參數是濕實驗最值得優先改造的「第一大槓桿」？','Tornado Check: Which parameter is the #1 Wet-Lab Optimization Lever?')}</b>
+      <div class="quiz-opts">${['n','K','Vmax','a0'].map(k=>`<button class="qopt ${st.quiz===k?'sel':''}" onclick="S.m7.quiz='${k}';renderPanel()">${k}</button>`).join('')}</div>
+    </div>
+    <div id="m7code"></div>
+  </div>
+  <div><div class="kpis" id="m7kpis"></div><canvas id="cv7"></canvas>${exportBarHTML(['cv7'],'M7_Bidirectional_Tornado','m7Summary')}</div></div>`;
+  runM7();
+}
+function runM7(){
+  const {pct,safeX,testX,K,n,Vmax,a0,quiz}=S.m7;
+  document.getElementById('v_pct7').textContent='±'+pct+'%';
+  document.getElementById('v_tx7').textContent=testX+' ppb';
+  const base={K,n,Vmax,a0};
+  const snrFn=p=>{const h=x=>p.a0+p.Vmax*(x**p.n)/(p.K**p.n+x**p.n);return h(testX)/Math.max(h(safeX),1);};
+  const baseSNR=snrFn(base);
+  const f=pct/100;
+  const bars=['n','K','Vmax','a0'].map(k=>{
+    const lo=snrFn({...base,[k]:base[k]*(1-f)});
+    const hi=snrFn({...base,[k]:base[k]*(1+f)});
+    return {k,lo,hi,dLo:lo-baseSNR,dHi:hi-baseSNR,swing:Math.abs(hi-lo)};
+  }).sort((a,b)=>b.swing-a.swing);
+  const topK=bars[0].k;
+  const pass=quiz===topK;
+  markPass(6,pass);
+  const box=document.getElementById('m7box');
   box.className='mission-box'+(pass?' pass':'');
-  box.innerHTML=pass?t(`🎉 通關！藥物峰值 ${cmax.toFixed(1)} mg/L (< 14 無毒)，有效治療窗達 ${winHrs.toFixed(1)} 小時，且正確選出第一槓桿 n！`,`🎉 Cleared! Peak ${cmax.toFixed(1)} mg/L (< 14 MTC), ${winHrs.toFixed(1)} h in window, and #1 lever n identified!`)
-    :t(`🎯 任務目標：調整 D/kₐ/kₑ 使峰值 < 14 mg/L 且有效治療時間 ≥ 6.0 小時，並選出右側龍捲風第一名參數。`,`🎯 Goal: Keep C_max < 14 mg/L with ≥ 6.0 h inside [4, 14] mg/L AND pick the #1 Tornado lever.`);
-  document.getElementById('m6kpis').innerHTML=
+  box.innerHTML=pass?t(`🎉 通關！在 ±${pct}% 擾動下，「${topK}」造成高達 ${bars[0].swing.toFixed(1)}× 的訊噪比擺幅，是無可爭議的濕實驗第一槓桿！`,`🎉 Cleared! Under ±${pct}% perturbation, "${topK}" drives a ${bars[0].swing.toFixed(1)}× SNR swing—the #1 wet-lab lever!`)
+    :t(`🎯 任務目標：觀察右側雙向龍捲風圖（青色=參數+${pct}%，橘色=參數−${pct}%），並選出第一大優化槓桿參數！`,`🎯 Goal: Inspect the bidirectional Tornado chart (Teal = +${pct}%, Coral = −${pct}%) and select the #1 lever!`);
+  document.getElementById('m7kpis').innerHTML=
+    `<div class="kpi"><span>${t('基準 SNR','Baseline SNR')}</span><b>${baseSNR.toFixed(1)}×</b></div>
+     <div class="kpi ok"><span>${t('第一名槓桿','Top Lever')}</span><b>${bars[0].k} (Δ${bars[0].swing.toFixed(1)}×)</b></div>
+     <div class="kpi"><span>${t('最弱參數','Smallest Lever')}</span><b>${bars[3].k} (Δ${bars[3].swing.toFixed(1)}×)</b></div>`;
+
+  const cv=document.getElementById('cv7'), {ctx,w,h}=setupCanvas(cv);
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#0f172a';ctx.font='bold 13px Inter,Noto Sans TC,sans-serif';ctx.textAlign='center';
+  ctx.fillText(t(`±${pct}% 雙向龍捲風圖（相對基準 SNR = ${baseSNR.toFixed(1)}× 的變化）`,`±${pct}% Bidirectional Tornado (SNR Change vs Baseline ${baseSNR.toFixed(1)}×)`),w/2,24);
+
+  const padL=74, padR=30, plotW=w-padL-padR;
+  const maxAbs=Math.max(1,...bars.flatMap(b=>[Math.abs(b.dLo),Math.abs(b.dHi)]))*1.25;
+  const cx=padL+plotW/2;
+  const sx=d=>cx+(d/maxAbs)*(plotW/2);
+
+  // Zero / Baseline vertical axis
+  ctx.strokeStyle='#334155';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(cx,48);ctx.lineTo(cx,h-42);ctx.stroke();
+  ctx.fillStyle='#64748b';ctx.font='11px JetBrains Mono,sans-serif';ctx.textAlign='center';
+  ctx.fillText('0 (Base)',cx,h-22);
+  ctx.fillText(`-${maxAbs.toFixed(0)}×`,padL+14,h-22);
+  ctx.fillText(`+${maxAbs.toFixed(0)}×`,w-padR-14,h-22);
+
+  bars.forEach((b,idx)=>{
+    const y=64+idx*60, bh=34;
+    ctx.fillStyle='#0f172a';ctx.font='bold 13px JetBrains Mono,sans-serif';ctx.textAlign='right';
+    ctx.fillText(b.k,padL-12,y+22);
+    // Draw -pct bar (coral)
+    const xLo=sx(b.dLo);
+    ctx.fillStyle='#f97316';
+    ctx.fillRect(Math.min(cx,xLo),y,Math.abs(xLo-cx),bh/2-1);
+    // Draw +pct bar (teal)
+    const xHi=sx(b.dHi);
+    ctx.fillStyle='#0e7490';
+    ctx.fillRect(Math.min(cx,xHi),y+bh/2+1,Math.abs(xHi-cx),bh/2-1);
+    // Value labels
+    ctx.font='10.5px JetBrains Mono,sans-serif';ctx.fillStyle='#334155';
+    ctx.textAlign=b.dHi>=0?'left':'right';
+    ctx.fillText(`${b.dHi>=0?'+':''}${b.dHi.toFixed(1)}×`,xHi+(b.dHi>=0?5:-5),y+bh-3);
+    ctx.textAlign=b.dLo>=0?'left':'right';
+    ctx.fillText(`${b.dLo>=0?'+':''}${b.dLo.toFixed(1)}×`,xLo+(b.dLo>=0?5:-5),y+12);
+  });
+  drawLegend(ctx,[
+    {color:'#0e7490',label:t(`參數 +${pct}%`,`Param +${pct}%`)},
+    {color:'#f97316',label:t(`參數 −${pct}%`,`Param −${pct}%`)}
+  ],w-150,40);
+  document.getElementById('m7code').innerHTML=renderCodeBox(
+`# Bidirectional OAT Sensitivity (±${pct}%)
+for k in ['n', 'K', 'Vmax', 'a0']:
+    d_hi = snr({**base, k: base[k]*${(1+f).toFixed(2)}}) - base_snr
+    d_lo = snr({**base, k: base[k]*${(1-f).toFixed(2)}}) - base_snr`);
+}
+
+// =========================================================
+// MISSION 8: Dedicated Drug PK & Therapeutic Window
+// =========================================================
+function m8Summary(){
+  const {D,ka,ke,secondDose}=S.m8;
+  return `[iGEM Dry Lab M8 - Drug PK] D=${D} mg/L, ka=${ka.toFixed(2)}/h, ke=${ke.toFixed(2)}/h, 2ndDose=${secondDose}, Cmax=${S.m8._cmax?.toFixed(1)||'?'} mg/L, Window=${S.m8._win?.toFixed(1)||'?'}h`;
+}
+function renderM8(p,m,pair){
+  const st=S.m8;
+  const subNote=isPri()
+    ?t('調校藥物劑量與吸收／排出速度，讓藥效留在「安全又有效」的綠色區間裡夠久，又不會太高而中毒！','Tune drug dose, absorption, and clearance to stay inside the green safe-and-effective window without crossing toxicity!')
+    :'C(t) = D · [kₐ/(kₐ−kₑ)] · (e^(−kₑt) − e^(−kₐt)) · MEC = 4 mg/L, MTC = 14 mg/L';
+  p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">${subNote}</div></div><div class="head-acts">${pair}</div></div>
+  <div class="mission-box" id="m8box"></div>
+  <div class="lab-grid"><div class="ctrl">
+    <div class="ctrl-row"><label><span>${t('劑量 Dose D (mg/L)','Dose D (mg/L)')}</span><b id="v_D8">${st.D}</b></label>
+      <input type="range" min="5" max="40" step="1" value="${st.D}" oninput="S.m8.D=+this.value;runM8()"></div>
+    <div class="ctrl-row"><label><span>${t('吸收速率 kₐ (/hr)','Absorption kₐ (/hr)')}</span><b id="v_ka8">${st.ka.toFixed(2)}</b></label>
+      <input type="range" min="0.20" max="1.50" step="0.05" value="${st.ka}" oninput="S.m8.ka=+this.value;runM8()"></div>
+    <div class="ctrl-row"><label><span>${t('清除速率 kₑ (/hr)','Elimination kₑ (/hr)')}</span><b id="v_ke8">${st.ke.toFixed(2)}</b></label>
+      <input type="range" min="0.05" max="0.50" step="0.05" value="${st.ke}" oninput="S.m8.ke=+this.value;runM8()"></div>
+    <div class="ctrl-row"><label style="justify-content:flex-start;gap:8px;cursor:pointer">
+      <input type="checkbox" ${st.secondDose?'checked':''} onchange="S.m8.secondDose=this.checked;runM8()">
+      <span>${t('第 12 小時追加第二劑（觀察藥物累積）','Add 2nd Dose at t=12h (Accumulation)')}</span></label></div>
+    <div class="quiz-box"><b>${t('藥代概念驗收：若保持 D 與 kₐ 不變，降低清除率 kₑ 會令藥效窗口？','PK Check: Lowering elimination rate kₑ (keeping D, kₐ fixed) makes the drug stay:') }</b>
+      <div class="quiz-opts">
+        <button class="qopt ${st.quiz==='longer'?'sel':''}" onclick="S.m8.quiz='longer';renderPanel()">${t('更長（且峰值更高）','Longer (and higher peak)')}</button>
+        <button class="qopt ${st.quiz==='shorter'?'sel':''}" onclick="S.m8.quiz='shorter';renderPanel()">${t('更短（更快排出）','Shorter (cleared faster)')}</button>
+      </div>
+    </div>
+    <div id="m8code"></div>
+  </div>
+  <div><div class="kpis" id="m8kpis"></div><canvas id="cv8"></canvas>${exportBarHTML(['cv8'],'M8_Drug_PK_Window','m8Summary')}</div></div>`;
+  runM8();
+}
+function runM8(){
+  const {D,ka,ke,secondDose,quiz}=S.m8;
+  document.getElementById('v_D8').textContent=D;
+  document.getElementById('v_ka8').textContent=ka.toFixed(2);
+  document.getElementById('v_ke8').textContent=ke.toFixed(2);
+  const single=t0=>t0<0?0:(Math.abs(ka-ke)<1e-4?D*ka*t0*Math.exp(-ka*t0):D*(ka/(ka-ke))*(Math.exp(-ke*t0)-Math.exp(-ka*t0)));
+  const conc=t0=>single(t0)+(secondDose?single(t0-12):0);
+  const pts=[]; let cmax=0, tmax=0, winHrs=0;
+  for(let t0=0;t0<=24;t0+=0.1){
+    const c=conc(t0);pts.push([t0,c]);
+    if(c>cmax){cmax=c;tmax=t0;}
+    if(c>=4&&c<=14)winHrs+=0.1;
+  }
+  S.m8._cmax=cmax;S.m8._win=winHrs;
+  const tHalf=Math.LN2/ke;
+  const pass=cmax<14 && winHrs>=6.0 && quiz==='longer';
+  markPass(7,pass);
+  const box=document.getElementById('m8box');
+  box.className='mission-box'+(pass?' pass':'');
+  box.innerHTML=pass?t(`🎉 通關！藥物峰值 ${cmax.toFixed(1)} mg/L（< 14 無毒），有效治療窗達 ${winHrs.toFixed(1)} 小時，半衰期 t½ = ${tHalf.toFixed(1)} hr！`,`🎉 Cleared! Peak ${cmax.toFixed(1)} mg/L (< 14 MTC), ${winHrs.toFixed(1)} h in window, half-life t½ = ${tHalf.toFixed(1)} hr!`)
+    :t(`🎯 任務目標：調整 D/kₐ/kₑ 使峰值 < 14 mg/L 且治療窗時長 ≥ 6.0 小時，並答對下方藥代概念題！`,`🎯 Goal: Keep C_max < 14 mg/L with ≥ 6.0 h inside [4, 14] mg/L AND answer the PK concept check!`);
+  document.getElementById('m8kpis').innerHTML=
     `<div class="kpi ${cmax<14?'ok':'bad'}"><span>C_max</span><b>${cmax.toFixed(1)} mg/L</b></div>
-     <div class="kpi"><span>t_max</span><b>${tmax.toFixed(2)} hr</b></div>
+     <div class="kpi"><span>t_max / t½</span><b>${tmax.toFixed(1)}h / ${tHalf.toFixed(1)}h</b></div>
      <div class="kpi ${winHrs>=6?'ok':'bad'}"><span>${t('治療窗時長','Window Hrs')}</span><b>${winHrs.toFixed(1)} hr</b></div>`;
 
-  // Sub-canvas A: PK Curve
-  const cva=document.getElementById('cv6a'), {ctx:ca,w:wa,h:ha}=setupCanvas(cva);
-  const {tx,ty}=drawAxes(ca,wa,ha,{l:46,r:14,t:18,b:36},0,24,0,20,t('時間 t (小時)','Time t (h)'),t('濃度 C (mg/L)','Conc C (mg/L)'),6,5);
-  ca.fillStyle='rgba(16,185,129,0.10)';ca.fillRect(tx(0),ty(14),tx(24)-tx(0),ty(4)-ty(14));
-  ca.setLineDash([4,4]);
-  ca.strokeStyle='#dc2626';ca.beginPath();ca.moveTo(tx(0),ty(14));ca.lineTo(tx(24),ty(14));ca.stroke();
-  ca.strokeStyle='#059669';ca.beginPath();ca.moveTo(tx(0),ty(4));ca.lineTo(tx(24),ty(4));ca.stroke();
-  ca.setLineDash([]);
-  ca.strokeStyle='#0f172a';ca.lineWidth=2.5;ca.beginPath();pts.forEach((pt,i)=>i?ca.lineTo(tx(pt[0]),ty(pt[1])):ca.moveTo(tx(pt[0]),ty(pt[1])));ca.stroke();
-
-  // Sub-canvas B: Tornado Sensitivity on HK_LeadSense SNR
-  const base={K:9.45,n:2.82,Vmax:4208,a0:111};
-  const snr=p=>{const h=x=>p.a0+p.Vmax*(x**p.n)/(p.K**p.n+x**p.n);return h(15)/h(2);};
-  const bars=['n','K','Vmax','a0'].map(k=>{
-    const lo=snr({...base,[k]:base[k]*0.8}), hi=snr({...base,[k]:base[k]*1.2});
-    return {k,swing:Math.abs(hi-lo)};
-  }).sort((a,b)=>b.swing-a.swing);
-  const cvb=document.getElementById('cv6b'), {ctx:cb,w:wb,h:hb}=setupCanvas(cvb);
-  cb.clearRect(0,0,wb,hb);
-  cb.fillStyle='#0f172a';cb.font='bold 12px Inter,Noto Sans TC,sans-serif';cb.textAlign='center';
-  cb.fillText(t('±20% 龍捲風敏感度排序 (對 SNR 影響)','±20% Tornado Sensitivity (SNR Swing)'),wb/2,20);
-  const maxSw=bars[0].swing*1.15;
-  bars.forEach((b,idx)=>{
-    const y=55+idx*62, bw=(b.swing/maxSw)*(wb-130);
-    cb.fillStyle='#0f172a';cb.font='bold 13px JetBrains Mono,sans-serif';cb.textAlign='right';cb.fillText(b.k,58,y+22);
-    cb.fillStyle=idx===0?'#dc2626':'#0e7490';
-    cb.fillRect(70,y,bw,32);
-    cb.fillStyle='#334155';cb.font='12px JetBrains Mono,sans-serif';cb.textAlign='left';cb.fillText('Δ '+b.swing.toFixed(1)+'×',76+bw,y+21);
-  });
+  const cv=document.getElementById('cv8'), {ctx,w,h}=setupCanvas(cv);
+  const yMax=Math.max(20,cmax*1.15);
+  const {tx,ty}=drawAxes(ctx,w,h,{l:50,r:18,t:20,b:38},0,24,0,yMax,t('給藥後時間 t (小時)','Time Post-Dose t (h)'),t('血藥濃度 C (mg/L)','Plasma Conc. C (mg/L)'),6,5);
+  ctx.fillStyle='rgba(16,185,129,0.11)';ctx.fillRect(tx(0),ty(14),tx(24)-tx(0),ty(4)-ty(14));
+  ctx.setLineDash([5,4]);
+  ctx.strokeStyle='#dc2626';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(tx(0),ty(14));ctx.lineTo(tx(24),ty(14));ctx.stroke();
+  ctx.strokeStyle='#059669';ctx.beginPath();ctx.moveTo(tx(0),ty(4));ctx.lineTo(tx(24),ty(4));ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#dc2626';ctx.font='bold 10.5px Inter,Noto Sans TC,sans-serif';ctx.textAlign='left';ctx.fillText('MTC 14 mg/L',tx(0.4),ty(14)-5);
+  ctx.fillStyle='#059669';ctx.fillText('MEC 4 mg/L',tx(0.4),ty(4)-5);
+  ctx.strokeStyle='#0f172a';ctx.lineWidth=2.6;ctx.beginPath();pts.forEach((pt,i)=>i?ctx.lineTo(tx(pt[0]),ty(pt[1])):ctx.moveTo(tx(pt[0]),ty(pt[1])));ctx.stroke();
+  // Peak dot
+  ctx.fillStyle=cmax<14?'#0e7490':'#dc2626';ctx.beginPath();ctx.arc(tx(tmax),ty(cmax),5.5,0,6.28);ctx.fill();
+  ctx.font='bold 11px JetBrains Mono,sans-serif';ctx.fillText(`Peak ${cmax.toFixed(1)}`,tx(tmax)+8,ty(cmax)-4);
+  drawLegend(ctx,[
+    {color:'#0f172a',label:t('血藥濃度 C(t)','Plasma Conc C(t)')},
+    {color:'#dc2626',label:t('中毒上限 MTC (14)','MTC Toxic (14)'),dash:true},
+    {color:'#059669',label:t('有效下限 MEC (4)','MEC Effective (4)'),dash:true}
+  ],w-182,24);
+  document.getElementById('m8code').innerHTML=renderCodeBox(
+`import numpy as np
+D, ka, ke = ${D}, ${ka.toFixed(2)}, ${ke.toFixed(2)}
+t = np.linspace(0, 24, 241)
+C = D * (ka/(ka-ke)) * (np.exp(-ke*t) - np.exp(-ka*t))`);
 }
 
-function applyLang(){
+// --- Global Language & Level Application ---
+function applyUI(){
   document.documentElement.lang=L==='zh'?'zh-Hant':'en';
   document.getElementById('title').firstChild.nodeValue=t('iGEM Dry Lab 互動模擬器','iGEM Dry Lab Interactive Simulator');
-  document.getElementById('sub').textContent=t('與 P5–P6 及 S4–S6 課程 100% 同步的六大生物數學實驗室','6 Bio-Math Lab Missions Synchronized 100% With P5–P6 & S4–S6 Textbooks');
+  document.getElementById('sub').textContent=t('與 P5–P6 及 S4–S6 課程 100% 同步的八大生物數學實驗室','8 Bio-Math Lab Missions Synchronized 100% With P5–P6 & S4–S6 Textbooks');
   document.getElementById('navHub').textContent=t('← 返回教材平台','← Learning Hub');
+  document.getElementById('navHub').href='index.html?lang='+L;
   document.getElementById('navRep').textContent=t('📊 研究報告','📊 Research Report');
-  document.getElementById('navMain').textContent=t('🏠 返回主頁','🏠 Main Portal');
-  document.getElementById('progHint').textContent=t('完成所有 6 個乾實驗室任務可解鎖金獎徽章','Clear all 6 missions to unlock the Gold Modeler Badge');
+  document.getElementById('navRep').href='report.html?lang='+L;
+  document.getElementById('navMain').textContent=t('🏠 主頁','🏠 Portal');
+  document.getElementById('lvlPri').textContent=t('🧒 高小探究','🧒 P5–P6');
+  document.getElementById('lvlSec').textContent=t('🧑‍🔬 高中建模','🧑‍🔬 S4–S6');
+  document.getElementById('lvlPri').classList.toggle('on',LVL==='p5p6');
+  document.getElementById('lvlSec').classList.toggle('on',LVL==='s4s6');
+  document.getElementById('langZh').classList.toggle('on',L==='zh');
+  document.getElementById('langEn').classList.toggle('on',L==='en');
+  document.getElementById('progHint').textContent=t('完成全部 8 個乾實驗室任務可解鎖金獎建模師徽章','Clear all 8 missions to unlock the Gold Modeler Badge');
   document.getElementById('resetProg').textContent=t('↺ 重設進度','↺ Reset');
-  document.getElementById('goldBanner').textContent=t('🏆 恭喜通關全部 6 大任務！你已解鎖「iGEM Dry Lab 金獎建模師徽章」！','🏆 All 6 Missions Cleared! You unlocked the iGEM Dry Lab Gold Modeler Badge!');
+  document.getElementById('goldBanner').textContent=t('🏆 恭喜通關全部 8 大任務！你已解鎖「iGEM Dry Lab 金獎建模師徽章」！','🏆 All 8 Missions Cleared! You unlocked the iGEM Dry Lab Gold Modeler Badge!');
   updateProgress();
   renderPanel();
 }
-document.getElementById('langBtn').onclick=()=>{L=L==='zh'?'en':'zh';localStorage.setItem('lang',L);applyLang();};
-document.getElementById('resetProg').onclick=()=>{Object.keys(done).forEach(k=>delete done[k]);localStorage.setItem('igem_sim_done','{}');updateProgress();renderPanel();};
-window.addEventListener('resize',()=>renderPanel());
-applyLang();
+
+document.getElementById('langZh').onclick=()=>{L='zh';localStorage.setItem('lang','zh');applyUI();};
+document.getElementById('langEn').onclick=()=>{L='en';localStorage.setItem('lang','en');applyUI();};
+document.getElementById('lvlPri').onclick=()=>{LVL='p5p6';localStorage.setItem('sim_level','p5p6');applyUI();};
+document.getElementById('lvlSec').onclick=()=>{LVL='s4s6';localStorage.setItem('sim_level','s4s6');applyUI();};
+document.getElementById('resetProg').onclick=()=>{
+  Object.keys(done).forEach(k=>delete done[k]);
+  localStorage.setItem('igem_sim_done_v2','{}');
+  localStorage.setItem('igem_sim_done','{}');
+  updateProgress();renderPanel();
+};
+let resizeTm;
+window.addEventListener('resize',()=>{clearTimeout(resizeTm);resizeTm=setTimeout(()=>renderPanel(),160);});
+applyUI();
 </script>
-</body></html>
+</body>
+</html>
