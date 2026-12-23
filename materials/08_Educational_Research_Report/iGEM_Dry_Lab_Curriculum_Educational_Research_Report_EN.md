@@ -147,3 +147,17 @@ Following the initial v2.0 audit (`168` files), the curriculum was expanded to *
 - **Primary P5–P6 Complete & Bridging Textbooks Added (`+6` `.docx` files):** `P5P6_iGEM_Math_Modeling_1_Textbook` (bridging HK P5–P6 Math), `P5P6_iGEM_Math_Modeling_2_Textbook` (full zero-to-modeling), and `P5P6_Junior_BioEngineer_Textbook` in both `ZH` and `EN`.
 - **Secondary S5–S6 Comprehensive Mathematical Modeling Textbooks Added (`+2` `.docx` files):** `S5S6_iGEM_Math_Modeling_Textbook` (`ZH` and `EN`) covering OLS linear regression, ODEs, first-order drug kinetics ($C_{\text{opt}}$), binding affinity ($K_d$), Michaelis–Menten enzyme kinetics, and sensitivity analysis.
 - **Interactive Dry Lab Simulator Launched (`simulator.html`):** A zero-install, 6-mission gamified browser lab aligned 1:1 with the curriculum (Bacterial Growth ODE, Hill Switch, Stochastic Biosafety, 1D Spatial PDE, 96-Well Curve Fitting, and Drug PK & Tornado Sensitivity), mounted alongside the Learning Hub on the main GitHub Pages portal.
+
+
+---
+
+## 7. v2.2 Multidisciplinary Expert Audit & Quality Upgrades (2026-12-24)
+
+Following a joint critical review from an **Education Scholar**, **Mathematics Educator**, and **Synthetic Biologist**, the following high-priority improvements were implemented across both the curriculum (**211 files**) and **Simulator v2.1**:
+1. **Breaking the "Cookbook Simulation" Trap:** Added a 5-question interactive **Misconception Diagnostic Pre-Test** inside `simulator.html` (`v2.1`) and published the bilingual **Teacher Fast-Track Menu (2h / 6h / 12h) & 6 Broken-Model Debugging Transfer Challenges** in `00_Start_Here_Overview_and_Tools_Guide/`.
+2. **Analytical Chemistry & Statistical Rigor (`Unit08–09` & Simulator M6):** Added live **Limit of Detection ($\text{LOD} = \mu_0 + 3\sigma_0$)** diagnostics (explaining why `1.0 ppb` sits below `0.0 ppb` and below LOD in the 96-well dataset) plus a **Weighted Least Squares (`WLS 1/σ²`)** toggle alongside residual inspection.
+3. **Synthetic Biology Precision (`Unit04, 06, 11` & Simulator M2/M4/M7):**
+   - Clarified that natural *C. metallidurans* PbrR is a MerR-family **homodimer**, and high apparent Hill $n$ ($3$–$4$) requires transcriptional cascades or decoy sequestration.
+   - Added **Rule-of-3 statistical bounds** in Mission 4 (`0/200` → `< 1.5%` 95% CI vs. real NIH/iGEM `< 10⁻⁸` escape standard).
+   - Added a **Wet-Lab Feasible Range** mode to Mission 7 Bidirectional Tornado (`Vmax` $0.2\times$–$5\times$, `a0` $0.3\times$–$3\times$, `K` $0.5\times$–$2\times$, `n` $0.85\times$–$1.15\times$) to contrast pure math OAT with realistic bioengineering priorities.
+4. **Elective C Completeness (100%):** Added `ElectiveC_Student_Lab_Worksheet_Langmuir.md` and `ElectiveC_LessonPlan_and_TeacherKey_Langmuir.md` to complete all three elective tracks (`A`, `B`, `C`).

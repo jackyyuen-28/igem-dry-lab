@@ -82,12 +82,20 @@ details.code-box pre{padding:12px 14px;font-family:'JetBrains Mono',monospace;fo
 .toast.show{opacity:1}
 .mini-pill{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#f1f5f9;color:#334155;border:1px solid var(--line);cursor:pointer}
 .mini-pill.on{background:#0e7490;color:#fff;border-color:#0e7490}
+.sci-note{margin-top:10px;padding:9px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:.79rem;line-height:1.5}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);z-index:120;align-items:center;justify-content:center;padding:18px}
+.modal-bg.show{display:flex}
+.modal-card{background:#fff;border-radius:16px;max-width:680px;width:100%;max-height:86vh;overflow-y:auto;padding:22px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.mq{border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-top:12px;background:#f8fafc}
+.mq-exp{margin-top:7px;font-size:.8rem;padding:7px 10px;border-radius:8px;display:none}
+.mq-exp.ok{display:block;background:#dcfce7;color:#166534}
+.mq-exp.bad{display:block;background:#fee2e2;color:#991b1b}
 </style>
 </head>
 <body>
 <header><div class="wrap top">
   <div>
-    <h1 id="title">iGEM Dry Lab 互動模擬器<span class="ver">v2.0</span><small id="sub">與 P5–P6 及 S4–S6 課程 100% 同步的八大生物數學實驗室</small></h1>
+    <h1 id="title">iGEM Dry Lab 互動模擬器<span class="ver">v2.1</span><small id="sub">與 P5–P6 及 S4–S6 課程 100% 同步的八大生物數學實驗室</small></h1>
   </div>
   <div class="navs">
     <div class="seg" role="group" aria-label="Level mode">
@@ -98,6 +106,7 @@ details.code-box pre{padding:12px 14px;font-family:'JetBrains Mono',monospace;fo
       <button id="langZh">繁中</button>
       <button id="langEn">EN</button>
     </div>
+    <button class="btn" id="pretestBtn" style="background:rgba(245,158,11,.24);border-color:rgba(251,191,36,.6)">🧠 迷思前測</button>
     <a class="btn" href="index.html" id="navHub">← 返回教材平台</a>
     <a class="btn" href="report.html?lang=zh" id="navRep">📊 研究報告</a>
     <a class="btn" href="https://jackyyuen-28.github.io/" id="navMain">🏠 主頁</a>
@@ -117,6 +126,9 @@ details.code-box pre{padding:12px 14px;font-family:'JetBrains Mono',monospace;fo
   <section class="lab-panel" id="panel"></section>
 </main>
 <div class="toast" id="toast"></div>
+<div class="modal-bg" id="pretestModal" onclick="if(event.target===this)closePretest()">
+  <div class="modal-card" id="pretestBody"></div>
+</div>
 
 <script>
 // --- URL Query Parsing & Persistent State ---
@@ -176,8 +188,8 @@ const S={
   m3:{alpha:4.0,n:2.5,pulse:0.0,resetPulse:false},
   m4:{S0:5,mode:'walk',trajs:null,breaches:0,pct:null,detLine:5},
   m5:{dist:1.0,D:0.025,wall:false,frames:null,frameIdx:60,playing:false,timer:null,ctrlIdx:14,wallIdx:9},
-  m6:{subBlank:false,K:7.0,n:1.5,Vmax:3500,a0:200,fitted:false},
-  m7:{pct:20,safeX:2,testX:15,K:9.45,n:2.82,Vmax:4208,a0:111,quiz:''},
+  m6:{subBlank:false,useWLS:false,K:7.0,n:1.5,Vmax:3500,a0:200,fitted:false},
+  m7:{mode:'oat',pct:20,safeX:2,testX:15,K:9.45,n:2.82,Vmax:4208,a0:111,quiz:''},
   m8:{D:22,ka:0.80,ke:0.20,secondDose:false,quiz:''}
 };
 
@@ -462,6 +474,7 @@ function renderM2(p,m,pair){
       <button class="act-btn sec" onclick="S.m2.K=10;S.m2.n=1;S.m2.a0=120;S.m2.Vmax=4000;renderPanel()">${t('舊款調光掣 (n=1)','Old Dimmer (n=1)')}</button>
       <button class="act-btn sec" onclick="S.m2.K=10;S.m2.n=2.2;S.m2.a0=120;S.m2.Vmax=4000;renderPanel()">${t('雙聚體起點 (n=2.2)','Dimer Start (n=2.2)')}</button>
     </div>
+    ${isPri()?'':`<div class="sci-note">🧬 <b>${t('合成生物學精確註記：','SynBio Precision Note:')}</b> ${t('天然 PbrR 為 MerR 家族「同源二聚體」（n≈2），高希爾係數（n≥3–4）屬表觀協同指數，實戰濕實驗常透過「多級級聯放大」或「分子海綿誘餌（Decoy Sequestration）」實現。','Natural PbrR is a MerR-family homodimer (n≈2); higher Hill n (3–4) is a phenomenological index typically engineered via transcriptional cascades or decoy sequestration.')}</div>`}
     <div id="m2code"></div>
   </div>
   <div><div class="kpis" id="m2kpis"></div><canvas id="cv2"></canvas>${exportBarHTML(['cv2'],'M2_Hill_Switch','m2Summary')}</div></div>`;
@@ -695,7 +708,8 @@ function drawM4(){
   document.getElementById('m4kpis').innerHTML=
     `<div class="kpi"><span>${t('起始保安數 S₀','Initial S₀')}</span><b>${S0}</b></div>
      <div class="kpi ${breaches===0?'ok':'bad'}"><span>${t('歸零失守細胞','Breached Cells')}</span><b>${breaches} / 200</b></div>
-     <div class="kpi ${pass?'ok':'bad'}"><span>${t('失守風險','Breach Risk')}</span><b>${pct.toFixed(1)}%</b></div>`;
+     <div class="kpi ${pass?'ok':'bad'}"><span>${t('失守風險','Breach Risk')}</span><b>${pct.toFixed(1)}%</b></div>
+     ${isPri()?'':`<div class="kpi warn" title="${t('200 細胞 0 失守的 95% 信賴上限約 3/200=1.5%，真實 NIH/iGEM 生物安全標準為 < 10⁻⁸','Rule-of-3 95% CI upper bound for 0/200 is 1.5%, vs NIH/iGEM standard < 1e-8')}"><span>${t('統計上限 vs iGEM','95% CI vs iGEM')}</span><b>${breaches===0?'<1.5%':'Fail'} / 10⁻⁸</b></div>`}`;
   const cv=document.getElementById('cv4m'), {ctx,w,h}=setupCanvas(cv);
   const yMax=Math.max(36,S0+14);
   const {tx,ty}=drawAxes(ctx,w,h,{l:48,r:18,t:18,b:36},0,25,0,yMax,t('隨機碰撞回合 (步數)','Random Collision Step'),t('剩餘保護蛋白數','Remaining Guards'),5,5);
@@ -889,6 +903,9 @@ function renderM6(p,m,pair){
     <div class="ctrl-row"><label style="justify-content:flex-start;gap:8px;cursor:pointer">
       <input type="checkbox" ${st.subBlank?'checked':''} onchange="S.m6.subBlank=this.checked;renderPanel()">
       <span>${t('步驟 1：扣除純清水對照背景 (Blank)','Step 1: Subtract Blank Control')}</span></label></div>
+    ${isPri()?'':`<div class="ctrl-row"><label style="justify-content:flex-start;gap:8px;cursor:pointer">
+      <input type="checkbox" ${st.useWLS?'checked':''} onchange="S.m6.useWLS=this.checked;runM6()">
+      <span>${t('加權最小平方法 WLS（依 1/σ² 降權高雜訊點）','Weighted Least Squares (WLS by 1/σ²)')}</span></label></div>`}
     <div class="ctrl-row"><label><span>K (ppb)</span><b id="v_K6">${st.K.toFixed(2)}</b></label>
       <input type="range" min="4" max="16" step="0.05" value="${st.K}" oninput="S.m6.K=+this.value;runM6()"></div>
     <div class="ctrl-row"><label><span>Hill n</span><b id="v_n6">${st.n.toFixed(2)}</b></label>
@@ -898,9 +915,10 @@ function renderM6(p,m,pair){
     <div class="ctrl-row"><label><span>a₀ (RFU)</span><b id="v_a6">${st.a0.toFixed(0)}</b></label>
       <input type="range" min="0" max="300" step="5" value="${st.a0}" oninput="S.m6.a0=+this.value;runM6()"></div>
     <div class="btn-group">
-      <button class="act-btn acc" ${st.subBlank?'':'disabled'} title="${t('請先完成步驟 1 扣除背景','Complete Step 1 first')}" onclick="autoFitM6()">⚡ ${t('執行最小平方法擬合','Run Auto-Fit (NLS)')}</button>
-      <button class="act-btn sec" onclick="S.m6={subBlank:false,K:7.0,n:1.5,Vmax:3500,a0:200,fitted:false};renderPanel()">↺ ${t('重設','Reset')}</button>
+      <button class="act-btn acc" ${st.subBlank?'':'disabled'} title="${t('請先完成步驟 1 扣除背景','Complete Step 1 first')}" onclick="autoFitM6()">⚡ ${t(st.useWLS?'執行加權擬合 (WLS)':'執行最小平方法擬合',st.useWLS?'Run Weighted Fit (WLS)':'Run Auto-Fit (NLS)')}</button>
+      <button class="act-btn sec" onclick="S.m6={subBlank:false,useWLS:false,K:7.0,n:1.5,Vmax:3500,a0:200,fitted:false};renderPanel()">↺ ${t('重設','Reset')}</button>
     </div>
+    ${isPri()?'':`<div class="sci-note">🔬 <b>${t('分析化學 LOD 洞見：','Analytical LOD Insight:')}</b> ${t('留意 1.0 ppb 淨值 (94.4 RFU) 低於 0.0 ppb (129.9 RFU)！因為低於最低偵測極限 LOD = μ₀ + 3σ₀，無法與雜訊區分；非線性擬合不可只看 R²，必須檢查右側殘差圖。','Notice 1.0 ppb net (94.4 RFU) is below 0.0 ppb (129.9 RFU)—it lies below Limit of Detection (LOD = μ₀ + 3σ₀). Never trust nonlinear R² alone; inspect residuals!')}</div>`}
     <div id="m6code"></div>
   </div>
   <div><div class="kpis" id="m6kpis"></div>
@@ -921,21 +939,23 @@ function getCleanY(){
 function autoFitM6(){
   if(!S.m6.subBlank)return;
   const pts=getCleanY();
-  // Genuine coordinate descent from current slider values
   let best={K:S.m6.K,n:S.m6.n,Vmax:S.m6.Vmax,a0:S.m6.a0};
-  const sse=p=>pts.reduce((s,pt)=>s+(pt.mean-(p.a0+p.Vmax*(pt.x**p.n)/(p.K**p.n+pt.x**p.n)))**2,0);
+  const loss=p=>pts.reduce((s,pt)=>{
+    const d=pt.mean-(p.a0+p.Vmax*(pt.x**p.n)/(p.K**p.n+pt.x**p.n));
+    const w=S.m6.useWLS?1/Math.max(pt.sd*pt.sd,1):1;
+    return s+w*d*d;
+  },0);
   const steps={K:1.5,n:0.5,Vmax:400,a0:50};
   for(let iter=0;iter<90;iter++){
     for(const k of ['K','n','Vmax','a0']){
       for(const dir of [-1,1]){
         const cand={...best,[k]:best[k]+dir*steps[k]};
-        if(cand.K>1&&cand.n>0.5&&cand.Vmax>500&&cand.a0>=0&&sse(cand)<sse(best))best=cand;
+        if(cand.K>1&&cand.n>0.5&&cand.Vmax>500&&cand.a0>=0&&loss(cand)<loss(best))best=cand;
       }
       steps[k]*=0.92;
     }
   }
   Object.assign(S.m6,best,{fitted:true});
-  // Sync into Mission 7 Tornado parameters too!
   S.m7.K=+best.K.toFixed(2);S.m7.n=+best.n.toFixed(2);S.m7.Vmax=Math.round(best.Vmax);S.m7.a0=Math.round(best.a0);
   renderPanel();
   showToast(t('擬合完成！最佳參數已自動同步至 Mission 7 龍捲風分析','Fit converged! Best-fit params synced to Mission 7 Tornado'));
@@ -959,14 +979,18 @@ function runM6(){
   box.className='mission-box'+(pass?' pass':'');
   box.innerHTML=pass?t(`🎉 通關！已扣背景並擬合出 R² = ${r2.toFixed(4)}、RMSE = ${rmse.toFixed(1)} RFU，右側殘差隨機分佈在 0 附近！`,`🎉 Cleared! Blank-subtracted fit reached R² = ${r2.toFixed(4)}, RMSE = ${rmse.toFixed(1)} RFU, with balanced residuals!`)
     :t(`🎯 任務目標：先勾選「步驟 1：扣除背景」，再手動調整滑桿或按自動擬合使 R² ≥ 0.995 且 RMSE ≤ 100 RFU。`,`🎯 Goal: Check Step 1 (Subtract Blank), then tune sliders or run Auto-Fit until R² ≥ 0.995 and RMSE ≤ 100 RFU.`);
+  const lodRfu=pts[0].mean+3*pts[0].sd;
   document.getElementById('m6kpis').innerHTML=
     `<div class="kpi ${subBlank?'ok':'bad'}"><span>${t('扣除背景','Blank Sub')}</span><b>${subBlank?t('已扣除','YES'):t('未扣除','NO')}</b></div>
      <div class="kpi ${r2>=0.995?'ok':'bad'}"><span>R²</span><b>${r2.toFixed(4)}</b></div>
-     <div class="kpi ${rmse<=100?'ok':'bad'}"><span>RMSE</span><b>${rmse.toFixed(1)} RFU</b></div>`;
+     <div class="kpi ${rmse<=100?'ok':'bad'}"><span>RMSE</span><b>${rmse.toFixed(1)} RFU</b></div>
+     <div class="kpi warn"><span>LOD (μ₀+3σ₀)</span><b>${lodRfu.toFixed(0)} RFU</b></div>`;
 
   // Left canvas: Fit
   const cv=document.getElementById('cv6fit'), {ctx,w,h}=setupCanvas(cv);
   const {tx,ty}=drawAxes(ctx,w,h,{l:56,r:16,t:20,b:38},0,42,0,4800,t('鉛濃度 (ppb)','Lead Conc. (ppb)'),t('螢光亮度 (RFU)','GFP (RFU)'),7,5);
+  ctx.setLineDash([4,4]);ctx.strokeStyle='#d97706';ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.moveTo(tx(0),ty(lodRfu));ctx.lineTo(tx(42),ty(lodRfu));ctx.stroke();ctx.setLineDash([]);
   ctx.strokeStyle='#0e7490';ctx.lineWidth=2.6;ctx.beginPath();
   for(let x=0;x<=42;x+=0.5){const y=pred(x);x===0?ctx.moveTo(tx(x),ty(y)):ctx.lineTo(tx(x),ty(y));}
   ctx.stroke();
@@ -1015,8 +1039,12 @@ function renderM7(p,m,pair){
   p.innerHTML=`<div class="lab-head"><div><h2>${t(m.zh,m.en)}</h2><div class="note">${subNote}</div></div><div class="head-acts">${pair}</div></div>
   <div class="mission-box" id="m7box"></div>
   <div class="lab-grid"><div class="ctrl">
-    <div class="ctrl-row"><label><span>${t('參數擾動幅度 (±%)','Perturbation (±%)')}</span><b id="v_pct7">±${st.pct}%</b></label>
-      <input type="range" min="10" max="35" step="5" value="${st.pct}" oninput="S.m7.pct=+this.value;runM7()"></div>
+    <div class="btn-group" style="margin-bottom:10px">
+      <button class="mini-pill ${st.mode==='oat'?'on':''}" onclick="S.m7.mode='oat';S.m7.quiz='';renderPanel()">📐 ${t('等比例 ±Δ% (純數學)','Equal ±Δ% (Math OAT)')}</button>
+      <button class="mini-pill ${st.mode==='feasible'?'on':''}" onclick="S.m7.mode='feasible';S.m7.quiz='';renderPanel()">🧬 ${t('濕實驗可行範圍 (工程)','Wet-Lab Feasible Range')}</button>
+    </div>
+    ${st.mode==='oat'?`<div class="ctrl-row"><label><span>${t('參數擾動幅度 (±%)','Perturbation (±%)')}</span><b id="v_pct7">±${st.pct}%</b></label>
+      <input type="range" min="10" max="35" step="5" value="${st.pct}" oninput="S.m7.pct=+this.value;runM7()"></div>`:`<div class="sci-note" style="margin:0 0 10px">🧬 ${t('真實濕實驗可調區間：Vmax 啟動子 (0.2×–5×)、a₀ 漏光 (0.3×–3×)、K 結合口袋 (0.5×–2×)、n 結構協同 (0.85×–1.15×)。觀察排名如何翻轉！','Realistic wet-lab tuning bounds: Vmax promoter (0.2×–5×), a₀ leakage (0.3×–3×), K pocket (0.5×–2×), n cooperativity (0.85×–1.15×). Watch the ranking flip!')}</div>`}
     <div class="ctrl-row"><label><span>${t('測試超標濃度 (ppb)','Unsafe Test Conc. (ppb)')}</span><b id="v_tx7">${st.testX} ppb</b></label>
       <input type="range" min="10" max="25" step="1" value="${st.testX}" oninput="S.m7.testX=+this.value;runM7()"></div>
     <div class="formula-card">${t('基準參數','Baseline')}: K=${st.K}, n=${st.n}, Vmax=${st.Vmax}, a₀=${st.a0}</div>
@@ -1029,25 +1057,29 @@ function renderM7(p,m,pair){
   runM7();
 }
 function runM7(){
-  const {pct,safeX,testX,K,n,Vmax,a0,quiz}=S.m7;
-  document.getElementById('v_pct7').textContent='±'+pct+'%';
+  const {mode,pct,safeX,testX,K,n,Vmax,a0,quiz}=S.m7;
+  const pctEl=document.getElementById('v_pct7');if(pctEl)pctEl.textContent='±'+pct+'%';
   document.getElementById('v_tx7').textContent=testX+' ppb';
   const base={K,n,Vmax,a0};
   const snrFn=p=>{const h=x=>p.a0+p.Vmax*(x**p.n)/(p.K**p.n+x**p.n);return h(testX)/Math.max(h(safeX),1);};
   const baseSNR=snrFn(base);
   const f=pct/100;
+  const bounds={Vmax:[0.2,5.0],a0:[0.3,3.0],K:[0.5,2.0],n:[0.85,1.15]};
   const bars=['n','K','Vmax','a0'].map(k=>{
-    const lo=snrFn({...base,[k]:base[k]*(1-f)});
-    const hi=snrFn({...base,[k]:base[k]*(1+f)});
+    const loMul=mode==='feasible'?bounds[k][0]:(1-f);
+    const hiMul=mode==='feasible'?bounds[k][1]:(1+f);
+    const lo=snrFn({...base,[k]:base[k]*loMul});
+    const hi=snrFn({...base,[k]:base[k]*hiMul});
     return {k,lo,hi,dLo:lo-baseSNR,dHi:hi-baseSNR,swing:Math.abs(hi-lo)};
   }).sort((a,b)=>b.swing-a.swing);
   const topK=bars[0].k;
   const pass=quiz===topK;
   markPass(6,pass);
+  const modeLbl=mode==='feasible'?t('濕實驗可行範圍','Wet-Lab Feasible Range'):`±${pct}%`;
   const box=document.getElementById('m7box');
   box.className='mission-box'+(pass?' pass':'');
-  box.innerHTML=pass?t(`🎉 通關！在 ±${pct}% 擾動下，「${topK}」造成高達 ${bars[0].swing.toFixed(1)}× 的訊噪比擺幅，是無可爭議的濕實驗第一槓桿！`,`🎉 Cleared! Under ±${pct}% perturbation, "${topK}" drives a ${bars[0].swing.toFixed(1)}× SNR swing—the #1 wet-lab lever!`)
-    :t(`🎯 任務目標：觀察右側雙向龍捲風圖（青色=參數+${pct}%，橘色=參數−${pct}%），並選出第一大優化槓桿參數！`,`🎯 Goal: Inspect the bidirectional Tornado chart (Teal = +${pct}%, Coral = −${pct}%) and select the #1 lever!`);
+  box.innerHTML=pass?t(`🎉 通關！在「${modeLbl}」模式下，「${topK}」造成 ${bars[0].swing.toFixed(1)}× 訊噪比擺幅，是該視角下的第一大槓桿！`,`🎉 Cleared! Under "${modeLbl}", "${topK}" drives a ${bars[0].swing.toFixed(1)}× SNR swing—the #1 lever!`)
+    :t(`🎯 任務目標：觀察「${modeLbl}」雙向龍捲風圖，並選出目前模式下的第一大優化槓桿！（試著切換「等比例 vs 濕實驗可行範圍」對比差異！）`,`🎯 Goal: Inspect the "${modeLbl}" Tornado chart and pick the #1 lever! Try toggling Equal ±% vs Wet-Lab Feasible Range.`);
   document.getElementById('m7kpis').innerHTML=
     `<div class="kpi"><span>${t('基準 SNR','Baseline SNR')}</span><b>${baseSNR.toFixed(1)}×</b></div>
      <div class="kpi ok"><span>${t('第一名槓桿','Top Lever')}</span><b>${bars[0].k} (Δ${bars[0].swing.toFixed(1)}×)</b></div>
@@ -1187,11 +1219,68 @@ t = np.linspace(0, 24, 241)
 C = D * (ka/(ka-ke)) * (np.exp(-ke*t) - np.exp(-ka*t))`);
 }
 
+// --- 5-Question Misconception Diagnostic Pre-Test ---
+const PRETEST_QS=[
+  {zh:'1. 抗體 A 的解離常數 Kd = 4 nM，抗體 B 的 Kd = 40 nM。哪一支結合更強？',en:'1. Antibody A has Kd = 4 nM and Antibody B has Kd = 40 nM. Which binds tighter?',
+   opts:[['A','抗體 A (Kd 越小越強)','Antibody A (smaller Kd = tighter)'],['B','抗體 B (Kd 越大越強)','Antibody B (larger Kd = tighter)']],ans:'A',
+   expZh:'正確！Kd = k_off / k_on，數值越小代表極低濃度就能佔據一半受體，結合親和力強 10 倍。',expEn:'Correct! Kd = k_off / k_on; smaller Kd means tighter binding (10× stronger here).'},
+  {zh:'2. 細胞蛋白質達到「平衡穩態 (Steady State)」時，代表什麼？',en:'2. When cellular protein reaches Steady State, what is happening?',
+   opts:[['A','製造與分解全部停止','Synthesis & degradation stopped'],['B','製造速率等於分解速率 (動態平衡)','Synthesis rate = Degradation rate (dynamic)']],ans:'B',
+   expZh:'正確！穩態是 dP/dt = α − δP = 0，即進水等於漏水，分子仍不斷更新。',expEn:'Correct! dP/dt = α − δP = 0 means inflow equals outflow dynamically.'},
+  {zh:'3. 天然 PbrR 蛋白在細胞裡原本是哪種結構？想做出 n≈4 的高協同開關怎麼辦？',en:'3. What is natural PbrR, and how do engineers achieve steep Hill n≈4?',
+   opts:[['A','天然即為四聚體，直接用即可','Naturally a tetramer; use as-is'],['B','天然為同源二聚體；需靠級聯放大或誘餌位點提高表觀 n','Natural homodimer; engineer cascades or decoy sequestration']],ans:'B',
+   expZh:'正確！PbrR 是 MerR 家族同源二聚體，Hill 係數 n 是表觀協同指數，實戰需靠線路級聯或分子海綿放大。',expEn:'Correct! PbrR is a MerR-family homodimer; high apparent n comes from cascades or sequestration.'},
+  {zh:'4. 電腦模擬 200 隻細胞得到「0/200 失守」，這能否直接證明符合 iGEM 真實生物安全標準？',en:'4. Does 0/200 breached cells in a simulation prove real iGEM biosafety (<10⁻⁸)?',
+   opts:[['A','可以，0% 就是 100% 安全','Yes, 0% means 100% safe'],['B','不行，0/200 僅能保證 <1.5%，距真實標準 <10⁻⁸ 差 6 個數量級','No, 0/200 only bounds <1.5% (6 orders of magnitude above <10⁻⁸)']],ans:'B',
+   expZh:'正確！依三法則 (Rule of 3)，0/200 的 95% 上限約 1.5%，真實自殺開關需透過大樣本平板實驗與多重鎖達到 <10⁻⁸。',expEn:'Correct! By Rule of 3, 0/200 bounds escape <1.5%; real kill switches require <10⁻⁸.'},
+  {zh:'5. 非線性 Hill 曲線擬合得到 R² = 0.999，是否代表模型一定完美無瑕？',en:'5. If a nonlinear Hill fit gives R² = 0.999, is the model guaranteed flawless?',
+   opts:[['A','是，R² > 0.99 即可交報告','Yes, R² > 0.99 is sufficient'],['B','否，必須同時檢查殘差圖、權重與偵測極限 (LOD)','No, must also inspect residuals, weighting (WLS) & LOD']],ans:'B',
+   expZh:'正確！非線性模型動態範圍大時 R² 容易虛高，必須配合殘差圖與 LOD 診斷低濃度區雜訊。',expEn:'Correct! Nonlinear R² inflates over wide dynamic ranges—always inspect residuals and LOD.'}
+];
+const ptAns={};
+function openPretest(){
+  renderPretest();
+  document.getElementById('pretestModal').classList.add('show');
+}
+function closePretest(){document.getElementById('pretestModal').classList.remove('show');}
+function answerPT(idx,val){
+  ptAns[idx]=val;
+  const score=PRETEST_QS.filter((q,i)=>ptAns[i]===q.ans).length;
+  if(Object.keys(ptAns).length===PRETEST_QS.length){
+    localStorage.setItem('igem_pretest_score',`${score}/${PRETEST_QS.length}`);
+    applyPretestBtn();
+  }
+  renderPretest();
+}
+function renderPretest(){
+  const score=PRETEST_QS.filter((q,i)=>ptAns[i]===q.ans).length;
+  const doneCnt=Object.keys(ptAns).length;
+  document.getElementById('pretestBody').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 style="font-size:1.15rem">🧠 ${t('3 分鐘建模迷思前測（打破 5 大常見陷阱）','3-Min Modeling Misconception Check')}</h2>
+      <button class="act-btn sec" onclick="closePretest()">✕</button>
+    </div>
+    <p class="note">${t(`目前作答：${doneCnt}/5 ｜ 答對：${score}/5`,`Answered: ${doneCnt}/5 · Correct: ${score}/5`)}</p>
+    ${PRETEST_QS.map((q,i)=>{
+      const picked=ptAns[i], ok=picked===q.ans;
+      return `<div class="mq"><b>${t(q.zh,q.en)}</b>
+        <div class="quiz-opts">${q.opts.map(o=>`<button class="qopt ${picked===o[0]?'sel':''}" onclick="answerPT(${i},'${o[0]}')">${o[0]}. ${t(o[1],o[2])}</button>`).join('')}</div>
+        ${picked?`<div class="mq-exp ${ok?'ok':'bad'}">${ok?'✓ ':'✕ '}${t(q.expZh,q.expEn)}</div>`:''}
+      </div>`;
+    }).join('')}`;
+}
+function applyPretestBtn(){
+  const sc=localStorage.getItem('igem_pretest_score');
+  const b=document.getElementById('pretestBtn');
+  if(b)b.textContent=sc?t(`🧠 迷思前測 (${sc})`,`🧠 Pre-Test (${sc})`):t('🧠 迷思前測','🧠 Misconception Check');
+}
+
 // --- Global Language & Level Application ---
 function applyUI(){
   document.documentElement.lang=L==='zh'?'zh-Hant':'en';
   document.getElementById('title').firstChild.nodeValue=t('iGEM Dry Lab 互動模擬器','iGEM Dry Lab Interactive Simulator');
   document.getElementById('sub').textContent=t('與 P5–P6 及 S4–S6 課程 100% 同步的八大生物數學實驗室','8 Bio-Math Lab Missions Synchronized 100% With P5–P6 & S4–S6 Textbooks');
+  applyPretestBtn();
   document.getElementById('navHub').textContent=t('← 返回教材平台','← Learning Hub');
   document.getElementById('navHub').href='index.html?lang='+L;
   document.getElementById('navRep').textContent=t('📊 研究報告','📊 Research Report');
@@ -1210,6 +1299,7 @@ function applyUI(){
   renderPanel();
 }
 
+document.getElementById('pretestBtn').onclick=openPretest;
 document.getElementById('langZh').onclick=()=>{L='zh';localStorage.setItem('lang','zh');applyUI();};
 document.getElementById('langEn').onclick=()=>{L='en';localStorage.setItem('lang','en');applyUI();};
 document.getElementById('lvlPri').onclick=()=>{LVL='p5p6';localStorage.setItem('sim_level','p5p6');applyUI();};
