@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="'Segoe UI','Noto Sans TC',Arial,sans-serif">
+  <rect width="960" height="400" fill="#ffffff" rx="12"/>
+  <rect width="960" height="60" fill="#0f172a" rx="12"/><rect y="48" width="960" height="12" fill="#0f172a"/>
+  <text x="26" y="28" fill="#f8fafc" font-size="17" font-weight="700">Figure 8. Three-Tier Visual Self-Study &amp; Classroom Roadmap (P5–P6 → S4–S6 → Univ Year 1)</text>
+  <text x="26" y="47" fill="#94a3b8" font-size="12">圖 8：三大學齡段自學與課堂黃金路線視覺圖（高小 P5–P6 → 高中 S4–S6 → 大學生醫一年級）</text>
+
+  <!-- Tier 1 -->
+  <rect x="26" y="84" width="286" height="286" fill="#ecfdf5" stroke="#10b981" stroke-width="2" rx="12"/>
+  <rect x="26" y="84" width="286" height="42" fill="#10b981" rx="12"/><rect x="26" y="114" width="286" height="12" fill="#10b981"/>
+  <text x="169" y="111" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">🧒 Tier 1: Primary P5–P6 (10–12y)</text>
+  <g font-size="11.5" fill="#1e293b">
+    <text x="42" y="152" font-weight="700">Step 1: Story &amp; Concepts</text>
+    <text x="42" y="170">• P5P6 Junior BioEngineer Textbook</text>
+    <text x="42" y="188">• Lesson 01–06 Portfolio Pages</text>
+    <text x="42" y="216" font-weight="700">Step 2: Primary Math Bridge</text>
+    <text x="42" y="234">• Math Modeling Book 1 (HK P5–P6)</text>
+    <text x="42" y="252">• Math Modeling Book 2 (Zero→Model)</text>
+    <text x="42" y="280" font-weight="700">Step 3: Simulator v2.2 (P5–P6 Mode)</text>
+    <text x="42" y="298">• ⭐ M1 Growth · M2 Hill Switch</text>
+    <text x="42" y="316">• ⭐ M4 Dice Guards · M5 Wax Strip</text>
+    <text x="42" y="350" fill="#065f46" font-weight="700">Outcome: 6-Page Portfolio + Intuition</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <polygon points="318,220 332,228 318,236" fill="#0e7490"/>
+
+  <!-- Tier 2 -->
+  <rect x="337" y="84" width="286" height="286" fill="#eff6ff" stroke="#0ea5e9" stroke-width="2" rx="12"/>
+  <rect x="337" y="84" width="286" height="42" fill="#0ea5e9" rx="12"/><rect x="337" y="114" width="286" height="12" fill="#0ea5e9"/>
+  <text x="480" y="111" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">🧑‍🔬 Tier 2: Secondary S4–S6 (15–18y)</text>
+  <g font-size="11.5" fill="#1e293b">
+    <text x="353" y="152" font-weight="700">Step 1: Onboarding &amp; Pre-Test</text>
+    <text x="353" y="170">• 3-Step Colab Card + 22-Tool Atlas</text>
+    <text x="353" y="188">• Simulator 🧠 5-Q Misconception Check</text>
+    <text x="353" y="216" font-weight="700">Step 2: 12-Unit Core + Coding</text>
+    <text x="353" y="234">• Unit01–12 Slides, Textbooks &amp; Colab</text>
+    <text x="353" y="252">• Solve # YOUR CODE HERE Challenges</text>
+    <text x="353" y="280" font-weight="700">Step 3: Full Simulator + Mastery</text>
+    <text x="353" y="298">• Clear All 8 Missions (LOD/WLS/Tornado)</text>
+    <text x="353" y="316">• S5–S6 Math Modeling Textbook</text>
+    <text x="353" y="350" fill="#075985" font-weight="700">Outcome: iGEM Wiki Model Portfolio</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <polygon points="629,220 643,228 629,236" fill="#6366f1"/>
+
+  <!-- Tier 3 -->
+  <rect x="648" y="84" width="286" height="286" fill="#f5f3ff" stroke="#6366f1" stroke-width="2" rx="12"/>
+  <rect x="648" y="84" width="286" height="42" fill="#6366f1" rx="12"/><rect x="648" y="114" width="286" height="12" fill="#6366f1"/>
+  <text x="791" y="111" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">🎓 Tier 3: Univ Year 1 &amp; iGEM Team</text>
+  <g font-size="11.5" fill="#1e293b">
+    <text x="664" y="152" font-weight="700">Step 1: Fast Diagnostic &amp; Core</text>
+    <text x="664" y="170">• Pre-Test + Unit 05, 06, 07, 09, 11</text>
+    <text x="664" y="188">• 6 Broken-Model Debugging Tasks</text>
+    <text x="664" y="216" font-weight="700">Step 2: 3 Competition Electives</text>
+    <text x="664" y="234">• Elective A: Metabolic FBA (linprog)</text>
+    <text x="664" y="252">• Elective B: Microneedle PK/PD (CUHK)</text>
+    <text x="664" y="270">• Elective C: PETase Langmuir Kinetics</text>
+    <text x="664" y="298" font-weight="700">Step 3: Reference Library + Own CSV</text>
+    <text x="664" y="316">• Ref Vol 1–3 + M6 Custom CSV Fit</text>
+    <text x="664" y="350" fill="#3730a3" font-weight="700">Outcome: Gold-Medal iGEM Dry Lab</text>
+  </g>
+</svg>
