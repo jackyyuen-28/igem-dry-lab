@@ -413,11 +413,12 @@ function runM1(){
   }else{
     box.innerHTML=t(`🎯 任務目標：保持 r ≥ 0.45，將歐拉步長 Δt 調小（≤ 0.35 h），使 t=6h 誤差 < 0.04 OD（目前 ${err.toFixed(4)} OD）。`,`🎯 Goal: Keep r ≥ 0.45 and shrink Δt (≤ 0.35 h) so Euler error at t=6h is < 0.04 OD (now ${err.toFixed(4)} OD).`);
   }
+  const rdt=r*dt;
   document.getElementById('m1kpis').innerHTML=
     `<div class="kpi"><span>${t('t=6h 精確解','t=6h Exact')}</span><b>${ex6.toFixed(3)} OD</b></div>
      <div class="kpi"><span>${t('t=6h 歐拉法','t=6h Euler')}</span><b>${eu6.toFixed(3)} OD</b></div>
      <div class="kpi ${err<0.04?'ok':'bad'}"><span>${t('t=6h 絕對誤差','Abs Error')}</span><b>${err.toFixed(4)}</b></div>
-     <div class="kpi ${dt<=0.35?'ok':'warn'}"><span>${t('歐拉步長 Δt','Step Δt')}</span><b>${dt.toFixed(2)} h</b></div>`;
+     <div class="kpi ${rdt>2?'bad':(dt<=0.35?'ok':'warn')}"><span>${t('穩定性 r·Δt (≤2)','Stability r·Δt')}</span><b>${rdt.toFixed(2)}${rdt>2?' ⚠️':''}</b></div>`;
   const cv=document.getElementById('cv1'), {ctx,w,h:ch}=setupCanvas(cv);
   const maxEu=Math.max(...eu.map(p=>p[1]));
   const yMax=Math.max(K*1.2,maxEu*1.08,1.8);
