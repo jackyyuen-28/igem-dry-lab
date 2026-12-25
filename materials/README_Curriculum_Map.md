@@ -1,7 +1,7 @@
 # iGEM Synthetic Biology Dry Lab Curriculum — Master Navigation Map (v2.2)
 ## iGEM 合成生物學乾實驗室課程體系 — 總導覽地圖（v2.2 完整升級版）
 
-> **Updated on 2026-12-25** · **222 Bilingual Curriculum Files** + **Interactive Simulator v2.2** (8 Lab Missions, 5-Q Misconception Pre-Test, Custom 96-Well CSV Fitting) + **9 High-Res SVG Infographics/Charts**  
+> **Updated on 2026-12-25** · **217 Bilingual Curriculum Files** + **Interactive Simulator v2.2** (8 Lab Missions, 5-Q Misconception Pre-Test, Custom 96-Well CSV Fitting) + **6 High-Res SVG Infographics/Charts**  
 > Live Learning Hub: https://jackyyuen-28.github.io/igem-dry-lab/ · Simulator v2.2: https://jackyyuen-28.github.io/igem-dry-lab/simulator.html  
 > Designed for **Student Self-Learning at Home** and **Teacher Classroom Instruction** (HK P5–P6, HKDSE Current & 2029+ New DSE S4–S6, Year 1 Bio/Med & iGEM · Plus UK / US / Japan Cross-System Bridge Guides)
 
@@ -19,4 +19,4 @@
 | `05_Secondary_Electives/` | Gifted S4–S6 & Univ Year 1 | **Elective A:** Metabolic FBA · **Elective B:** Transdermal Microneedle PK/PD · **Elective C:** PETase Enzyme Docking & Langmuir Kinetics (Complete Kit: Notebooks + Bilingual Worksheet + Teacher Plan/Key) |
 | `06_Teacher_and_Advanced_Reference_Library/` | Univ Year 1, iGEM Teams & Teachers | 3-Volume Comprehensive Reference Manual (Foundations, AI & Wiki, CUHK PSOKRATES Case Study & 8 Labs — unlocked for Student & Univ/iGEM quick access!) |
 | `07_Archive_Legacy_6Module_Edition/` | Teacher Archive Only | Archived 6-Module Legacy Edition & superseded 14-paragraph primary readers |
-| `08_Educational_Research_Report/` | Educators, Policy Makers & Researchers | Bilingual Curriculum Evaluation Reports (`v2.2`), **HK Current & 2029+ New DSE & HK/UK/US/JP Comparative Research Reports** (with verified APA 7th citations & live links), + **9 High-Res SVG Figures (`fig1`–`fig9`)** |
+| `08_Educational_Research_Report/` | Educators & Researchers | Bilingual Curriculum Evaluation Reports (`v2.2`) + 6 High-Res SVG Figures |

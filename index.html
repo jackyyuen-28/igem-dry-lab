@@ -99,7 +99,6 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px}
   <button class="qbtn" id="qrUni" data-zh="🎓 大學 / iGEM 隊伍" data-en="🎓 Univ / iGEM Team">🎓 大學 / iGEM 隊伍</button>
   <button class="qbtn" id="qrTea" data-zh="🍎 教師（顯示答案）" data-en="🍎 Teacher (Keys)">🍎 教師（顯示答案）</button>
   <a class="qbtn" id="qrBridge" style="text-decoration:none" href="report.html" data-zh="🌍 港/英/美/日銜接指南" data-en="🌍 HK/UK/US/JP Bridge">🌍 港/英/美/日銜接指南</a>
-  <a class="qbtn" id="qrComp" style="text-decoration:none" href="report.html" data-zh="📑 2029 DSE &amp; 國際比較報告" data-en="📑 2029 DSE &amp; Intl Report">📑 2029 DSE &amp; 國際比較報告</a>
   <a class="qbtn" id="qrFast" style="text-decoration:none" href="report.html" data-zh="⏱ 選課菜單 &amp; 抓錯包" data-en="⏱ Fast-Track &amp; Debug">⏱ 選課菜單 &amp; 抓錯包</a>
 </div>
 
@@ -112,7 +111,7 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px}
 
 <footer>© Jacky Yuen · iGEM Dry Lab Educational Materials · <span data-zh="筆記本可一鍵在 Google Colab 開啟，免安裝" data-en="Notebooks open in Google Colab with one click — no installation">筆記本可一鍵在 Google Colab 開啟，免安裝</span></footer>
 
-<script src="manifest.js?v=202612251040"></script>
+<script src="manifest.js?v=202612251320"></script>
 <script>
 const REPO='jackyyuen-28/igem-dry-lab';
 const BASE=location.origin+location.pathname.replace(/\/?index\.html$/,'').replace(/\/?$/,'/');
@@ -229,10 +228,8 @@ function render(){
   document.getElementById('repLink').href='report.html?lang='+L;
   const fastFile=L==='zh'?'materials/00_Start_Here_Overview_and_Tools_Guide/ZH_教師極速選課菜單與模型抓錯挑戰包.md':'materials/00_Start_Here_Overview_and_Tools_Guide/EN_Teacher_FastTrack_Menu_and_BrokenModel_Debugging_Pack.md';
   const bridgeFile=L==='zh'?'materials/00_Start_Here_Overview_and_Tools_Guide/ZH_跨學制自學銜接指南_香港_英國_美國_日本.md':'materials/00_Start_Here_Overview_and_Tools_Guide/EN_Cross_System_SelfStudy_Bridge_HK_UK_US_JP.md';
-  const compFile=L==='zh'?'materials/08_Educational_Research_Report/iGEM_Dry_Lab_HKDSE2029_and_International_Comparative_Report_ZH.md':'materials/08_Educational_Research_Report/iGEM_Dry_Lab_HKDSE2029_and_International_Comparative_Report_EN.md';
   const qrFast=document.getElementById('qrFast');if(qrFast)qrFast.href='report.html?file='+encodeURIComponent(fastFile);
   const qrBridge=document.getElementById('qrBridge');if(qrBridge)qrBridge.href='report.html?file='+encodeURIComponent(bridgeFile);
-  const qrComp=document.getElementById('qrComp');if(qrComp)qrComp.href='report.html?file='+encodeURIComponent(compFile);
   document.getElementById('mStu').classList.toggle('on',!teacher);
   document.getElementById('mTea').classList.toggle('on',teacher);
   const hideOpposite=L==='zh'?['02','04']:['01','03'];
